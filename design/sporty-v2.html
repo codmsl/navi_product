@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>navi 스포티 발전: 색 vs 글꼴</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800&family=Unbounded:wght@600;800&family=Archivo:wdth,wght@62..125,700..900&family=Saira:wdth,wght@50..125,700..900&display=swap">
+<style>
+/* 2026-12-22 1차 스포티(sporty-direction.html)로 돌아가서 발전.
+   화면 구조는 1차 그대로 고정하고 색과 숫자 글꼴만 바꿔, 나이키 느낌이 어디서 오는지 비교한다.
+   한글은 모두 Pretendard. 숫자 글꼴만 바뀐다. --k는 글꼴 폭이 달라 생기는 크기 차이 보정. */
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#D9D9D6;color:#222;font:15px/1.45 Pretendard,'Apple SD Gothic Neo',sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;padding:32px 28px 80px}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;letter-spacing:inherit}
+.intro{max-width:1560px;margin:0 auto 22px}
+.intro h1{font-size:24px;font-weight:900;letter-spacing:-.03em}
+.intro p{color:#555;margin-top:6px;font-size:14px;max-width:1000px}
+.grid{max-width:1560px;margin:0 auto;display:grid;grid-template-columns:repeat(2,1fr);gap:36px 28px}
+.opt{background:rgba(255,255,255,.45);border-radius:28px;padding:18px}
+.oh{display:flex;align-items:baseline;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.oh b{font-size:19px;font-weight:900;letter-spacing:-.03em}
+.oh span{font-size:12.5px;color:#555;font-weight:600}
+.oh em{font-style:normal;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:99px;background:#222;color:#fff}
+.pair{display:flex;gap:18px;justify-content:center}
+.sec-t{max-width:1560px;margin:40px auto 14px;font-size:18px;font-weight:900}
+
+/* ----- 테마 변수 ----- */
+.t-orig{--bg:#0B0C0E;--card:#16181C;--card2:#1E2126;--line:#2A2E35;--ink:#F5F7FA;--text:#C4C9D2;--mut:#7D8490;--acc:#D4FF3F;--on-acc:#0B0C0E;--acc-a:rgba(212,255,63,.14);--acc-txt:#D4FF3F;--sub:#FF6B3D;--diet:#3DD9FF;--tab:#000;
+  --nf:'Barlow Condensed';--nst:italic;--nwd:100%;--nwt:800;--k:1;--ls:0}
+.c-or{--bg:#0E1322;--card:#182036;--card2:#202A44;--line:#2A3554;--ink:#F4F6FB;--text:#C3CADB;--mut:#7C87A3;--acc:#FF5A36;--on-acc:#fff;--acc-a:rgba(255,90,54,.16);--acc-txt:#FF7A5C;--sub:#FFC23D;--diet:#4FC3FF;--tab:#080C17}
+.c-bl{--bg:#F2F3F5;--card:#FFFFFF;--card2:#ECEEF2;--line:#DDE1E7;--ink:#0D1117;--text:#3A414C;--mut:#838B97;--acc:#2D50FF;--on-acc:#fff;--acc-a:rgba(45,80,255,.10);--acc-txt:#2D50FF;--sub:#FF5A36;--diet:#00A3C4;--tab:#0D1117}
+.c-mg{--bg:#121014;--card:#1C1920;--card2:#26222B;--line:#332E39;--ink:#F7F4F8;--text:#CFC8D3;--mut:#8C8392;--acc:#FF3D81;--on-acc:#fff;--acc-a:rgba(255,61,129,.15);--acc-txt:#FF6A9E;--sub:#7DE0C8;--diet:#8FB5FF;--tab:#09080B}
+.f-unb{--nf:'Unbounded';--nst:normal;--nwd:100%;--nwt:800;--k:.74;--ls:-.02em}
+.f-arc{--nf:'Archivo';--nst:normal;--nwd:125%;--nwt:900;--k:.82;--ls:-.02em}
+.f-sai{--nf:'Saira';--nst:normal;--nwd:112%;--nwt:800;--k:.92;--ls:-.01em}
+
+/* ----- 폰 (1차 스포티 구조) ----- */
+.phone{width:350px;height:720px;background:var(--bg);border-radius:44px;border:9px solid #000;overflow:hidden;position:relative;display:flex;flex-direction:column;flex:none;color:var(--text)}
+.status{height:40px;display:flex;justify-content:space-between;align-items:center;padding:4px 26px 0;font-size:13px;font-weight:700;color:var(--ink);flex:none}
+.screen{flex:1;overflow:hidden;padding:4px 14px 100px}
+.n{font-family:var(--nf),Pretendard,sans-serif;font-style:var(--nst);font-stretch:var(--nwd);font-weight:var(--nwt);letter-spacing:var(--ls);font-variant-numeric:tabular-nums;line-height:.92}
+.tabs{position:absolute;left:12px;right:12px;bottom:16px;height:62px;background:var(--tab);border-radius:22px;display:flex;align-items:center;justify-content:space-between;padding:0 7px}
+.tabs b{display:flex;align-items:center;justify-content:center;gap:6px;height:46px;min-width:46px;border-radius:16px;color:#7D8490;font-size:12.5px;font-weight:800}
+.tabs b svg{width:21px;height:21px}
+.tabs b.on{background:var(--acc);color:var(--on-acc);padding:0 15px}
+.hd{display:flex;align-items:center;justify-content:space-between;margin:2px 2px 12px}
+.hd .d{font-size:12.5px;font-weight:700;color:var(--mut)}
+.hd .d b{color:var(--ink);font-size:21px;font-weight:900;letter-spacing:-.03em;margin-right:6px}
+.av{width:36px;height:36px;border-radius:50%;background:var(--card2);display:grid;place-items:center;color:var(--ink);font-weight:900;font-size:13px;border:2px solid var(--acc)}
+.card{background:var(--card);border-radius:22px;padding:15px}
+.c-bl .card,.c-bl .tile,.c-bl .wk div,.c-bl .set,.c-bl .rest{box-shadow:0 1px 0 var(--line),0 4px 14px rgba(13,17,23,.05)}
+.lbl{font-size:10.5px;font-weight:800;letter-spacing:.08em;color:var(--mut)}
+.bar{height:7px;border-radius:99px;background:var(--card2);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px}
+.hero{position:relative;overflow:hidden;background:var(--acc);color:var(--on-acc);border-radius:26px;padding:16px;display:flex;gap:14px;align-items:center}
+.hero::after{content:"";position:absolute;right:-40px;top:-30px;width:160px;height:210px;background:repeating-linear-gradient(115deg,rgba(0,0,0,.07) 0 10px,transparent 10px 22px);transform:skewX(-12deg)}
+.ring{width:98px;height:98px;flex:none;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .v{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:calc(38px*var(--k))}
+.ring .v small{font-size:.5em}
+.hero .its{flex:1;display:grid;gap:7px;position:relative;z-index:1}
+.hero .it{display:grid;grid-template-columns:44px 1fr 36px;align-items:center;gap:7px;font-size:12px;font-weight:800}
+.hero .it .bar{height:6px;background:rgba(0,0,0,.16)}
+.hero .it .bar i{background:currentColor}
+.hero .it .n{font-size:calc(15px*var(--k)/.92);text-align:right}
+.plan{margin-top:11px;padding:16px}
+.plan .t{display:flex;justify-content:space-between;align-items:flex-start}
+.plan h2{font-size:25px;font-weight:900;color:var(--ink);letter-spacing:-.04em;margin-top:6px;line-height:1.1}
+.plan .tm{font-size:calc(32px*var(--k));color:var(--ink)}
+.plan .s{font-size:12.5px;color:var(--mut);font-weight:600;margin-top:6px}
+.go{margin-top:12px;width:100%;height:52px;border-radius:17px;background:var(--acc);color:var(--on-acc);font-weight:900;font-size:16px;display:flex;align-items:center;justify-content:center;gap:9px}
+.go svg{width:19px;height:19px}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;padding:4px 9px;border-radius:99px;background:var(--acc-a);color:var(--acc-txt)}
+.bento{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:9px}
+.tile{background:var(--card);border-radius:20px;padding:13px;min-height:106px;display:flex;flex-direction:column;justify-content:space-between}
+.tile .big{font-size:calc(36px*var(--k));color:var(--ink)}
+.tile .big small{font-size:14px;color:var(--mut);font-style:normal;font-family:Pretendard;font-weight:700;margin-left:3px;letter-spacing:0}
+.streak{display:flex;gap:4px;align-items:flex-end;height:24px;margin-top:6px}
+.streak i{flex:1;border-radius:4px;background:var(--acc)}
+.streak i.x{background:var(--card2)}
+.wk{display:flex;gap:5px;margin-top:9px}
+.wk div{flex:1;background:var(--card);border-radius:15px;padding:8px 0 7px;text-align:center}
+.wk div small{display:block;font-size:10.5px;font-weight:800;color:var(--mut)}
+.wk div b{display:block;font-size:calc(21px*var(--k)/.92);color:var(--ink);line-height:1.15}
+.wk div i{display:block;width:6px;height:6px;border-radius:50%;margin:3px auto 0}
+.wk div.on{background:var(--acc)}
+.wk div.on small,.wk div.on b{color:var(--on-acc)}
+/* 운동 중 */
+.live{display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:800;color:var(--acc-txt);letter-spacing:.06em}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px var(--acc-a)}
+.clock{font-size:calc(88px*var(--k));color:var(--ink);margin:8px 0 2px}
+.segs{display:flex;gap:4px;margin:12px 0 14px}
+.segs i{flex:1;height:6px;border-radius:3px;background:var(--card2)}
+.segs i.d{background:var(--acc)}
+.segs i.c{background:linear-gradient(90deg,var(--acc) 50%,var(--card2) 50%)}
+.ex{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:9px}
+.ex h2{font-size:24px;font-weight:900;color:var(--ink);letter-spacing:-.04em}
+.ex small{font-size:12px;color:var(--mut);font-weight:600}
+.pill{font-size:11.5px;font-weight:800;padding:8px 11px;border-radius:12px;background:var(--card2);color:var(--ink)}
+.sets{display:grid;gap:6px}
+.set{display:grid;grid-template-columns:28px 1fr 1fr 36px;align-items:center;gap:8px;background:var(--card);border-radius:15px;padding:9px 11px;border:2px solid transparent}
+.set .no{font-size:calc(19px*var(--k)/.92);color:var(--mut)}
+.set .v{font-size:calc(28px*var(--k));color:var(--ink)}
+.set .v small{font-family:Pretendard;font-style:normal;font-size:11.5px;font-weight:700;color:var(--mut);margin-left:3px;letter-spacing:0}
+.set .ck{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:var(--card2);color:var(--mut);justify-self:end;font-size:13px}
+.set.done .ck{background:var(--acc);color:var(--on-acc)}
+.set.done .v{color:var(--mut)}
+.set.cur{border-color:var(--acc);background:var(--card2)}
+.set.cur .no{color:var(--acc-txt)}
+.rest{margin-top:9px;display:flex;align-items:center;gap:12px;background:var(--card);border-radius:18px;padding:11px 13px}
+.rest .rg{width:54px;height:54px;flex:none}
+.rest .rg svg{width:100%;height:100%;transform:rotate(-90deg)}
+.rest .tx{flex:1}
+.rest .tx b{display:block;color:var(--ink);font-size:13.5px;font-weight:800}
+.rest .tx small{color:var(--mut);font-size:11.5px}
+.rest .n{font-size:calc(40px*var(--k));color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="intro">
+ <h1>스포티로 돌아가서: 나이키 느낌은 색에서 올까, 글꼴에서 올까?</h1>
+ <p>화면 구조는 1차 스포티 그대로 두고 <b>색과 숫자 글꼴만</b> 바꿨어요. 위의 네 칸은 2×2 비교예요 (원본 / 색만 / 글꼴만 / 둘 다). 아래 두 칸은 "둘 다 바꿈"의 다른 후보예요. 한글은 모두 같은 글꼴이에요.</p>
+</div>
+
+<div class="grid" id="matrix"></div>
+<div class="sec-t">둘 다 바꾼 다른 후보</div>
+<div class="grid" id="extra"></div>
+
+<template id="tpl">
+ <div class="pair">
+  <div class="phone">
+   <div class="status"><span>9:41</span><span>●●▮</span></div>
+   <div class="screen">
+    <div class="hd"><div class="d"><b>12.22</b>화요일</div><div class="av">나</div></div>
+    <div class="hero">
+     <div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="currentColor" stroke-opacity=".16" stroke-width="12"/><circle cx="50" cy="50" r="42" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="87"/></svg><div class="v n">67<small>%</small></div></div>
+     <div class="its">
+      <div class="it"><span>운동</span><div class="bar"><i style="width:40%"></i></div><span class="n">2/5</span></div>
+      <div class="it"><span>식단</span><div class="bar"><i style="width:69%"></i></div><span class="n">69%</span></div>
+      <div class="it"><span>물</span><div class="bar"><i style="width:60%"></i></div><span class="n">1.2L</span></div>
+      <div class="it"><span>영양제</span><div class="bar"><i style="width:100%"></i></div><span class="n">2/2</span></div>
+     </div>
+    </div>
+    <div class="card plan">
+     <div class="t"><div><span class="chip">● 헬스장</span><h2>하체 &amp; 코어</h2></div><div class="tm n">18:30</div></div>
+     <div class="s">스쿼트 외 4종목 · 약 50분</div>
+     <button class="go" type="button">시작 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </div>
+    <div class="bento">
+     <div class="tile"><span class="lbl">식단</span><div><div class="big n">1,450<small>kcal</small></div><div class="bar" style="margin-top:8px"><i style="width:69%;background:var(--diet)"></i></div></div></div>
+     <div class="tile"><span class="lbl">연속</span><div><div class="big n">12<small>일</small></div><div class="streak"><i style="height:60%"></i><i style="height:80%"></i><i style="height:50%"></i><i style="height:100%"></i><i style="height:70%"></i><i style="height:90%"></i><i class="x" style="height:30%"></i></div></div></div>
+    </div>
+    <div class="wk">
+     <div><small>월</small><b class="n">21</b><i style="background:var(--acc)"></i></div>
+     <div class="on"><small>화</small><b class="n">22</b><i style="background:var(--on-acc)"></i></div>
+     <div><small>수</small><b class="n">23</b><i style="background:var(--sub)"></i></div>
+     <div><small>목</small><b class="n">24</b><i style="background:var(--line)"></i></div>
+     <div><small>금</small><b class="n">25</b><i style="background:var(--acc)"></i></div>
+     <div><small>토</small><b class="n">26</b><i style="background:var(--sub)"></i></div>
+     <div><small>일</small><b class="n">27</b><i style="background:var(--line)"></i></div>
+    </div>
+   </div>
+   <nav class="tabs"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></b><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v7a2 2 0 0 0 4 0V3M8 10v11M17 21V3c-2 1-3 4-3 7h3"/></svg></b><b class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/></svg>홈</b><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6.5 6.5l11 11M4 9l5-5M15 20l5-5M2.5 11.5 4 10M20 14l1.5-1.5"/></svg></b><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></b></nav>
+  </div>
+
+  <div class="phone">
+   <div class="status"><span>9:41</span><span>●●▮</span></div>
+   <div class="screen">
+    <div class="live"><i></i>LIVE · 하체 &amp; 코어</div>
+    <div class="clock n">12:48</div>
+    <div class="segs"><i class="d"></i><i class="c"></i><i></i><i></i><i></i></div>
+    <div class="ex"><div><small>2 / 5 · 대퇴사두근 · 둔근</small><h2>바벨 백 스쿼트</h2></div><button class="pill" type="button">3D 자세</button></div>
+    <div class="sets">
+     <div class="set done"><span class="no n">1</span><span class="v n">60<small>kg</small></span><span class="v n">12<small>회</small></span><span class="ck">✓</span></div>
+     <div class="set done"><span class="no n">2</span><span class="v n">65<small>kg</small></span><span class="v n">10<small>회</small></span><span class="ck">✓</span></div>
+     <div class="set cur"><span class="no n">3</span><span class="v n">70<small>kg</small></span><span class="v n">8<small>회</small></span><span class="ck">○</span></div>
+     <div class="set"><span class="no n">4</span><span class="v n">70<small>kg</small></span><span class="v n">8<small>회</small></span><span class="ck">○</span></div>
+    </div>
+    <div class="rest">
+     <div class="rg"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="var(--card2)" stroke-width="12"/><circle cx="50" cy="50" r="42" fill="none" stroke="var(--acc)" stroke-width="12" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="132"/></svg></div>
+     <div class="tx"><b>쉬는 시간</b><small>끝나면 진동</small></div>
+     <div class="n">0:42</div>
+    </div>
+    <button class="go" type="button" style="height:58px;font-size:17px;margin-top:11px">3세트 완료</button>
+   </div>
+   <nav class="tabs"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></b><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v7a2 2 0 0 0 4 0V3M8 10v11M17 21V3c-2 1-3 4-3 7h3"/></svg></b><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/></svg></b><b class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6.5 6.5l11 11M4 9l5-5M15 20l5-5M2.5 11.5 4 10M20 14l1.5-1.5"/></svg>운동</b><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></b></nav>
+  </div>
+ </div>
+</template>
+
+<script>
+const OPTS=[
+ {to:'matrix',id:'o1',cls:'t-orig',tag:'원본',name:'① 원본',desc:'검정 + 형광 라임 · 좁고 기울어진 숫자 (1차 스포티)'},
+ {to:'matrix',id:'o2',cls:'t-orig c-or',tag:'색만 바꿈',name:'② 색만 바꿈',desc:'남색 + 레드오렌지 · 글꼴은 원본 그대로'},
+ {to:'matrix',id:'o3',cls:'t-orig f-unb',tag:'글꼴만 바꿈',name:'③ 글꼴만 바꿈',desc:'색은 원본 그대로 · 숫자를 넓고 둥근 Unbounded로'},
+ {to:'matrix',id:'o4',cls:'t-orig c-or f-unb',tag:'둘 다',name:'④ 둘 다 바꿈',desc:'남색 + 레드오렌지 · Unbounded'},
+ {to:'extra',id:'o5',cls:'t-orig c-bl f-arc',tag:'둘 다',name:'⑤ 밝은 바탕 + 코발트 블루',desc:'밝은 회색 바탕 + 파랑 · 넓적하고 곧은 Archivo'},
+ {to:'extra',id:'o6',cls:'t-orig c-mg f-sai',tag:'둘 다',name:'⑥ 먹색 + 마젠타',desc:'보랏빛 검정 + 핑크 · 각진 스포츠 글꼴 Saira'},
+];
+const tpl=document.getElementById('tpl');
+OPTS.forEach(o=>{
+ const d=document.createElement('div');d.className='opt '+o.cls;d.id=o.id;
+ d.innerHTML=`<div class="oh"><em>${o.tag}</em><b>${o.name}</b><span>${o.desc}</span></div>`;
+ d.appendChild(tpl.content.cloneNode(true));
+ document.getElementById(o.to).appendChild(d);
+});
+</script>
+</body>
+</html>
