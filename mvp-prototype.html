@@ -1839,7 +1839,7 @@ const foods=FOODS_TODAY.map(f=>({...f}));
 const fridge=[...FRIDGE];
 /* 물·영양제 (식단 탭). cups는 자주 마시는 컵 용량, 최대 3개. log는 오늘 마신 기록 [시각, ml]. 이 브라우저에 저장 */
 const CUP_MAX=3;
-const DRINK_DEMO={goal:2000,cups:[250,500],log:[['08:10',250],['10:40',500],['13:20',250]],supps:[{name:'비타민 D',when:'아침',n:1,took:'08:15'},{name:'유산균',when:'아침',n:1,took:'08:15'},{name:'종합비타민',when:'아침',n:1,took:'08:15'},{name:'비타민 C',when:'점심',n:1,took:'12:50'},{name:'오메가3',when:'저녁',n:2,took:null},{name:'마그네슘',when:'자기 전',n:1,took:null}]};
+const DRINK_DEMO={goal:2000,cups:[250,500],log:[['07:40',250],['09:30',500],['11:50',250],['13:20',500],['15:40',250]],supps:[{name:'비타민 D',when:'아침',n:1,took:'08:15'},{name:'유산균',when:'아침',n:1,took:'08:15'},{name:'종합비타민',when:'아침',n:1,took:'08:15'},{name:'비타민 C',when:'점심',n:1,took:'12:50'},{name:'오메가3',when:'저녁',n:2,took:null},{name:'마그네슘',when:'자기 전',n:1,took:null}]};
 /* 영양제 추가할 때 고를 수 있는 목록 [이름, 보통 먹는 때, 몇 알]. 고르면 때·알 수가 자동으로 채워진다 */
 const SUPP_DB=[['비타민 D','아침',1],['비타민 C','점심',1],['종합비타민','아침',1],['비타민 B군','아침',1],['오메가3','저녁',2],['유산균','아침',1],['마그네슘','자기 전',1],['칼슘','저녁',1],['아연','저녁',1],['철분','아침',1],['루테인','점심',1],['밀크씨슬','아침',1],['단백질 쉐이크','점심',1],['크레아틴','점심',1],['콜라겐','자기 전',1],['코엔자임 Q10','아침',1],['엽산','아침',1],['홍삼','아침',1]];
 const drink=JSON.parse(JSON.stringify(DRINK_DEMO));
@@ -3919,7 +3919,7 @@ function saveProfile(){try{profile?localStorage.setItem(PKEY,JSON.stringify({a:p
 
 const ob={step:-1,a:{},first:false,body:{}};
 /* first=true: 처음 설치 흐름(환영 → 기본 정보 → 성향 질문). false: 성향 질문만 다시 */
-function openOb(first){if(first&&!setup.fresh&&!profile&&!setup.sample){setup.fresh=true;saveSetup();applyFresh()}ob.first=!!first;ob.step=first?-3:-1;ob.slide=0;ob.a=profile?{...profile.a}:{};ob.body={...(setup.body||{})};$('ob').classList.add('on');drawOb()}
+function openOb(first){   /* 2026-12-23: 처음 열어도 데이터를 비우지 않는다 (오늘 하루가 진행된 예시 상태로 보여 준다) */ob.first=!!first;ob.step=first?-3:-1;ob.slide=0;ob.a=profile?{...profile.a}:{};ob.body={...(setup.body||{})};$('ob').classList.add('on');drawOb()}
 /* 기본 정보 입력 칸 (나이·성별·키·몸무게) */
 const bodyOk=v=>v&&v.age>=10&&v.age<=100&&v.h>=100&&v.h<=230&&v.w>=25&&v.w<=250&&!!v.sex;
 function bodyForm(v,onChange){
@@ -4261,7 +4261,10 @@ function applyFresh(){
 }
 function initSetup(){
  try{const v=JSON.parse(localStorage.getItem(SKEY)||'null');if(v)setup={...setup,...v}}catch(e){}
- if(setup.fresh)applyFresh();
+ /* 2026-12-23 예시 상태: 계획·식단 목표가 없으면 예시로 넣는다. 오늘이 쉬는 날이면 오늘만 하체 루틴으로 */
+ if(setup.fresh){delete setup.fresh;saveSetup()}
+ if(!setup.plan){const pl=DEMO_WEEK.map(planOf),td=pd(TODAY).getDay();if(pl[td].kind==='rest')pl[td]={kind:'workout',time:'07:00',title:ROUTINES.lower.title,sub:ROUTINES.lower.sub};setup.plan=pl;saveSetup()}
+ if(!setup.diet){setup.diet={kcal:KCAL_GOAL,macro:{...MACRO_GOAL},demo:true};saveSetup()}
  if(setup.plan)applyPlan(setup.plan);
  if(setup.diet){kcalGoal=setup.diet.kcal;macroGoal=setup.diet.macro}
  if(setup.sample){delete setup.sample;saveSetup()}   /* 예전 '데이터 입력' 버튼으로 넣은 무작위 기록은 버리고 예시 기록을 쓴다 */
@@ -4270,10 +4273,32 @@ function initSetup(){
   const old=['비타민 D','오메가3','유산균'],sv=d.supps||[];
   if(sv.length===3&&sv.every(x=>old.includes(x.name))){const tk={};sv.forEach(x=>tk[x.name]=x.took);d.supps=DRINK_DEMO.supps.map(x=>({...x,took:x.name in tk?tk[x.name]:(d.log&&d.log.length?x.took:null)}))}
   Object.assign(drink,d)}   /* 물·영양제는 하루 단위 */
+ seedToday();
  if(setup.bodyrec)bodyRecs.splice(0,bodyRecs.length,...setup.bodyrec);if(setup.goals)goals.splice(0,goals.length,...setup.goals);
  if(setup.stretch)Object.assign(stOv,setup.stretch);
  if(setup.trt)Object.assign(typeRts,setup.trt);
  if(setup.wtypes)myTypes=[...new Set(setup.wtypes.map(n=>n==='단체 운동'?group.sport:n).filter(n=>n!=='스트레칭'))];   /* 예전 저장값: 단체 운동 → 종목, 스트레칭 종류는 뺀다 */if(setup.witems)Object.assign(typeItems,setup.witems);
+}
+/* 2026-12-23 오늘 하루가 진행된 예시: 물 1.75L, 아침·점심 영양제 먹음, 오늘 계획한 운동 끝냄.
+   물·영양제는 그날 처음 열 때 한 번만 채운다 (그 뒤 고친 것은 그대로 둔다). 운동 기록은 저장하지 않으므로 열 때마다 넣는다 */
+const SEED_WATER=[['07:40',250],['09:30',500],['11:50',250],['13:20',500],['15:40',250]];
+function seedToday(){
+ if(setup.seedDay!==TODAY){
+  if(!drink.supps.length)drink.supps=JSON.parse(JSON.stringify(DRINK_DEMO.supps));
+  if(!drink.log.length)drink.log=SEED_WATER.map(x=>[...x]);
+  if(!drink.cups.includes(500))drink.cups=[250,500];
+  drink.supps.forEach(x=>{if(!x.took)x.took=x.when==='아침'?'08:15':x.when==='점심'?'12:50':null});
+  setup.seedDay=TODAY;saveDrink();
+ }
+ if(!fridge.length)fridge.push(...FRIDGE);
+ if(records.some(r=>r.date===TODAY&&r.kind!=='meal'))return;
+ const p=todayPlan();let rec=null,m=null,cells;
+ if(p.kind==='workout'){m='gym';log.forEach(l=>l.forEach(x=>x.done=true));const n=log.flat().length;
+  rec={kind:'workout',title:p.title,meta:`52분 · ${ROUTINE.length}종목 ${n}세트`,ex:ROUTINE.map((e,i)=>[e.name,log[i].map(x=>[x.w,x.r])])};cells=[['52:10','운동 시간'],[`${ROUTINE.length}종목`,'한 운동'],[`${n}세트`,'완료 세트']]}
+ else if(p.kind==='run'){m='run';rec={kind:'run',title:'러닝 5.02km',meta:"32분 18초 · 6'26\"/km"};cells=[['5.02km','거리'],['32:18','시간'],["6'26\"",'평균 페이스']]}
+ else if(p.kind==='meet'){m='group';const sp=p.sport||group.sport;rec={kind:'meet',title:sp,meta:'120분 · 뛴 시간 58분'};cells=[['2:00:00','전체 시간'],['58분','뛴 시간'],[sp,'종목']]}
+ if(!rec)return;
+ records.push({date:TODAY,...rec});doneSum[m]={title:rec.title,cells};
 }
 initSetup();
 
