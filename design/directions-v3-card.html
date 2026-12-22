@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>navi 디자인 방향 3차: 나라는 선수를 키운다</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+/* 2026-12-22 디자인 방향 3차. 2차의 F(선수 카드)를 과하지 않게 다듬은 3가지 강도.
+   화면 구조는 셋 다 같고 색·카드 표현만 다르다.
+   카드 모양: 오른쪽 위 모서리를 잘라낸 사각형 (특정 게임의 방패형 카드와 구분되는 navi 고유 모양).
+   능력치: 근력·지구력·유연성·꾸준함·영양 → 종합(OVR). 등급: 루키 → 레귤러 → 에이스 → 레전드.
+   감독 화면은 같은 카드 틀에 종목 능력치(배구: 리시브·공격·블로킹·서브·체력). */
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#E7E8EB;color:#222;font:15px/1.45 Pretendard,'Apple SD Gothic Neo',sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;padding:32px 28px 80px}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;letter-spacing:inherit}
+.intro{max-width:1520px;margin:0 auto 26px}
+.intro h1{font-size:24px;font-weight:900;letter-spacing:-.03em}
+.intro p{color:#555;margin-top:6px;font-size:14px;max-width:900px}
+.toc{display:flex;gap:8px;margin-top:14px}
+.toc a{background:#fff;border-radius:99px;padding:7px 14px;font-size:13px;font-weight:700;color:#222;text-decoration:none}
+section.v{max-width:1520px;margin:0 auto 60px}
+.vh{display:flex;align-items:baseline;gap:12px;margin-bottom:14px}
+.vh b{font-size:22px;font-weight:900;letter-spacing:-.03em}
+.vh span{font-size:13px;color:#666;font-weight:600}
+.vrow{display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap}
+.cap{font-size:12px;color:#777;font-weight:600;margin-top:8px;text-align:center}
+.n{font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+
+/* ---------- 버전별 색 ---------- */
+.k1{--bg:#F5F6F8;--sf:#FFFFFF;--sf2:#F0F2F5;--line:#E4E7EC;--ink:#101828;--text:#344054;--mut:#8A93A3;
+    --acc:#3B5BFF;--on-acc:#fff;--up:#12B76A;--down:#F04438;--warn:#F79009;
+    --card:#FFFFFF;--card-ink:#101828;--card-mut:#8A93A3;--card-bar:#EEF1F5;--card-fill:#3B5BFF;--card-shadow:0 6px 18px rgba(16,24,40,.08);--card-band:linear-gradient(90deg,#3B5BFF,#7A8CFF)}
+.k2{--bg:#0F1420;--sf:#171E2D;--sf2:#1F2738;--line:#273044;--ink:#EEF2F7;--text:#C5CCD8;--mut:#7E889B;
+    --acc:#7CF2C8;--on-acc:#0F1420;--up:#7CF2C8;--down:#FF6B6B;--warn:#FFC960;
+    --card:#1A2233;--card-ink:#EEF2F7;--card-mut:#7E889B;--card-bar:#273044;--card-fill:#7CF2C8;--card-shadow:0 0 0 1px #2A3550;--card-band:linear-gradient(90deg,#7CF2C8,#5AB8FF)}
+.k3{--bg:#F4F2EE;--sf:#FFFFFF;--sf2:#EEEBE5;--line:#E3DFD8;--ink:#17171A;--text:#3D3C40;--mut:#8D8A86;
+    --acc:#17171A;--on-acc:#fff;--up:#14A06A;--down:#E5484D;--warn:#E38B00;
+    --card:linear-gradient(150deg,#2E55F0,#1A2F9E);--card-ink:#fff;--card-mut:rgba(255,255,255,.7);--card-bar:rgba(255,255,255,.2);--card-fill:#fff;--card-shadow:0 10px 24px rgba(30,50,160,.28);--card-band:none}
+/* 3안: 등급마다 카드 색 */
+.k3 .t-rookie{--card:linear-gradient(150deg,#22A877,#11724F)}
+.k3 .t-regular{--card:linear-gradient(150deg,#2E55F0,#1A2F9E)}
+.k3 .t-ace{--card:linear-gradient(150deg,#7B4DFF,#4A23B8)}
+
+/* ---------- 프레임 ---------- */
+.ph{width:360px;height:740px;border-radius:44px;border:9px solid #111;overflow:hidden;position:relative;flex:none;background:var(--bg);color:var(--text)}
+.tb{width:680px;height:440px;border-radius:26px;border:10px solid #111;overflow:hidden;position:relative;flex:none;background:var(--bg);color:var(--text)}
+.st{height:38px;display:flex;justify-content:space-between;align-items:center;padding:2px 24px 0;font-size:13px;font-weight:700;color:var(--ink)}
+.scr{padding:4px 16px}
+.hd{display:flex;justify-content:space-between;align-items:center;margin:2px 2px 12px}
+.hd b{font-size:20px;font-weight:900;color:var(--ink);letter-spacing:-.03em}
+.hd span{font-size:12.5px;font-weight:700;color:var(--mut)}
+
+/* ---------- 선수 카드 ---------- */
+.pcw{filter:drop-shadow(0 0 0 transparent)}
+.pcard{position:relative;background:var(--card);color:var(--card-ink);border-radius:22px;padding:16px;
+  clip-path:polygon(0 0,calc(100% - 28px) 0,100% 28px,100% 100%,0 100%);box-shadow:var(--card-shadow)}
+.k1 .pcw{filter:drop-shadow(0 6px 14px rgba(16,24,40,.09))}
+.k3 .pcw{filter:drop-shadow(0 10px 18px rgba(30,50,160,.22))}
+.k1 .pcard::before,.k2 .pcard::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:var(--card-band)}
+.k2 .pcard{border:1px solid #2A3550}
+.pc-top{display:flex;gap:14px;align-items:center}
+.ovr{text-align:center;min-width:64px}
+.ovr b{display:block;font-size:50px;font-weight:900;line-height:.95;letter-spacing:-.04em}
+.ovr small{font-size:10.5px;font-weight:800;letter-spacing:.12em;color:var(--card-mut)}
+.who{flex:1;min-width:0}
+.who .nm{font-size:22px;font-weight:900;letter-spacing:-.03em;display:flex;align-items:center;gap:8px}
+.tier{font-size:11px;font-weight:800;padding:3px 8px;border-radius:99px;background:var(--sf2);color:var(--acc)}
+.k2 .tier{background:rgba(124,242,200,.12)}
+.k3 .tier{background:rgba(255,255,255,.18);color:#fff}
+.who .ty{font-size:12px;font-weight:700;color:var(--card-mut);margin-top:2px}
+.xp{margin-top:8px}
+.xp .bar{height:6px;border-radius:9px;background:var(--card-bar);overflow:hidden}
+.xp .bar i{display:block;height:100%;width:62%;border-radius:9px;background:var(--card-fill)}
+.xp small{display:block;font-size:11px;font-weight:700;color:var(--card-mut);margin-top:4px}
+.attrs{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:14px;padding-top:12px;border-top:1px solid var(--card-bar)}
+.attrs div{text-align:center}
+.attrs b{display:block;font-size:20px;font-weight:900;letter-spacing:-.03em}
+.attrs small{font-size:11px;font-weight:700;color:var(--card-mut)}
+
+/* ---------- 홈 ---------- */
+.train{margin-top:12px;background:var(--sf);border-radius:20px;padding:16px;border:1px solid var(--line)}
+.k2 .train{border-color:var(--line)}
+.train .tt{display:flex;justify-content:space-between;align-items:flex-start}
+.train .lb{font-size:12px;font-weight:800;color:var(--mut)}
+.train h3{font-size:22px;font-weight:900;color:var(--ink);letter-spacing:-.03em;margin-top:2px}
+.train .tm{font-size:26px;font-weight:900;color:var(--ink)}
+.gain{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.gain span{font-size:12px;font-weight:800;padding:5px 10px;border-radius:99px;background:var(--sf2);color:var(--text)}
+.gain span b{color:var(--up)}
+.go{margin-top:12px;width:100%;height:50px;border-radius:15px;background:var(--acc);color:var(--on-acc);font-weight:900;font-size:16px}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.mini div{background:var(--sf);border:1px solid var(--line);border-radius:16px;padding:11px 12px}
+.mini small{display:block;font-size:11.5px;font-weight:700;color:var(--mut)}
+.mini b{font-size:19px;font-weight:900;color:var(--ink);letter-spacing:-.03em}
+.mini b span{font-size:11px;color:var(--mut);font-weight:700;margin-left:2px}
+.tabs{position:absolute;left:0;right:0;bottom:0;height:72px;background:var(--sf);border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:center;padding-bottom:6px;font-size:11.5px;font-weight:700;color:var(--mut)}
+.tabs span{display:flex;flex-direction:column;align-items:center;gap:3px}
+.tabs i{width:22px;height:22px;border-radius:7px;background:var(--sf2);display:block}
+.tabs .on{color:var(--ink)}
+.tabs .on i{background:var(--acc)}
+
+/* ---------- 성장 화면 ---------- */
+.done{text-align:center;margin-top:6px}
+.done small{font-size:12px;font-weight:800;color:var(--up);letter-spacing:.04em}
+.done h2{font-size:20px;font-weight:900;color:var(--ink);letter-spacing:-.03em}
+.big-card{margin:14px 24px 0}
+.big-card .pcard{text-align:center;padding:20px 16px 18px}
+.big-card .ovr b{font-size:84px}
+.big-card .up{display:inline-block;margin-top:6px;font-size:13px;font-weight:900;padding:4px 10px;border-radius:99px;background:var(--up);color:#fff}
+.k2 .big-card .up{color:#0F1420}
+.big-card .nm{justify-content:center;margin-top:10px}
+.big-card .xp{max-width:220px;margin:10px auto 0}
+.big-card .xp .bar i{width:74%}
+.rows{margin-top:16px;background:var(--sf);border:1px solid var(--line);border-radius:20px;padding:6px 14px}
+.rw{display:grid;grid-template-columns:56px 1fr 64px;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px;font-weight:700;color:var(--text)}
+.rw:last-child{border-bottom:0}
+.rw .bar{height:6px;border-radius:9px;background:var(--sf2);overflow:hidden;position:relative}
+.rw .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:9px;background:var(--mut);opacity:.45}
+.rw .bar em{position:absolute;top:0;bottom:0;background:var(--up);border-radius:0 9px 9px 0}
+.rw .v{text-align:right;font-weight:900;color:var(--ink)}
+.rw .v span{color:var(--up);font-size:12px;margin-left:3px}
+.rw.hit{color:var(--ink)}
+.ok{margin-top:14px;width:100%;height:50px;border-radius:15px;background:var(--acc);color:var(--on-acc);font-weight:900;font-size:16px}
+
+/* ---------- 감독 태블릿 ---------- */
+.tbin{padding:14px 18px}
+.tbtop{display:flex;justify-content:space-between;align-items:center}
+.tbtop b{font-size:20px;font-weight:900;color:var(--ink);letter-spacing:-.03em}
+.tbtop b span{color:var(--acc);margin-left:6px}
+.k3 .tbtop b span{color:#2E55F0}
+.tbtop small{font-size:12px;font-weight:700;color:var(--mut)}
+.roster{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin-top:12px}
+.mc{position:relative;background:var(--card);color:var(--card-ink);border-radius:14px;padding:9px 8px 8px;text-align:left;
+  clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%);box-shadow:var(--card-shadow)}
+.k1 .mc{border:1px solid var(--line);box-shadow:none}
+.k2 .mc{border:1px solid #2A3550;box-shadow:none}
+.mc .no{font-size:22px;font-weight:900;line-height:1;letter-spacing:-.03em}
+.mc .ps{font-size:10px;font-weight:800;color:var(--card-mut)}
+.mc .o{font-size:11px;font-weight:800;color:var(--card-mut);margin-top:8px}
+.mc .o b{font-size:16px;color:var(--card-ink);margin-left:2px}
+.mc .r{font-size:11.5px;font-weight:900;margin-top:2px}
+.mc .r.dn{color:var(--down)}.mc .r.upx{color:var(--up)}.mc .r.eq{color:var(--card-mut)}
+.k3 .mc .r.dn{color:#FFD1D3}.k3 .mc .r.upx{color:#C9FFE6}
+.mc.flag,.k1 .mc.flag,.k2 .mc.flag{box-shadow:inset 0 0 0 2.5px var(--down)}
+.mc.bench{opacity:.92}
+.mc.bench::after{content:"벤치";position:absolute;right:6px;bottom:6px;font-size:9.5px;font-weight:800;color:var(--card-mut)}
+.tgrid{display:grid;grid-template-columns:1.05fr 1fr;gap:10px;margin-top:12px}
+.box{background:var(--sf);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.box .lb{font-size:11px;font-weight:800;color:var(--mut);letter-spacing:.02em}
+.box h4{font-size:15px;font-weight:900;color:var(--ink);letter-spacing:-.02em;margin:3px 0 2px}
+.box p{font-size:12px;color:var(--text)}
+.attr3{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:8px}
+.attr3 div{text-align:center;background:var(--sf2);border-radius:9px;padding:5px 0;font-size:10.5px;font-weight:700;color:var(--mut)}
+.attr3 b{display:block;font-size:15px;color:var(--ink)}
+.attr3 .bad b{color:var(--down)}
+.opt{display:grid;gap:6px;margin-top:8px}
+.opt div{display:grid;grid-template-columns:22px 1fr;gap:8px;align-items:start;background:var(--sf2);border-radius:11px;padding:7px 9px;font-size:11.5px;color:var(--text)}
+.opt div b{width:22px;height:22px;border-radius:7px;background:var(--acc);color:var(--on-acc);display:grid;place-items:center;font-size:12px}
+.opt div+div b{background:var(--line);color:var(--ink)}
+.opt strong{display:block;color:var(--ink);font-size:12.5px}
+.opt .e{color:var(--up);font-weight:800}.opt .s{color:var(--down);font-weight:800}
+.after{margin-top:10px;font-size:11.5px;font-weight:700;color:var(--mut);display:flex;align-items:center;gap:6px}
+.after b{color:var(--ink)}
+
+.note{max-width:1520px;margin:-36px auto 60px;background:#fff;border-radius:18px;padding:14px 18px;font-size:13.5px;color:#333}
+.note b{font-weight:800}
+</style>
+</head>
+<body>
+
+<div class="intro">
+ <h1>나라는 선수를 키운다 · 3가지 강도</h1>
+ <p>2차의 "선수 카드"를 덜 과하게 다듬었어요. 화면 구조는 셋 다 같고 색과 카드 표현만 달라요. 버전마다 ① 홈 ② 운동을 끝낸 뒤 능력치가 오르는 화면 ③ 감독용 세트 사이 브리핑이에요. 감독 화면도 같은 카드 틀을 쓰고, 능력치만 종목(배구) 항목으로 바뀌어요.</p>
+ <div class="toc"><a href="#k1">1. 라이트 클린</a><a href="#k2">2. 다크 미니멀</a><a href="#k3">3. 등급 컬러</a></div>
+</div>
+
+<section class="v k1" id="k1" data-name="1. 라이트 클린" data-desc="흰 바탕 · 파란 포인트 하나 · 카드는 얇은 띠로만 구분"></section>
+<section class="v k2" id="k2" data-name="2. 다크 미니멀" data-desc="어두운 남색 바탕 · 민트 포인트 하나 · 무늬 없음"></section>
+<section class="v k3" id="k3" data-name="3. 등급 컬러" data-desc="따뜻한 밝은 바탕 · 카드 색이 등급을 나타냄 (루키 초록 · 레귤러 파랑 · 에이스 보라)"></section>
+
+<template id="tpl">
+ <div class="vh"><b class="vn"></b><span class="vd"></span></div>
+ <div class="vrow">
+
+  <!-- ① 홈 -->
+  <div><div class="ph">
+   <div class="st"><span>9:41</span><span>●●▮</span></div>
+   <div class="scr">
+    <div class="hd"><b>12.22 화</b><span>시즌 1 · 3주차</span></div>
+    <div class="pcw"><div class="pcard t-regular">
+     <div class="pc-top">
+      <div class="ovr"><b class="n">70</b><small>OVR</small></div>
+      <div class="who"><div class="nm">나 <span class="tier">레귤러</span></div><div class="ty">파워형 · 하체 강화 중</div>
+       <div class="xp"><div class="bar"><i></i></div><small>에이스까지 340 XP</small></div></div>
+     </div>
+     <div class="attrs">
+      <div><b class="n">72</b><small>근력</small></div><div><b class="n">64</b><small>지구력</small></div><div><b class="n">58</b><small>유연성</small></div><div><b class="n">88</b><small>꾸준함</small></div><div><b class="n">69</b><small>영양</small></div>
+     </div>
+    </div></div>
+
+    <div class="train">
+     <div class="tt"><div><div class="lb">오늘 훈련 · 헬스장</div><h3>하체 &amp; 코어</h3></div><div class="tm n">18:30</div></div>
+     <div class="gain"><span>근력 <b>+2</b></span><span>꾸준함 <b>+1</b></span><span><b>+120</b> XP</span></div>
+     <button class="go" type="button">시작</button>
+    </div>
+
+    <div class="mini">
+     <div><small>식단</small><b class="n">1,450<span>/2,100</span></b></div>
+     <div><small>물</small><b class="n">1.2<span>/2L</span></b></div>
+     <div><small>연속</small><b class="n">12<span>일</span></b></div>
+    </div>
+   </div>
+   <nav class="tabs"><span><i></i>검색</span><span><i></i>식단</span><span class="on"><i></i>홈</span><span><i></i>운동</span><span><i></i>기록</span></nav>
+  </div><div class="cap">① 홈: 내 카드가 맨 위, 오늘 훈련으로 오를 능력치 미리 보기</div></div>
+
+  <!-- ② 성장 -->
+  <div><div class="ph">
+   <div class="st"><span>9:41</span><span>●●▮</span></div>
+   <div class="scr">
+    <div class="done"><small>훈련 완료 · 52분</small><h2>하체 &amp; 코어</h2></div>
+    <div class="big-card pcw"><div class="pcard t-regular">
+     <div class="ovr"><b class="n">71</b><small>OVR</small></div>
+     <span class="up">70 → 71</span>
+     <div class="nm" style="display:flex;align-items:center;gap:8px;font-size:20px;font-weight:900">나 <span class="tier">레귤러</span></div>
+     <div class="xp"><div class="bar"><i></i></div><small>에이스까지 220 XP (+120)</small></div>
+    </div></div>
+    <div class="rows">
+     <div class="rw hit"><span>근력</span><div class="bar"><i style="width:72%"></i><em style="left:72%;width:2%"></em></div><span class="v n">74<span>+2</span></span></div>
+     <div class="rw"><span>지구력</span><div class="bar"><i style="width:64%"></i></div><span class="v n">64</span></div>
+     <div class="rw"><span>유연성</span><div class="bar"><i style="width:58%"></i><em style="left:58%;width:1%"></em></div><span class="v n">59<span>+1</span></span></div>
+     <div class="rw hit"><span>꾸준함</span><div class="bar"><i style="width:88%"></i><em style="left:88%;width:1%"></em></div><span class="v n">89<span>+1</span></span></div>
+     <div class="rw"><span>영양</span><div class="bar"><i style="width:69%"></i></div><span class="v n">69</span></div>
+    </div>
+    <button class="ok" type="button">확인</button>
+   </div>
+  </div><div class="cap">② 운동을 끝내면: 능력치가 오르고 종합 점수 상승</div></div>
+
+  <!-- ③ 감독 -->
+  <div><div class="tb"><div class="tbin">
+   <div class="tbtop"><b>2세트 종료<span>1 : 1</span></b><small>25:21 · 22:25 · 우리 팀 vs 상대</small></div>
+   <div class="roster">
+    <div class="mc t-regular flag"><div class="no">3</div><div class="ps">레프트</div><div class="o">OVR<b>74</b></div><div class="r dn">▼ 5.8</div></div>
+    <div class="mc t-ace"><div class="no">7</div><div class="ps">레프트</div><div class="o">OVR<b>78</b></div><div class="r upx">▲ 7.6</div></div>
+    <div class="mc t-regular"><div class="no">9</div><div class="ps">센터</div><div class="o">OVR<b>71</b></div><div class="r eq">— 6.4</div></div>
+    <div class="mc t-ace"><div class="no">5</div><div class="ps">세터</div><div class="o">OVR<b>76</b></div><div class="r eq">— 6.9</div></div>
+    <div class="mc t-regular"><div class="no">1</div><div class="ps">라이트</div><div class="o">OVR<b>69</b></div><div class="r eq">— 6.6</div></div>
+    <div class="mc t-regular"><div class="no">14</div><div class="ps">리베로</div><div class="o">OVR<b>73</b></div><div class="r upx">▲ 7.2</div></div>
+    <div class="mc t-rookie bench"><div class="no">12</div><div class="ps">레프트</div><div class="o">OVR<b>70</b></div><div class="r upx">리시브 ↑</div></div>
+   </div>
+   <div class="tgrid">
+    <div class="box"><div class="lb">문제 · 3번</div><h4>리시브 효율 48% → 21%</h4><p>상대 서브가 3번 쪽으로 몰리고 있어요. 로테이션 4에서 6실점.</p>
+     <div class="attr3"><div class="bad"><b>41</b>리시브</div><div><b>77</b>공격</div><div><b>62</b>블로킹</div><div><b>70</b>서브</div><div><b>68</b>체력</div></div>
+     <div class="after">경기 후 → <b>3번 카드에 리시브 훈련 처방</b></div></div>
+    <div class="box"><div class="lb">선택지</div>
+     <div class="opt">
+      <div><b>A</b><span><strong>3번 → 12번 교체</strong><span class="e">리시브 안정</span> · <span class="s">공격 옵션 줄어듦</span></span></div>
+      <div><b>B</b><span><strong>그대로, 리베로가 3번 자리 커버</strong><span class="e">공격 유지</span> · <span class="s">리베로 부담 커짐</span></span></div>
+     </div></div>
+   </div>
+  </div></div><div class="cap">③ 감독: 같은 카드 틀로 선수 명단, 오늘 경기 평점, 문제와 선택지</div></div>
+
+ </div>
+</template>
+
+<div class="note" id="noteAll"></div>
+
+<script>
+const tpl=document.getElementById('tpl');
+document.querySelectorAll('section.v').forEach(s=>{
+ s.appendChild(tpl.content.cloneNode(true));
+ s.querySelector('.vn').textContent=s.dataset.name;
+ s.querySelector('.vd').textContent=s.dataset.desc;
+});
+document.getElementById('noteAll').innerHTML=
+ '<b>공통으로 정한 것</b> · 능력치 5개(근력·지구력·유연성·꾸준함·영양)의 평균이 종합(OVR) · 운동·식단 기록이 XP와 능력치로 바뀜 · 등급 루키 → 레귤러 → 에이스 → 레전드 · 능력치 구성으로 유형(파워형·지구력형·밸런스형) · 감독 화면은 같은 카드에 종목 능력치';
+document.body.appendChild(document.getElementById('noteAll'));
+</script>
+</body>
+</html>
