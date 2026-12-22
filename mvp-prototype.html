@@ -20,7 +20,10 @@ const FOODS_TODAY = [
   { meal: "아침", name: "그릭요거트와 바나나", kcal: 290, c: 40, p: 15, f: 7, time: "08:20" },
   { meal: "점심", name: "닭가슴살 샐러드와 현미밥", kcal: 540, c: 60, p: 45, f: 12, time: "12:40" }
 ];
-const FRIDGE = ["달걀 6개", "닭가슴살 3팩", "브로콜리", "현미밥 2개", "그릭요거트", "바나나"];
+/* 냉장고 예시 재료. 이름에 '냉동'·'만두'·'새우'·'닭가슴살'이 들어가면 냉동칸에 놓인다 (FROZEN) */
+const FRIDGE = ["달걀 6개", "닭가슴살 3팩", "브로콜리", "현미밥 2개", "그릭요거트", "바나나",
+  "두부 1모", "양파 2개", "토마토 3개", "우유 1병", "고구마 4개", "양상추", "사과 2개", "오이 2개", "버섯",
+  "김치", "슬라이스 치즈", "연어 1팩", "냉동 새우 1봉", "만두 1봉", "냉동 블루베리"];
 /* 이번 주 계획 (일요일 시작). time = 그날 운동하러 갈 시각 (요구사항 64) */
 const WEEK = [
   { date: "2026-11-08", kind: "workout", time: "19:00", title: "하체 루틴", sub: "헬스장 · 4종목" },
@@ -1836,7 +1839,9 @@ const foods=FOODS_TODAY.map(f=>({...f}));
 const fridge=[...FRIDGE];
 /* 물·영양제 (식단 탭). cups는 자주 마시는 컵 용량, 최대 3개. log는 오늘 마신 기록 [시각, ml]. 이 브라우저에 저장 */
 const CUP_MAX=3;
-const DRINK_DEMO={goal:2000,cups:[250,500],log:[['08:10',250],['10:40',500],['13:20',250]],supps:[{name:'비타민 D',when:'아침',n:1,took:'08:15'},{name:'오메가3',when:'저녁',n:1,took:null},{name:'유산균',when:'아침',n:1,took:'08:15'}]};
+const DRINK_DEMO={goal:2000,cups:[250,500],log:[['08:10',250],['10:40',500],['13:20',250]],supps:[{name:'비타민 D',when:'아침',n:1,took:'08:15'},{name:'유산균',when:'아침',n:1,took:'08:15'},{name:'종합비타민',when:'아침',n:1,took:'08:15'},{name:'비타민 C',when:'점심',n:1,took:'12:50'},{name:'오메가3',when:'저녁',n:2,took:null},{name:'마그네슘',when:'자기 전',n:1,took:null}]};
+/* 영양제 추가할 때 고를 수 있는 목록 [이름, 보통 먹는 때, 몇 알]. 고르면 때·알 수가 자동으로 채워진다 */
+const SUPP_DB=[['비타민 D','아침',1],['비타민 C','점심',1],['종합비타민','아침',1],['비타민 B군','아침',1],['오메가3','저녁',2],['유산균','아침',1],['마그네슘','자기 전',1],['칼슘','저녁',1],['아연','저녁',1],['철분','아침',1],['루테인','점심',1],['밀크씨슬','아침',1],['단백질 쉐이크','점심',1],['크레아틴','점심',1],['콜라겐','자기 전',1],['코엔자임 Q10','아침',1],['엽산','아침',1],['홍삼','아침',1]];
 const drink=JSON.parse(JSON.stringify(DRINK_DEMO));
 const groups=GROUPS.map(g=>({...g}));
 let routineKey='lower',ROUTINE=ROUTINES.lower.list;
@@ -3063,9 +3068,11 @@ function openCups(){
 function openSupp(){
  const f=el('div','form'),lab=(t,x)=>{const l=el('label',null,t);l.append(x);return l};
  const name=el('input','field');name.placeholder='예: 비타민 D';
+ const dl=el('datalist');dl.id='suppDb';SUPP_DB.filter(([nm])=>!drink.supps.some(x=>x.name===nm)).forEach(([nm])=>{const o=el('option');o.value=nm;dl.append(o)});name.setAttribute('list','suppDb');f.append(dl);
  const when=el('select','field');['아침','점심','저녁','자기 전'].forEach(w=>when.append(el('option',null,w)));
  const n=el('input','field num');n.type='number';n.min='1';n.value='1';
  const two=el('div','two');two.append(lab('언제',when),lab('몇 알',n));f.append(lab('이름',name),two);
+ name.oninput=()=>{const d=SUPP_DB.find(x=>x[0]===name.value.trim());if(d){when.value=d[1];n.value=d[2]}};
  openSheet('영양제 추가',f,[{label:'추가',cls:'primary',keep:true,fn:()=>{if(!name.value.trim()){toast('이름을 적어 주세요');return false}
   drink.supps.push({name:name.value.trim(),when:when.value,n:Math.max(1,+n.value||1),took:null});saveDrink();renderDrink();toast(`${name.value.trim()}를 추가했어요`)}},{label:'취소',cls:'plain'}]);
 }
@@ -3102,7 +3109,7 @@ $('photoIn').onchange=e=>{
 /* ---- 냉장고 (요구사항 10·11·45~47) ---- */
 let dietView='main';
 const FROZEN=['냉동','만두','아이스','새우','닭가슴살'];
-const ING_IC={달걀:'🥚',계란:'🥚',닭가슴살:'🍗',브로콜리:'🥦',현미밥:'🍚',밥:'🍚',그릭요거트:'🥛',요거트:'🥛',우유:'🥛',바나나:'🍌',연어:'🐟',두부:'🧈',양파:'🧅',당근:'🥕',토마토:'🍅',사과:'🍎',고구마:'🍠',감자:'🥔',양상추:'🥬',상추:'🥬',새우:'🦐',소고기:'🥩',돼지고기:'🥓',치즈:'🧀',버섯:'🍄',아보카도:'🥑',만두:'🥟',김치:'🌶️',오이:'🥒',빵:'🍞'};
+const ING_IC={블루베리:'🫐',치즈:'🧀',시금치:'🥬',오트밀:'🥣',파프리카:'🫑',마늘:'🧄',레몬:'🍋',달걀:'🥚',계란:'🥚',닭가슴살:'🍗',브로콜리:'🥦',현미밥:'🍚',밥:'🍚',그릭요거트:'🥛',요거트:'🥛',우유:'🥛',바나나:'🍌',연어:'🐟',두부:'🧈',양파:'🧅',당근:'🥕',토마토:'🍅',사과:'🍎',고구마:'🍠',감자:'🥔',양상추:'🥬',상추:'🥬',새우:'🦐',소고기:'🥩',돼지고기:'🥓',치즈:'🧀',버섯:'🍄',아보카도:'🥑',만두:'🥟',김치:'🌶️',오이:'🥒',빵:'🍞'};
 const ingBase=x=>x.replace(/\s*\d+\s*(개|팩|봉|병|모|알|g|kg|ml|L)?$/,'').trim();
 const ingIcon=x=>{const b=ingBase(x);const k=Object.keys(ING_IC).sort((a,c)=>c.length-a.length).find(k=>b.includes(k));return k?ING_IC[k]:'🥫'};
 const hasIng=k=>fridge.some(x=>{const b=ingBase(x);return b.includes(k)||(b.length>1&&k.includes(b))});
