@@ -4159,6 +4159,8 @@ function useDemo(){
  const wasFresh=setup.fresh||!!setup.sample;delete setup.sample;   /* 무작위 데이터는 지우고 예시로 */
  applyPlan(DEMO_WEEK);setup.plan=DEMO_WEEK.map(planOf);
  kcalGoal=KCAL_GOAL;macroGoal={...MACRO_GOAL};setup.diet={kcal:KCAL_GOAL,macro:{...MACRO_GOAL},demo:true};setup.fresh=false;saveSetup();
+ if(!fridge.length)fridge.push(...FRIDGE);
+ if(!drink.supps.length){drink.supps=JSON.parse(JSON.stringify(DRINK_DEMO.supps));saveDrink()}
  if(wasFresh){location.reload();return}   /* 비워 둔 지난 기록을 다시 불러오려면 새로 연다 */
  render();
 }
@@ -4263,7 +4265,11 @@ function initSetup(){
  if(setup.plan)applyPlan(setup.plan);
  if(setup.diet){kcalGoal=setup.diet.kcal;macroGoal=setup.diet.macro}
  if(setup.sample){delete setup.sample;saveSetup()}   /* 예전 '데이터 입력' 버튼으로 넣은 무작위 기록은 버리고 예시 기록을 쓴다 */
- if(setup.drink){const d=JSON.parse(JSON.stringify(setup.drink));if((d.day||DEMO_BASE)!==TODAY){if(d.day){const h=drinkHist(d.day);h.log=d.log||[];(d.supps||[]).forEach(x=>{if(x.took)h.took[x.name]=x.took});saveSetup()}d.log=[];(d.supps||[]).forEach(x=>x.took=null)}delete d.day;Object.assign(drink,d)}   /* 물·영양제는 하루 단위 */
+ if(setup.drink){const d=JSON.parse(JSON.stringify(setup.drink));if((d.day||DEMO_BASE)!==TODAY){if(d.day){const h=drinkHist(d.day);h.log=d.log||[];(d.supps||[]).forEach(x=>{if(x.took)h.took[x.name]=x.took});saveSetup()}d.log=[];(d.supps||[]).forEach(x=>x.took=null)}delete d.day;
+  /* 2026-12-23: 저장된 영양제가 예전 예시 3개 그대로면 새 예시 6개로 바꾼다 (먹은 시각은 이어받음) */
+  const old=['비타민 D','오메가3','유산균'],sv=d.supps||[];
+  if(sv.length===3&&sv.every(x=>old.includes(x.name))){const tk={};sv.forEach(x=>tk[x.name]=x.took);d.supps=DRINK_DEMO.supps.map(x=>({...x,took:x.name in tk?tk[x.name]:(d.log&&d.log.length?x.took:null)}))}
+  Object.assign(drink,d)}   /* 물·영양제는 하루 단위 */
  if(setup.bodyrec)bodyRecs.splice(0,bodyRecs.length,...setup.bodyrec);if(setup.goals)goals.splice(0,goals.length,...setup.goals);
  if(setup.stretch)Object.assign(stOv,setup.stretch);
  if(setup.trt)Object.assign(typeRts,setup.trt);
