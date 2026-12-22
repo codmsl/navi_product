@@ -411,16 +411,18 @@ const REQS = [
 .phone.ipad .tabs button{padding:10px 0;font-size:11.5px}
 .phone.ipad .tabs button.on::before{top:50%;left:0;width:3px;height:28px;transform:translateY(-50%)}
 .phone.ipad #s-home.on{display:grid;grid-template-columns:1fr 1fr;column-gap:18px;align-content:start;align-items:start;padding:16px 36px 40px;
- grid-template-areas:"head head" "ad ad" "sec sec" "today kcal" "streak week" "foot foot"}
-.phone.ipad #s-home>#dayBox{grid-area:head;overflow:clip}
+ grid-template-areas:"hd hd" "head today" "bento today" "week week" "ad ad"}
+.phone.ipad #s-home>#weekSec{margin-top:6px}
+.phone.ipad #s-home>#todayCard{margin-top:0}
+.phone.ipad #s-home>#bento{margin-top:10px}
+.phone.ipad .fvid.live{aspect-ratio:21/9}
+.phone.ipad #s-home>.hhd{grid-area:hd}
+.phone.ipad #s-home>#bento{grid-area:bento}
+.phone.ipad #s-home>#dayBox{grid-area:head;overflow:clip;margin-top:0}
 .phone.ipad #s-home>#adCard{grid-area:ad}
-.phone.ipad #s-home>.dsec-h{grid-area:sec}
 .phone.ipad #s-home>#todayCard{grid-area:today}
-.phone.ipad #s-home>#kcalCard{grid-area:kcal}
-.phone.ipad #s-home>#streakCard{grid-area:streak}
 .phone.ipad #s-home>#weekSec{grid-area:week}
-.phone.ipad #s-home>#weekSec>.dsec-h{margin-top:12px}
-.phone.ipad #s-home>.foot{grid-area:foot}
+.phone.ipad #s-home>#weekSec>.dsec-h{margin-top:0}
 .phone.ipad .ob{top:34px;padding:16px max(32px,calc((100% - 560px)/2)) 32px}
 .phone.ipad .toast{left:50%;right:auto;width:420px;transform:translate(-50%,10px);bottom:32px}
 .phone.ipad .toast.on{transform:translate(-50%,0)}
@@ -1437,7 +1439,7 @@ html.embed .phone.ipad{box-shadow:none}
 .sfoot .hint{width:100%;text-align:center;font-size:13px;color:var(--mut);padding-bottom:16px}
 /* ===== 스포티 (2026-12-23) ===== */
 /* 큰 숫자: 좁고 기울어진 글꼴. 한글이 섞이는 칸은 빼고 숫자만 있는 칸에만 */
-.daybox .dp b,.clock,.kbig b,#kcalNum,.big .pct,.streak-n,.runbig b,.trio b,.rhero b,.gsum b,.xhead b,.kpick b,.food .kc,.wd b,.sd b,.tr .no,.tr input,.goal .gt .pc,.glist .goal .pc,.dstats b,.spn b,.bvals b,.mgoal b{font-family:var(--nf);font-style:italic;font-weight:800;letter-spacing:0}
+.daybox .dp b,.clock,.kbig b,#kcalNum,#kcalOnly,.big .pct,.streak-n,.runbig b,.trio b,.rhero b,.gsum b,.xhead b,.kpick b,.food .kc,.wd b,.sd b,.tr .no,.tr input,.goal .gt .pc,.glist .goal .pc,.dstats b,.spn b,.bvals b,.mgoal b{font-family:var(--nf);font-style:italic;font-weight:800;letter-spacing:0}
 .daybox .dp b{font-size:78px;line-height:.85}
 .daybox .dp b small{font-size:36px;margin-left:1px}
 .clock{font-size:58px;line-height:.9;margin-top:8px}
@@ -1487,6 +1489,98 @@ html.embed .phone.ipad{box-shadow:none}
 .restart{background:#0E1322}
 .toast{background:#05070D;color:#fff}
 
+/* ---- 홈 (2026-12-23, design/sporty-direction.html 홈 배치) ---- */
+.hhd{display:flex;justify-content:space-between;align-items:center;margin:2px 2px 12px}
+.hhd h1{font-size:14px;font-weight:700;color:var(--mut);display:flex;align-items:baseline;gap:8px}
+.hhd h1 b{font-family:var(--nf);font-style:italic;font-weight:800;font-size:34px;line-height:1;color:var(--ink);letter-spacing:0}
+.hhd .round{box-shadow:inset 0 0 0 2px var(--accent)}
+.daybox{display:flex;align-items:center;gap:16px;padding:18px;border-radius:28px;margin-top:0}
+.daybox .water{display:none}
+.dring{width:112px;height:112px;flex:none;position:relative}
+.dring svg{width:100%;height:100%;transform:rotate(-90deg);display:block}
+.dring circle{fill:none;stroke:rgba(0,0,0,.16);stroke-width:12}
+.dring circle.v{stroke:#fff;stroke-linecap:round;transition:stroke-dashoffset 1.2s cubic-bezier(.3,.7,.3,1)}
+.dring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--nf);font-style:italic;font-weight:800;font-size:44px;color:#fff;padding-right:3px;letter-spacing:0}
+.dring b small{font-size:21px;margin-left:1px}
+.daybox .di{flex:1;display:block;min-width:0;position:relative;z-index:1}
+.daybox .di .lbl{display:block;font-size:11px;font-weight:800;letter-spacing:.06em;color:rgba(255,255,255,.8);margin-bottom:6px}
+.daybox #dayItems{display:grid;gap:7px}
+.daybox .di button.it{display:grid;grid-template-columns:44px 1fr 38px;align-items:center;gap:8px;background:none;padding:0;border-radius:0;text-align:left}
+.daybox .di .it small{font-size:12.5px;font-weight:800;color:#fff}
+.daybox .di .it .bar{height:6px;margin:0;background:rgba(0,0,0,.16)}
+.daybox .di .it .bar i{background:#fff}
+.daybox .di .it b{font-family:var(--nf);font-style:italic;font-weight:800;font-size:17px;text-align:right;color:#fff;letter-spacing:0}
+#todayCard{margin-top:12px;padding:18px}
+#todayCard .plan-top{align-items:flex-start;gap:10px}
+#todayCard .label{color:var(--mut)}
+#todayCard .plan-title{color:var(--ink);margin-top:8px;line-height:1.15}
+#todayCard .plan-sub{color:var(--mut);font-weight:600;margin-top:6px}
+#todayCard .plan-sub .chg{color:var(--accent)}
+#todayCard .ptime{font-family:var(--nf);font-style:italic;font-weight:800;font-size:36px;line-height:1;color:var(--ink);letter-spacing:0}
+#todayCard .plan-alt{color:var(--mut)}#todayCard .plan-alt:hover{color:var(--ink);background:var(--bg)}
+#todayCard .cta-lime{height:56px;font-size:17px;border-radius:18px}
+.bento{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px;margin-top:10px}
+.tile{margin:0!important;border-radius:22px;padding:14px;min-height:118px;display:flex;flex-direction:column;justify-content:space-between;text-align:left}
+.tile .lbl{font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--mut)}
+.tile .card-h .more{padding:0}
+.tile .big{margin-top:10px;font-size:36px;line-height:1;justify-content:flex-start;gap:6px}
+.tile .big small{font-family:Pretendard,sans-serif;font-style:normal;font-size:13px;font-weight:700;margin-left:4px;color:var(--mut)}
+.tile .big .pct{font-size:15px;margin-left:auto}
+.tile .bar{margin-top:10px;height:7px}
+.tlink{margin-top:8px;font-size:12.5px;font-weight:800;color:var(--accent);text-align:left}
+.tile.mline{background:var(--card);color:var(--ink);align-items:stretch;gap:0}
+.tile.mline b{font-size:15px;line-height:1.25}
+.tile.mline b em{font-family:var(--nf);font-style:italic;font-weight:800;font-size:38px;margin-right:2px;letter-spacing:0;display:inline-block;line-height:1}
+.tile.mline small{margin-top:4px}
+#s-home .ad{margin-top:10px}
+/* ---- 운동 중 (2026-12-23, 시안 운동 중 화면) ---- */
+#s-workout.inlive>.head{display:none}
+.lv-head{margin-top:4px}
+.lv-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.lv-st{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--accent)}
+.lv-st i{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft);animation:lvp 1.6s ease-in-out infinite}
+.lv-st.paused{color:var(--mut)}.lv-st.paused i{background:var(--mut);box-shadow:none;animation:none}
+@keyframes lvp{50%{opacity:.35}}
+.lv-head .r{font-size:12.5px;font-weight:700;color:var(--mut);text-align:right}
+.lv-head .clock{font-size:96px;line-height:.95;color:var(--ink);margin:6px 0 2px}
+.segs{display:flex;gap:4px;margin:10px 0 4px}
+.segs i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.segs i.d{background:var(--accent)}
+.lv-run .runbig span,.lv-run .trio small,.lv-run .spark-cap{color:var(--mut)}
+.lv-run .runbig b,.lv-run .trio b{color:var(--ink)}.lv-run .trio .hot{color:var(--accent)}
+.lv-run .runbig{margin-top:2px;justify-content:flex-start;gap:8px}
+.lv-ex{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin:22px 2px 4px}
+.lv-ex small{font-size:12.5px;color:var(--mut);font-weight:600}
+.lv-ex h2{font-size:26px;font-weight:900;color:var(--ink);letter-spacing:-.04em;line-height:1.15}
+.pills{display:flex;gap:6px;flex:none}
+.xpill{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;padding:8px 12px;border-radius:12px;background:var(--card);color:var(--ink)}
+.xpill svg{width:13px;height:13px}
+.xpill.on{background:var(--accent-soft);color:var(--accent)}
+.lsets{display:grid;gap:6px;margin-top:12px}
+.lset{display:grid;grid-template-columns:30px 1fr 1fr 44px;align-items:center;gap:8px;background:var(--card);border-radius:16px;padding:8px 10px 8px 14px;border:2px solid transparent}
+.lset .no{font-family:var(--nf);font-style:italic;font-weight:800;font-size:21px;color:var(--mut)}
+.lset .v{display:flex;align-items:baseline;min-width:0}
+.lset .v input{min-width:0;background:none;border:0;padding:2px 0;font-family:var(--nf);font-style:italic;font-weight:800;font-size:32px;line-height:1;color:var(--ink);-moz-appearance:textfield;outline:none;border-radius:6px}
+.lset .v input:focus{background:var(--bg)}
+.lset .v input::-webkit-inner-spin-button,.lset .v input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.lset .v small{font-size:12px;font-weight:700;color:var(--mut);margin-left:3px;flex:none}
+.lset .ck{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--bg);color:var(--off);justify-self:end}
+.lset .ck svg{width:18px;height:18px}
+.lset.cur{border-color:var(--accent)}
+.lset.cur .no{color:var(--accent)}
+.lset.cur .ck{color:var(--mut)}
+.lset.done .ck{background:var(--accent);color:#fff}
+.lset.done .v input{color:var(--mut)}
+.restx{margin-top:10px;display:flex;align-items:center;gap:14px;background:var(--card);border-radius:20px;padding:12px 16px 12px 14px}
+.restx .rg{width:56px;height:56px;flex:none}
+.restx .rg svg{width:100%;height:100%;transform:rotate(-90deg);display:block}
+.restx .rg circle{fill:none;stroke:var(--line);stroke-width:12}
+.restx .rg circle.v{stroke:var(--accent);stroke-linecap:round}
+.restx .tx{flex:1;min-width:0}
+.restx .tx b{display:block;color:var(--ink);font-size:14px;font-weight:800}
+.restx .tx small{color:var(--mut);font-size:12px;margin-right:8px}
+.restx .clock{font-size:46px;color:var(--ink);margin:0}
+.cta.xl{height:62px;font-size:18px;font-weight:900;border-radius:20px;margin-top:12px}
 @media (max-width:820px){
  .restart{top:auto;bottom:96px;left:auto;right:12px;padding:8px 12px;font-size:12.5px;opacity:.85}
  .restart.fill{top:auto;bottom:140px}
@@ -1599,17 +1693,14 @@ html.embed .phone.ipad{box-shadow:none}
 
  <!-- 홈 -->
  <section class="screen on" id="s-home" aria-label="홈">
-  <div class="daybox" id="dayBox">
-   <div class="water none" id="dayWater" aria-hidden="true"><svg class="bk" viewBox="0 0 800 20" preserveAspectRatio="none"><path d="M0 10q50-14 100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0V20H0z"/></svg><svg class="ft" viewBox="0 0 800 14" preserveAspectRatio="none"><path d="M0 7q100-12 200 0t200 0t200 0t200 0V14H0z"/></svg></div>
-   <div class="dt"><h1 id="homeDate"></h1>
+  <div class="hhd"><h1 id="homeDate"></h1>
    <button class="round" id="profileBtn" type="button" aria-label="나의 운동 성향"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg></button></div>
-   <div class="dp"><b class="num" id="dayPct"></b><div><strong>오늘 달성률</strong><span id="dayMsg"></span></div></div>
-   <div class="di" id="dayItems"></div>
+  <div class="daybox" id="dayBox">
+   <div class="water none" id="dayWater" aria-hidden="true"></div>
+   <div class="dring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42"/><circle class="v" id="dayRing" cx="50" cy="50" r="42" stroke-dasharray="264" stroke-dashoffset="264"/></svg><b class="num" id="dayPct"></b></div>
+   <div class="di"><span class="lbl">오늘 달성률</span><div id="dayItems"></div><span id="dayMsg" hidden></span></div>
   </div>
-  <!-- 광고 영역 (예시 배너) -->
-  <div class="ad" id="adCard" aria-label="광고"></div>
-  <div class="dsec-h">오늘 상태</div>
-  <div class="dark" id="todayCard">
+  <div class="card" id="todayCard">
    <div id="planEmpty" hidden>
     <span class="label">TODAY'S PLAN</span>
     <div class="plan-title">아직 운동 계획이 없어요</div>
@@ -1617,33 +1708,34 @@ html.embed .phone.ipad{box-shadow:none}
     <button class="cta-lime" id="rtStart" type="button">운동 목표 설정 <span>→</span></button>
    </div>
    <div id="planFull">
-   <div class="plan-top"><span class="label" id="planLabel">TODAY'S PLAN</span><span class="label">오늘의 운동</span></div>
-   <div class="plan-title" id="planTitle"></div>
+   <div class="plan-top"><div><span class="label" id="planLabel">TODAY'S PLAN</span><div class="plan-title" id="planTitle"></div></div><b class="ptime num" id="planTime"></b></div>
    <div class="plan-sub" id="planSub"></div>
    <button class="cta-lime" id="startBtn" type="button"></button>
    <button class="plan-alt" id="changeBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3.5-3.5M20 16H7l3.5 3.5"/></svg>오늘 계획 바꾸기</button>
    </div>
   </div>
-  <div class="card" id="kcalCard">
-   <div class="card-h"><h2>오늘 식단</h2><button class="more" type="button" data-go="diet">식단 기록 ↗</button></div>
-   <div id="kcalFull">
-    <div class="big num"><span id="kcalNum"></span><span class="pct" id="kcalPct"></span></div>
-    <div class="bar"><i id="kcalBar" style="width:0"></i></div>
-    <div class="meals" id="kcalMeals"></div>
+  <div class="bento" id="bento">
+   <div class="card tile" id="kcalCard">
+    <div class="card-h"><span class="lbl">식단</span><button class="more" type="button" data-go="diet">기록 ↗</button></div>
+    <div id="kcalFull">
+     <div class="big num"><span id="kcalNum"></span><span class="pct" id="kcalPct"></span></div>
+     <div class="bar"><i id="kcalBar" style="width:0"></i></div>
+     <div class="meals" id="kcalMeals" hidden></div>
+    </div>
+    <div id="kcalEmpty" hidden>
+     <div class="big num"><span id="kcalOnly"></span></div>
+     <button class="tlink" id="dgStart" type="button">목표 설정 →</button>
+    </div>
+    <div class="hdrink" id="homeDrink" hidden></div>
    </div>
-   <div id="kcalEmpty" hidden>
-    <div class="big num"><span id="kcalOnly"></span></div>
-    <div class="meals">목표를 정하면 하루 권장 섭취량 대비 얼마나 먹었는지 보여 드려요</div>
-    <button class="cta" id="dgStart" type="button">식단 목표 설정</button>
-   </div>
-   <div class="hdrink" id="homeDrink"></div>
+   <button class="tile mline" id="streakCard" type="button"><span class="lbl">꾸준함</span><div><b id="motiveTitle"></b><small id="motive"></small></div></button>
   </div>
-  <button class="mline" id="streakCard" type="button"><div><b id="motiveTitle"></b><small id="motive"></small></div><span aria-hidden="true">↗</span></button>
+  <!-- 광고 영역 (예시 배너) -->
+  <div class="ad" id="adCard" aria-label="광고"></div>
   <div id="weekSec">
    <div class="dsec-h">이번 주 계획<button class="dsec-btn" type="button" data-go="workout" aria-label="이번 주 계획 수정 (운동 탭으로)">수정</button></div>
    <div class="card wcard" id="weekCard"><div class="week on" id="week"></div></div>
   </div>
-  <div class="foot">오늘은 오늘의 속도로. 충분히 잘하고 있어요.</div>
  </section>
 
  <!-- 운동 -->
@@ -1797,7 +1889,7 @@ function monthStats(y,m){
 
 /* ---- 홈 ---- */
 function renderHome(){
- const t=pd(TODAY);$('homeDate').textContent=`${t.getMonth()+1}월 ${t.getDate()}일 ${DOW[t.getDay()]}요일`;
+ const t=pd(TODAY);$('homeDate').innerHTML=`<b class="num">${t.getMonth()+1}.${pad(t.getDate())}</b>${DOW[t.getDay()]}요일`;
  renderDayBox();renderAd();
  $('planEmpty').hidden=routineSet;$('planFull').hidden=!routineSet;$('streakCard').hidden=!routineSet;$('weekSec').hidden=!routineSet;
  if(routineSet)renderPlanCard(t);
@@ -1823,8 +1915,9 @@ function renderDayBox(){
  const ps=dayParts(),avg=ps.reduce((a,x)=>a+x[1],0)/ps.length,p=avg<100?Math.min(99,Math.round(avg)):100,b=$('dayPct');
  b.textContent=p;b.append(el('small',null,'%'));
  $('dayMsg').textContent=p===0?'오늘은 오늘의 속도로':p<40?'좋은 출발이에요':p<75?'차곡차곡 차오르고 있어요':p<100?'거의 다 찼어요':'오늘을 가득 채웠어요';
- const di=$('dayItems');di.textContent='';ps.forEach(([n,v,fn])=>{const x=btn('','',fn,`${n} ${v}% · 보러 가기`);x.append(el('small',null,n),el('b','num',v+'%'));di.append(x)});
- const w=$('dayWater');w.classList.toggle('none',!p);void w.offsetHeight;w.style.height=p+'%';   /* 높이를 한 번 읽어야 화면을 다시 열 때도 차오르는 움직임이 보인다 */
+ /* 2026-12-23 스포티: 링 + 항목별 막대. 누르면 그 화면으로 */
+ const di=$('dayItems');di.textContent='';ps.forEach(([n,v,fn])=>{const x=btn('it','',fn,`${n} ${v}% · 보러 가기`);const bar=el('span','bar'),bi=el('i');bi.style.width=v+'%';bar.append(bi);x.append(el('small',null,n),bar,el('b','num',v+'%'));di.append(x)});
+ const r=$('dayRing');void r.getBoundingClientRect();r.style.strokeDashoffset=264*(1-p/100);
 }
 function goDietSec(id){dietView='main';dietDay=TODAY;go('diet');setTimeout(()=>{const b=document.querySelector(`#dNav [data-to=${id}]`);if(b)b.click()},50)}
 let adI=0,adT=null;
@@ -1839,16 +1932,17 @@ function showAd(i){adI=i;document.querySelectorAll('#adCard .slide').forEach((s,
 function renderKcalCard(){
  const tot=foods.reduce((s,f)=>s+f.kcal,0);
  $('kcalFull').hidden=!kcalGoal;$('kcalEmpty').hidden=!!kcalGoal;
- if(!kcalGoal){$('kcalOnly').innerHTML='';$('kcalOnly').append(document.createTextNode(`${tot.toLocaleString()} `),el('small',null,'kcal 먹었어요'));return}
+ if(!kcalGoal){$('kcalOnly').innerHTML='';$('kcalOnly').append(document.createTextNode(tot.toLocaleString()),el('small',null,'kcal'));return}
  const pct=Math.round(tot/kcalGoal*100);
- $('kcalNum').innerHTML='';$('kcalNum').append(document.createTextNode(`${tot.toLocaleString()} / ${kcalGoal.toLocaleString()} `),el('small',null,'kcal'));
+ $('kcalNum').innerHTML='';$('kcalNum').append(document.createTextNode(tot.toLocaleString()),el('small',null,`/ ${kcalGoal.toLocaleString()}`));
  $('kcalPct').textContent=pct+'%';$('kcalBar').style.width=Math.min(pct,100)+'%';
  $('kcalMeals').textContent=(foods.length?foods.map(f=>`${f.meal} ${f.kcal}`).join(' · ')+' · ':'')+(tot<=kcalGoal?`${(kcalGoal-tot).toLocaleString()}kcal 남음`:`목표보다 ${(tot-kcalGoal).toLocaleString()}kcal 더 먹었어요`);
 }
 function renderPlanCard(t){
  const p=WEEK.find(w=>w.date===planDay),isT=planDay===TODAY;
  $('planLabel').textContent=isT?"TODAY'S PLAN":`${mdw(planDay)}요일 계획`;
- const pt=$('planTitle');pt.textContent=p.title;pt.append(kindTag(p.kind,p.kind==='etc'?p.type:p.kind==='meet'?planType(p):null));
+ const pt=$('planTitle');pt.textContent=p.title;$('planLabel').replaceChildren(kindTag(p.kind,p.kind==='etc'?p.type:p.kind==='meet'?planType(p):null));if(!isT)$('planLabel').prepend(`${mdw(planDay)} · `);
+ $('planTime').textContent=p.time||'';
  const tm=kindMode(p.kind),live=sess&&sess.mode===tm;
  fillSub($('planSub'),p,isT);
  $('changeBtn').hidden=!isT||!!sess||(todayDone()&&p.kind!=='rest');
@@ -1910,7 +2004,7 @@ function renderMotive(t){
   if(!records.some(r=>r.kind!=='meal')){big='성장 기록';sub='첫 운동을 기록하면 지난번의 나와 비교해 드려요'}
   else if(d>=0){big=`이번 달 러닝 +${d.toFixed(1)}km`;sub=`지난달 ${prev.toFixed(1)}km → 이번 달 ${cur.toFixed(1)}km`}
   else{const left=new Date(y,m+1,0).getDate()-t.getDate();big=`이번 달 러닝 ${cur.toFixed(1)}km`;sub=`지난달 ${prev.toFixed(1)}km · 이번 달은 ${left}일 남았어요`}}
- $('motiveTitle').textContent=big;$('motive').textContent=sub;
+ $('motiveTitle').innerHTML=big.replace(/[0-9][0-9.,]*/g,m=>`<em class="num">${m}</em>`);$('motive').textContent=sub;
  $('streakCard').onclick=()=>{calTab='ex';calType=null;selDay=null;go('cal')};
 }
 /* ---- 오늘 운동 바꾸기 (요구사항 71·74). 원래 계획은 PLAN0에 남겨 둔다 ---- */
@@ -2077,6 +2171,7 @@ function renderWorkout(){
  $('wTitle').textContent=sess?'운동 중':wView==='today'?'오늘의 운동':wView;
  $('wSel').disabled=!!sess;$('wAdd').hidden=!!sess;if(sess)wMenuOn=false;
  $('wSel').setAttribute('aria-expanded',wMenuOn);renderWMenu();
+ $('s-workout').classList.toggle('inlive',!!sess);
  if(sess){({gym:gymLive,run:runLive,group:groupLive})[mode](b);return}
  if(wView!=='today'){typeView(b,wView);return}
  if(!routineSet){const c=el('div','dark');c.id='wHero';c.append(el('span','label',"TODAY'S PLAN"),el('div','plan-title','아직 운동 계획이 없어요'),
@@ -2727,11 +2822,13 @@ function etcSheet(p){
   doneSum.etc={title:p.title,cells:[[`${m}분`,'운동 시간'],...(sw?[[`${dm.toLocaleString()}m`,'거리']]:[]),[p.type,'종류']]};
   toast(`저장했어요 · 오늘 계획 달성! ${streakInfo().cur}일 연속`);render()}},{label:'취소',cls:'plain'}]);
 }
-function liveCard(right,extra){
- const paused=sess.state==='paused',c=el('div','dark live');
- const l=el('div');const st=el('div','st'+(paused?' paused':''));st.append(el('i'),el('span',null,paused?'일시정지':'운동 중'));
- const ck=el('div','clock num',mmss(elapsed()));ck.id='liveClock';l.append(st,ck);
- const r=el('div','r num');r.id='liveRight';right.forEach((t,i)=>{if(i)r.append(el('br'));r.append(t)});c.append(l,r);
+/* 2026-12-23 스포티: 카드 대신 화면 맨 위에 LIVE 줄 + 아주 큰 시계 + 진행 칸 */
+function liveCard(right,extra,title,segs){
+ const paused=sess.state==='paused',c=el('div','lv-head');
+ const top=el('div','lv-top');const st=el('div','lv-st'+(paused?' paused':''));st.append(el('i'),el('span',null,(paused?'일시정지':'LIVE')+(title?' · '+title:'')));
+ const r=el('div','r num');r.id='liveRight';right.forEach((t,i)=>{if(i)r.append(el('br'));r.append(t)});top.append(st,r);
+ const ck=el('div','clock num',mmss(elapsed()));ck.id='liveClock';c.append(top,ck);
+ if(segs){const g=el('div','segs');segs.forEach(f=>{const x=el('i');if(f>=1)x.className='d';else if(f>0)x.style.background=`linear-gradient(90deg,var(--accent) ${f*100}%,var(--line) ${f*100}%)`;g.append(x)});c.append(g)}
  if(extra)c.append(extra);return c;
 }
 function controls(endLabel,big){
@@ -2749,40 +2846,47 @@ function doneView(b){
 const doneSets=()=>log.flat().filter(s=>s.done).length,allSets=()=>log.flat().length;
 const curSet=i=>log[i].findIndex(s=>!s.done);
 const nextEx=()=>{for(let k=1;k<=log.length;k++){const i=(openEx+k)%log.length;if(curSet(i)>=0)return i}return -1};
+let poseOn=true;   /* 자세 영상 펼침 */
 function gymLive(b){
- const ex=ROUTINE[openEx],sets=log[openEx],cs=curSet(openEx),paused=sess.state==='paused';
- b.append(liveCard([`${openEx+1} / ${ROUTINE.length} 운동`,`${doneSets()} / ${allSets()}세트 완료`]));
- b.append(stLiveCard('warm',stOpen('warm',doneSets()===0)));
+ const ex=ROUTINE[openEx],sets=log[openEx],cs=curSet(openEx),paused=sess.state==='paused',ca=isCardio(ex.name);
+ const segs=log.map((l,i)=>{const n=l.filter(x=>x.done).length/l.length;return i===openEx&&n===0?.04:n});
+ b.append(liveCard([`${doneSets()} / ${allSets()}세트`],null,ROUTINES[routineKey].title,segs));
  if(paused)b.append(el('div','paused-banner','일시정지 중이에요. 다시 시작하면 이어서 기록돼요.'));
- const nm=el('div','exname');nm.append(el('h2',null,ex.name),el('span','num',cs<0?'완료':`${sets.filter(s=>s.done).length} / ${sets.length}세트`));
- if(!sets.some(s=>s.done))nm.append(btn('swap',SWAP_ICON+'교체',()=>swapSheet(openEx),`${ex.name} 다른 종목으로 교체`));b.append(nm);
+ b.append(stLiveCard('warm',stOpen('warm',false)));   /* 접힌 채로 둔다. 눌러서 펼친다 */
+ const [ms]=exInfo(ex.name),nm=el('div','lv-ex'),t=el('div');
+ t.append(el('small',null,[`${openEx+1} / ${ROUTINE.length}`,ms.length?ms.map(m=>MUSCLE_NAME[m]).join(' · '):''].filter(Boolean).join(' · ')),el('h2',null,ex.name));
+ const pills=el('div','pills');pills.append(btn('xpill'+(poseOn?' on':''),'자세',()=>{poseOn=!poseOn;renderWorkout()},poseOn?'자세 영상 접기':'자세 영상 보기'));
+ if(!sets.some(s=>s.done))pills.append(btn('xpill',SWAP_ICON+'교체',()=>swapSheet(openEx),`${ex.name} 다른 종목으로 교체`));
+ nm.append(t,pills);b.append(nm);
  b.append(el('div','exsub',lastTxt(ex)));
- /* 핵심 기능 자리: 세트를 하는 동안 자세 영상을 함께 보여 준다 (2026-11-20) */
- {const c=exCues(ex.name),[,bad]=exInfo(ex.name),cue=cs<0?'이 운동은 끝났어요':(c[cs%Math.max(1,c.length)]||bad||'자세를 확인하며 천천히');
+ /* 핵심 기능 자리: 세트를 하는 동안 자세 영상을 함께 보여 준다 (2026-11-20). 자세 버튼으로 접을 수 있다 */
+ if(poseOn){const c=exCues(ex.name),[,bad]=exInfo(ex.name),cue=cs<0?'이 운동은 끝났어요':(c[cs%Math.max(1,c.length)]||bad||'자세를 확인하며 천천히');
   b.append(formVideo(ex.name,{live:true,cue:cs<0?cue:`${cs+1}세트 · ${cue}`}))}
- const card=el('div','card');card.id='setCard';const tb=el('div','tbl');tb.id='setTable';
- const ca=isCardio(ex.name),th=el('div','tr th');(ca?['세트','지난 기록','강도','분','완료']:['세트','지난 기록','kg','횟수','완료']).forEach(t=>th.append(el('span',null,t)));tb.append(th);
+ /* 세트: 한 줄에 큰 숫자 두 개 (무게·횟수). 숫자를 눌러 바로 고친다 */
+ const tb=el('div','lsets');tb.id='setTable';
  sets.forEach((s,j)=>{
-  const row=el('div','tr'+(s.done?' done':'')+(j===cs?' cur':'')),prev=ex.last[j];
+  const row=el('div','lset'+(s.done?' done':'')+(j===cs?' cur':''));
   const iw=inp(s,'w',ca?'강도 (속도·레벨)':`${j+1}세트 무게(kg)`);if(ca)iw.step='0.5';
-  row.append(el('div','no num',j+1),el('div','lastc num',prev?(ca?cardioTxt(...prev):`${prev[0]} × ${prev[1]}`):'—'),iw,inp(s,'r',ca?'운동 시간(분)':`${j+1}세트 횟수`));
-  const c=btn('chk','<span></span>'+ICON.check,()=>s.done?(s.done=false,renderWorkout()):complete(openEx,j),`${j+1}세트 ${s.done?'완료 취소':'완료'}`);c.disabled=paused;
-  row.append(c);tb.append(row);
+  const v1=el('label','v');v1.append(iw,el('small',null,ca?'강도':'kg'));const v2=el('label','v');v2.append(inp(s,'r',ca?'운동 시간(분)':`${j+1}세트 횟수`),el('small',null,ca?'분':'회'));
+  const c=btn('ck',ICON.check,()=>s.done?(s.done=false,renderWorkout()):complete(openEx,j),`${j+1}세트 ${s.done?'완료 취소':'완료'}`);c.disabled=paused;
+  [v1,v2].forEach(v=>{const i=v.firstChild,fit=()=>{i.style.width=(Math.max(1,String(i.value).length)*.5+.2)+'em'};fit();i.addEventListener('input',fit)});
+  row.append(el('span','no num',j+1),v1,v2,c);tb.append(row);
  });
- card.append(tb,el('div','note',ex.last.length?'지난 기록이 자동으로 채워졌어요. 바로 수정하세요.':'처음 하는 운동이라 추천 무게로 채웠어요. 바로 수정하세요.'));b.append(card);
- const rest=el('div','sage rest');rest.id='rest';b.append(rest);renderRest();
+ b.append(tb);
+ const rest=el('div','restx');rest.id='rest';b.append(rest);renderRest();
+ const mb=btn('cta xl','');mb.id='mainBtn';
+ if(paused){mb.innerHTML=ICON.play+'<span>다시 시작</span>';mb.onclick=togglePause}
+ else if(cs>=0){mb.innerHTML=`<span>${cs+1}세트 완료</span>`;mb.onclick=()=>complete(openEx,cs)}
+ else if(nextEx()>=0){mb.className='cta xl alt';mb.innerHTML=`<span>다음 운동 · ${ROUTINE[nextEx()].name} →</span>`;mb.onclick=()=>{openEx=nextEx();restEnd=0;renderWorkout();$('s-workout').scrollTop=0}}
+ else{mb.innerHTML=ICON.check+'<span>오늘 운동 끝내기</span>';mb.onclick=stopSheet}
+ b.append(mb);
  const nx=el('div','next'),ni=cs<0?nextEx():(openEx+1<ROUTINE.length?openEx+1:-1);
  const left=el('span',null,'다음');left.append(el('b',null,ni>=0?ROUTINE[ni].name:'마지막 운동이에요'));
  nx.append(left,btn('more',orderOpen?'운동 순서 닫기':'운동 순서 ›',()=>{orderOpen=!orderOpen;renderWorkout()}));b.append(nx);
  if(orderOpen)ROUTINE.forEach((e,i)=>{const n=log[i].filter(s=>s.done).length,f=n===log[i].length;const o=el('button','oi'+(i===openEx?' on':'')+(f?' fin':''));o.type='button';
   o.append(el('em',null,i+1),el('span',null,e.name),el('small',null,f?'완료':`${n}/${log[i].length}세트`));o.onclick=()=>{openEx=i;orderOpen=false;restEnd=0;renderWorkout()};b.append(o)});
- const mb=btn('cta','');mb.id='mainBtn';
- if(paused){mb.innerHTML=ICON.play+'<span>다시 시작</span>';mb.onclick=togglePause}
- else if(cs>=0){mb.innerHTML=ICON.check+`<span>${cs+1}세트 완료하기</span>`;mb.onclick=()=>complete(openEx,cs)}
- else if(nextEx()>=0){mb.className='cta alt';mb.innerHTML=`<span>다음 운동 · ${ROUTINE[nextEx()].name} →</span>`;mb.onclick=()=>{openEx=nextEx();restEnd=0;renderWorkout();$('s-workout').scrollTop=0}}
- else{mb.innerHTML=ICON.check+'<span>오늘 운동 끝내기</span>';mb.onclick=stopSheet}
  const fin=cs<0&&nextEx()<0;b.append(stLiveCard('cool',stOpen('cool',fin)));
- b.append(mb,controls('운동 종료',false));
+ b.append(controls('운동 종료',false));
 }
 function inp(s,key,label){const i=el('input');i.type='number';i.inputMode=key==='w'?'decimal':'numeric';i.step=key==='w'?'2.5':'1';i.value=s[key];i.setAttribute('aria-label',label);i.disabled=sess&&sess.state==='paused';
  i.onchange=()=>{const v=parseFloat(i.value);if(!isNaN(v)&&v>=0)s[key]=v;else i.value=s[key]};return i}
@@ -2795,9 +2899,10 @@ function complete(i,j){
  toast(msg);renderWorkout();
 }
 function renderRest(){
- const r=$('rest');if(!r)return;const left=Math.max(0,Math.ceil((restEnd-Date.now())/1000));r.textContent='';const t=el('div');
- if(left>0){t.append(el('b',null,'세트 사이 휴식'),el('small',null,'끝나면 진동으로 알려드려요'),el('br'),btn('linkish','휴식 건너뛰기',()=>{restEnd=0;renderRest()}));r.append(t,el('div','clock num',mmss(left)))}
- else{t.append(el('b',null,restEnd?'휴식 끝, 다음 세트 시작해요':'세트를 마치면 휴식 타이머가 돌아요'),el('small',null,`세트 사이 ${REST_SEC}초`));r.append(t,el('div','clock num',mmss(REST_SEC)))}
+ const r=$('rest');if(!r)return;const left=Math.max(0,Math.ceil((restEnd-Date.now())/1000));r.textContent='';const t=el('div','tx');
+ const f=left>0?left/REST_SEC:0,g=el('div','rg');g.innerHTML=`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42"/><circle class="v" cx="50" cy="50" r="42" stroke-dasharray="264" stroke-dashoffset="${(264*(1-f)).toFixed(1)}"/></svg>`;
+ if(left>0){t.append(el('b',null,'쉬는 시간'),el('small',null,'끝나면 진동'),btn('linkish','건너뛰기',()=>{restEnd=0;renderRest()}));r.append(g,t,el('div','clock num',mmss(left)))}
+ else{t.append(el('b',null,restEnd?'휴식 끝':'쉬는 시간'),el('small',null,restEnd?'다음 세트 시작해요':`세트 사이 ${REST_SEC}초`));r.append(g,t,el('div','clock num',mmss(REST_SEC)))}
 }
 
 /* ---- 러닝 ---- */
@@ -2809,14 +2914,14 @@ function voiceCard(){
  return c;
 }
 function runLive(b){
- const paused=sess.state==='paused',c=el('div','dark');
- const top=el('div','plan-top');const st=el('div','st'+(paused?' paused':''));st.append(el('i'),el('span',null,paused?'일시정지':'러닝 중'));top.append(st,el('span','gps','GPS 연결됨 (시연)'));c.append(top);
+ const paused=sess.state==='paused',c=el('div','lv-head lv-run');
+ const top=el('div','lv-top');const st=el('div','lv-st'+(paused?' paused':''));st.append(el('i'),el('span',null,(paused?'일시정지':'LIVE')+' · 러닝'));top.append(st,el('span','r','GPS 연결됨 (시연)'));c.append(top);
  const big=el('div','runbig');const km=el('b','num',run.km.toFixed(2));km.id='runKm';big.append(km,el('span',null,'km'));c.append(big);
  const trio=el('div','trio');[['운동 시간','liveClock',mmss(elapsed())],['현재 페이스','runPace',paceTxt(run.pace)],['평균 페이스','runAvg',paceTxt(elapsed()/run.km)]].forEach(([l,id,v],i)=>{const d=el('div');const bb=el('b','num'+(i===1?' hot':''),v);bb.id=id;d.append(el('small',null,l),bb);trio.append(d)});c.append(trio);
  const sv=document.createElementNS('http://www.w3.org/2000/svg','svg');sv.setAttribute('class','spark');sv.setAttribute('viewBox','0 0 300 56');sv.setAttribute('preserveAspectRatio','none');sv.id='spark';c.append(sv);
  const cap=el('div','spark-cap');cap.append(el('span',null,'시작'),el('span',null,`목표 ${paceTxt(RUN_PLAN.paceSec)} / km`),el('span',null,'지금'));c.append(cap);
  b.append(c);if(paused)b.append(el('div','paused-banner','일시정지 중이에요. 거리와 시간이 멈춰 있어요.'));
- b.append(stLiveCard('warm',stOpen('warm',elapsed()<60)),controls('러닝 종료',true),stLiveCard('cool',stOpen('cool',false)),voiceCard());
+ b.append(stLiveCard('warm',stOpen('warm',false)),controls('러닝 종료',true),stLiveCard('cool',stOpen('cool',false)),voiceCard());
  b.append(el('div','note','워치를 연결하면 손목에서도 페이스를 볼 수 있어요.'));
  drawSpark();
 }
@@ -2833,11 +2938,11 @@ function drawSpark(){
 function groupLive(b){
  const paused=sess.state==='paused';
  const ex=el('div');const pb=btn('playbtn'+(group.playing?'':' bench'),group.playing?'경기 중 · 누르면 쉬는 중으로':'쉬는 중 · 누르면 경기 중으로',()=>{group.playing=!group.playing;group.last=Date.now();toast(group.playing?'경기에 들어갔어요':'벤치에서 쉬는 중');renderWorkout()});pb.disabled=paused;ex.append(pb);
- const c=liveCard([group.sport,el('span',null,'뛴 시간 '),],ex);
- const r=$('liveRight')||c.querySelector('.r');r.textContent='';const pt=el('b','num',mmss(Math.floor(group.playMs/1000)));pt.id='playTime';pt.style.cssText='color:var(--on-dark);font-size:18px';r.append(group.sport,el('br'),'뛴 시간 ',pt);
- c.style.flexWrap='wrap';ex.style.width='100%';b.append(c);
+ const c=liveCard([group.sport],ex,group.sport);
+ const r=$('liveRight')||c.querySelector('.r');r.textContent='';const pt=el('b','num',mmss(Math.floor(group.playMs/1000)));pt.id='playTime';pt.style.cssText='color:var(--ink);font-size:18px';r.append('뛴 시간 ',pt);
+ ex.style.marginTop='14px';b.append(c);
  if(paused)b.append(el('div','paused-banner','일시정지 중이에요.'));
- b.append(stLiveCard('warm',stOpen('warm',elapsed()<60)),controls('운동 종료',true),stLiveCard('cool',stOpen('cool',false)));
+ b.append(stLiveCard('warm',stOpen('warm',false)),controls('운동 종료',true),stLiveCard('cool',stOpen('cool',false)));
 }
 
 /* ---- 1초마다 갱신 ---- */
