@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>navi 디자인 방향 시안: 스포티</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800;1,900&display=swap">
+<style>
+/* 2026-12-22 스포티 방향 시안. 앱 본체(mvp-prototype.html)에 적용하기 전 확인용.
+   어두운 바탕 + 형광 라임 하나를 주인공으로, 종류별 보조색(러닝 주황, 식단 청록, 체성분 보라).
+   숫자는 좁고 기울어진 Barlow Condensed, 한글은 Pretendard 굵게. */
+:root{
+ --page:#050607;
+ --bg:#0B0C0E;--card:#16181C;--card2:#1E2126;--line:#2A2E35;
+ --ink:#F5F7FA;--text:#C4C9D2;--mut:#7D8490;
+ --volt:#D4FF3F;--on-volt:#0B0C0E;
+ --run:#FF6B3D;--diet:#3DD9FF;--body:#B58CFF;
+ --volt-a:rgba(212,255,63,.14);
+}
+.light{
+ --bg:#F2F3F5;--card:#FFFFFF;--card2:#ECEEF1;--line:#DDE0E5;
+ --ink:#0B0C0E;--text:#3A3F47;--mut:#80868F;
+ --volt:#D4FF3F;--on-volt:#0B0C0E;
+ --run:#F25523;--diet:#0FB5DB;--body:#8C5CF0;
+ --volt-a:rgba(140,180,0,.16);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--page);color:var(--text);font:15px/1.45 Pretendard,'Apple SD Gothic Neo',sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;padding:28px 24px 48px}
+body.lightpage{background:#C9CDD3}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;letter-spacing:inherit}
+.top{display:flex;align-items:center;gap:14px;max-width:1270px;margin:0 auto 22px;color:#AEB4BD}
+.top h1{font-size:18px;color:#fff;font-weight:800}
+body.lightpage .top{color:#3A3F47}body.lightpage .top h1{color:#0B0C0E}
+.top button{margin-left:auto;background:var(--volt);color:#0B0C0E;font-weight:800;padding:9px 16px;border-radius:999px;font-size:13px}
+.row{display:flex;gap:28px;justify-content:center;flex-wrap:wrap}
+.cap{text-align:center;color:#8A9099;font-size:13px;margin-top:10px;font-weight:600}
+body.lightpage .cap{color:#4A5058}
+
+.n{font-family:'Barlow Condensed',Pretendard,sans-serif;font-style:italic;font-weight:800;letter-spacing:0;font-variant-numeric:tabular-nums;line-height:.9}
+
+/* 폰 */
+.phone{width:390px;height:844px;background:var(--bg);border-radius:46px;border:10px solid #000;overflow:hidden;position:relative;display:flex;flex-direction:column;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.status{height:44px;display:flex;justify-content:space-between;align-items:center;padding:4px 28px 0;font-size:14px;font-weight:700;color:var(--ink);flex:none}
+.screen{flex:1;overflow:hidden;padding:6px 16px 110px;color:var(--text)}
+
+/* 탭바: 떠 있는 알약 */
+.tabs{position:absolute;left:14px;right:14px;bottom:18px;height:66px;background:#000;border-radius:24px;display:flex;align-items:center;justify-content:space-between;padding:0 8px;border:1px solid #23262B}
+.light .tabs{background:#0B0C0E;border-color:#0B0C0E}
+.tabs b{display:flex;align-items:center;justify-content:center;gap:7px;height:48px;min-width:48px;border-radius:17px;color:#7D8490;font-size:13px;font-weight:800}
+.tabs b svg{width:22px;height:22px}
+.tabs b.on{background:var(--volt);color:#0B0C0E;padding:0 16px}
+
+/* 공통 */
+.hd{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 14px}
+.hd .d{font-size:13px;font-weight:700;color:var(--mut);letter-spacing:.02em}
+.hd .d b{color:var(--ink);font-size:22px;font-weight:900;letter-spacing:-.03em;margin-right:6px}
+.av{width:38px;height:38px;border-radius:50%;background:var(--card2);display:grid;place-items:center;color:var(--ink);font-weight:900;font-size:14px;border:2px solid var(--volt)}
+.card{background:var(--card);border-radius:24px;padding:16px}
+.lbl{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--mut);text-transform:uppercase}
+.bar{height:8px;border-radius:99px;background:var(--card2);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px}
+
+/* 홈: 달성률 */
+.hero{position:relative;overflow:hidden;background:var(--volt);color:#0B0C0E;border-radius:28px;padding:18px 18px 16px;display:flex;gap:16px;align-items:center}
+.hero::after{content:"";position:absolute;right:-40px;top:-30px;width:170px;height:220px;background:repeating-linear-gradient(115deg,rgba(0,0,0,.07) 0 10px,transparent 10px 22px);transform:skewX(-12deg)}
+.ring{width:104px;height:104px;flex:none;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .v{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:40px;padding-right:2px}
+.ring .v small{font-size:20px}
+.hero .its{flex:1;display:grid;gap:7px;position:relative;z-index:1}
+.hero .it{display:grid;grid-template-columns:48px 1fr 34px;align-items:center;gap:8px;font-size:12.5px;font-weight:800}
+.hero .it .bar{height:6px;background:rgba(0,0,0,.14)}
+.hero .it .bar i{background:#0B0C0E}
+.hero .it span:last-child{font-family:'Barlow Condensed';font-style:italic;font-size:16px;text-align:right}
+
+/* 홈: 오늘 운동 */
+.plan{margin-top:12px;position:relative;overflow:hidden;padding:18px}
+.plan .t{display:flex;justify-content:space-between;align-items:flex-start}
+.plan h2{font-size:27px;font-weight:900;color:var(--ink);letter-spacing:-.04em;margin-top:6px;line-height:1.1}
+.plan .tm{font-size:34px;color:var(--ink)}
+.plan .s{font-size:13px;color:var(--mut);font-weight:600;margin-top:6px}
+.go{margin-top:14px;width:100%;height:54px;border-radius:18px;background:var(--volt);color:#0B0C0E;font-weight:900;font-size:17px;display:flex;align-items:center;justify-content:center;gap:10px;letter-spacing:-.02em}
+.go svg{width:20px;height:20px}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;padding:4px 9px;border-radius:99px;background:var(--volt-a);color:var(--volt)}
+.light .chip{color:#4E6A00}
+
+/* 홈: 벤토 */
+.bento{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.tile{background:var(--card);border-radius:22px;padding:14px;min-height:112px;display:flex;flex-direction:column;justify-content:space-between}
+.tile .big{font-size:38px;color:var(--ink)}
+.tile .big small{font-size:15px;color:var(--mut);font-style:normal;font-family:Pretendard;font-weight:700;margin-left:3px}
+.streak{display:flex;gap:4px;align-items:flex-end;height:26px}
+.streak i{flex:1;border-radius:4px;background:var(--volt)}
+.streak i.x{background:var(--card2)}
+.wk{display:flex;gap:6px;margin-top:10px}
+.wk div{flex:1;background:var(--card);border-radius:16px;padding:9px 0 8px;text-align:center}
+.wk div small{display:block;font-size:11px;font-weight:800;color:var(--mut)}
+.wk div b{display:block;font-family:'Barlow Condensed';font-style:italic;font-size:22px;color:var(--ink);line-height:1.1}
+.wk div i{display:block;width:6px;height:6px;border-radius:50%;margin:3px auto 0}
+.wk div.on{background:var(--volt)}
+.wk div.on small,.wk div.on b{color:#0B0C0E}
+
+/* 운동 중 */
+.live{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;color:var(--volt);letter-spacing:.06em}
+.light .live{color:#4E6A00}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--volt);box-shadow:0 0 0 4px var(--volt-a)}
+.clock{font-size:92px;color:var(--ink);margin:4px 0 2px;letter-spacing:-.01em}
+.segs{display:flex;gap:4px;margin:10px 0 16px}
+.segs i{flex:1;height:6px;border-radius:3px;background:var(--card2)}
+.segs i.d{background:var(--volt)}
+.segs i.c{background:linear-gradient(90deg,var(--volt) 50%,var(--card2) 50%)}
+.ex{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:10px}
+.ex h2{font-size:26px;font-weight:900;color:var(--ink);letter-spacing:-.04em}
+.ex small{font-size:12.5px;color:var(--mut);font-weight:600}
+.pill{font-size:12px;font-weight:800;padding:8px 12px;border-radius:12px;background:var(--card2);color:var(--ink)}
+.sets{display:grid;gap:6px}
+.set{display:grid;grid-template-columns:34px 1fr 1fr 40px;align-items:center;gap:8px;background:var(--card);border-radius:16px;padding:10px 12px;border:2px solid transparent}
+.set .no{font-family:'Barlow Condensed';font-style:italic;font-weight:800;font-size:20px;color:var(--mut)}
+.set .v{font-size:30px;color:var(--ink)}
+.set .v small{font-family:Pretendard;font-style:normal;font-size:12px;font-weight:700;color:var(--mut);margin-left:3px}
+.set .ck{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--card2);color:var(--mut);justify-self:end}
+.set.done .ck{background:var(--volt);color:#0B0C0E}
+.set.done .v{color:var(--mut)}
+.set.cur{border-color:var(--volt);background:var(--card2)}
+.set.cur .no{color:var(--volt)}
+.light .set.cur .no{color:#4E6A00}
+.rest{margin-top:10px;display:flex;align-items:center;gap:14px;background:var(--card);border-radius:20px;padding:12px 14px}
+.rest .rg{width:58px;height:58px;position:relative;flex:none}
+.rest .rg svg{width:100%;height:100%;transform:rotate(-90deg)}
+.rest .tx{flex:1}
+.rest .tx b{display:block;color:var(--ink);font-size:14px;font-weight:800}
+.rest .tx small{color:var(--mut);font-size:12px}
+.rest .n{font-size:44px;color:var(--ink)}
+
+/* 기록 */
+.goal{background:var(--card);border-radius:26px;padding:16px 16px 14px;position:relative;overflow:hidden}
+.goal .gv{display:flex;align-items:flex-end;gap:10px;margin-top:4px}
+.goal .gv .n{font-size:68px;color:var(--volt)}
+.light .goal .gv .n{color:#0B0C0E}
+.goal .gv span{font-size:13px;color:var(--mut);font-weight:700;padding-bottom:8px}
+.goal .bar{margin-top:10px;height:10px}
+.goal .bar i{background:var(--volt)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--card);border-radius:16px;padding:4px;margin:10px 0}
+.seg b{text-align:center;padding:9px 0;border-radius:12px;font-size:13.5px;font-weight:800;color:var(--mut)}
+.seg b.on{background:var(--ink);color:var(--bg)}
+.cal{background:var(--card);border-radius:24px;padding:14px}
+.cal .ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.cal .ch b{font-size:20px;color:var(--ink)}
+.cal .ch span{font-size:12px;color:var(--mut);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.grid small{text-align:center;font-size:10.5px;font-weight:800;color:var(--mut);padding-bottom:2px}
+.grid i{aspect-ratio:1;border-radius:9px;background:var(--card2);display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700;color:var(--mut)}
+.grid i.l1{background:rgba(212,255,63,.28);color:var(--ink)}
+.grid i.l2{background:rgba(212,255,63,.6);color:#0B0C0E}
+.grid i.l3{background:var(--volt);color:#0B0C0E}
+.grid i.r{box-shadow:inset 0 0 0 2px var(--run)}
+.grid i.t{outline:2px solid var(--ink);outline-offset:1px}
+.grid i.f{background:transparent;color:var(--line)}
+.legend{display:flex;gap:12px;margin-top:10px;font-size:11px;color:var(--mut);font-weight:700;align-items:center}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.stats div{background:var(--card);border-radius:18px;padding:12px}
+.stats .n{font-size:30px;color:var(--ink);display:block;margin-top:6px}
+.stats .n small{font-size:12px;font-family:Pretendard;font-style:normal;color:var(--mut);margin-left:2px}
+</style>
+</head>
+<body>
+<div class="top"><h1>navi 디자인 방향 시안: 스포티</h1><span>홈 · 운동 중 · 기록</span><button id="tg" type="button">라이트 모드로 보기</button></div>
+
+<div class="row" id="row">
+
+<!-- 홈 -->
+<div>
+<div class="phone">
+ <div class="status"><span>9:41</span><span>● ● ▮</span></div>
+ <div class="screen">
+  <div class="hd"><div class="d"><b>12.22</b>TUE</div><div class="av">나</div></div>
+
+  <div class="hero">
+   <div class="ring">
+    <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="12"/><circle cx="50" cy="50" r="42" fill="none" stroke="#0B0C0E" stroke-width="12" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="87"/></svg>
+    <div class="v n">67<small>%</small></div>
+   </div>
+   <div class="its">
+    <div class="it"><span>운동</span><div class="bar"><i style="width:40%"></i></div><span>2/5</span></div>
+    <div class="it"><span>식단</span><div class="bar"><i style="width:69%"></i></div><span>69%</span></div>
+    <div class="it"><span>물</span><div class="bar"><i style="width:60%"></i></div><span>1.2L</span></div>
+    <div class="it"><span>영양제</span><div class="bar"><i style="width:100%"></i></div><span>2/2</span></div>
+   </div>
+  </div>
+
+  <div class="card plan">
+   <div class="t"><div><span class="chip">● 헬스장</span><h2>하체 &amp; 코어</h2></div><div class="tm n">18:30</div></div>
+   <div class="s">스쿼트 외 4종목 · 약 50분</div>
+   <button class="go" type="button">시작 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </div>
+
+  <div class="bento">
+   <div class="tile"><span class="lbl">식단</span><div><div class="big n">1,450<small>kcal</small></div><div class="bar" style="margin-top:8px"><i style="width:69%;background:var(--diet)"></i></div></div></div>
+   <div class="tile"><span class="lbl">연속</span><div><div class="big n">12<small>일</small></div><div class="streak"><i style="height:60%"></i><i style="height:80%"></i><i style="height:50%"></i><i style="height:100%"></i><i style="height:70%"></i><i style="height:90%"></i><i class="x" style="height:30%"></i></div></div></div>
+  </div>
+
+  <div class="wk">
+   <div><small>월</small><b>21</b><i style="background:var(--volt)"></i></div>
+   <div class="on"><small>화</small><b>22</b><i style="background:#0B0C0E"></i></div>
+   <div><small>수</small><b>23</b><i style="background:var(--run)"></i></div>
+   <div><small>목</small><b>24</b><i style="background:var(--line)"></i></div>
+   <div><small>금</small><b>25</b><i style="background:var(--volt)"></i></div>
+   <div><small>토</small><b>26</b><i style="background:var(--run)"></i></div>
+   <div><small>일</small><b>27</b><i style="background:var(--line)"></i></div>
+  </div>
+ </div>
+ <nav class="tabs">
+  <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></b>
+  <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v7a2 2 0 0 0 4 0V3M8 10v11M17 21V3c-2 1-3 4-3 7h3"/></svg></b>
+  <b class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/></svg>홈</b>
+  <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6.5 6.5l11 11M4 9l5-5M15 20l5-5M2.5 11.5 4 10M20 14l1.5-1.5"/></svg></b>
+  <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></b>
+ </nav>
+</div>
+<div class="cap">홈: 달성률을 형광 박스 하나로, 오늘 운동은 큰 시작 버튼</div>
+</div>
+
+<!-- 운동 중 -->
+<div>
+<div class="phone">
+ <div class="status"><span>9:41</span><span>● ● ▮</span></div>
+ <div class="screen">
+  <div class="live"><i></i>LIVE · 하체 &amp; 코어</div>
+  <div class="clock n">12:48</div>
+  <div class="segs"><i class="d"></i><i class="c"></i><i></i><i></i><i></i></div>
+
+  <div class="ex"><div><small>2 / 5 · 대퇴사두근 · 둔근</small><h2>바벨 백 스쿼트</h2></div><button class="pill" type="button">3D 자세</button></div>
+
+  <div class="sets">
+   <div class="set done"><span class="no">1</span><span class="v n">60<small>kg</small></span><span class="v n">12<small>회</small></span><span class="ck">✓</span></div>
+   <div class="set done"><span class="no">2</span><span class="v n">65<small>kg</small></span><span class="v n">10<small>회</small></span><span class="ck">✓</span></div>
+   <div class="set cur"><span class="no">3</span><span class="v n">70<small>kg</small></span><span class="v n">8<small>회</small></span><span class="ck">○</span></div>
+   <div class="set"><span class="no">4</span><span class="v n">70<small>kg</small></span><span class="v n">8<small>회</small></span><span class="ck">○</span></div>
+  </div>
+
+  <div class="rest">
+   <div class="rg"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="var(--card2)" stroke-width="12"/><circle cx="50" cy="50" r="42" fill="none" stroke="var(--volt)" stroke-width="12" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="132"/></svg></div>
+   <div class="tx"><b>쉬는 시간</b><small>끝나면 진동</small></div>
+   <div class="n">0:42</div>
+  </div>
+
+  <button class="go" type="button" style="height:60px;font-size:18px;margin-top:12px">3세트 완료</button>
+ </div>
+ <nav class="tabs">
+  <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></b>
+  <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v7a2 2 0 0 0 4 0V3M8 10v11M17 21V3c-2 1-3 4-3 7h3"/></svg></b>
+  <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/></svg></b>
+  <b class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6.5 6.5l11 11M4 9l5-5M15 20l5-5M2.5 11.5 4 10M20 14l1.5-1.5"/></svg>운동</b>
+  <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></b>
+ </nav>
+</div>
+<div class="cap">운동 중: 경과 시간을 크게, 세트는 큰 숫자로 손가락 누르기 쉽게</div>
+</div>
+
+<!-- 기록 -->
+<div>
+<div class="phone">
+ <div class="status"><span>9:41</span><span>● ● ▮</span></div>
+ <div class="screen">
+  <div class="goal"><span class="lbl">12월 목표</span>
+   <div class="gv"><span class="n">67%</span><span>12회 중 8회</span></div>
+   <div class="bar"><i style="width:67%"></i></div>
+  </div>
+  <div class="seg"><b class="on">운동</b><b>식단</b><b>체성분</b></div>
+  <div class="cal">
+   <div class="ch"><b class="n">2026.12</b><span>‹ 오늘 ›</span></div>
+   <div class="grid">
+    <small>일</small><small>월</small><small>화</small><small>수</small><small>목</small><small>금</small><small>토</small>
+    <i class="f"></i><i class="f"></i><i>1</i><i class="l2">2</i><i>3</i><i class="l1 r">4</i><i class="l3">5</i>
+    <i>6</i><i class="l2">7</i><i class="l1 r">8</i><i>9</i><i class="l3">10</i><i>11</i><i class="l2 r">12</i>
+    <i class="l1">13</i><i>14</i><i class="l3">15</i><i class="l2">16</i><i>17</i><i class="l1 r">18</i><i class="l3">19</i>
+    <i>20</i><i class="l2">21</i><i class="l3 t">22</i><i class="f">23</i><i class="f">24</i><i class="f">25</i><i class="f">26</i>
+    <i class="f">27</i><i class="f">28</i><i class="f">29</i><i class="f">30</i><i class="f">31</i><i class="f"></i><i class="f"></i>
+   </div>
+   <div class="legend"><span><i style="background:var(--volt)"></i>운동량</span><span><i style="box-shadow:inset 0 0 0 2px var(--run)"></i>러닝</span></div>
+  </div>
+  <div class="stats">
+   <div><span class="lbl">운동</span><span class="n">14<small>회</small></span></div>
+   <div><span class="lbl" style="color:var(--run)">러닝</span><span class="n">12.6<small>km</small></span></div>
+   <div><span class="lbl" style="color:var(--diet)">평균</span><span class="n">1.8k<small>kcal</small></span></div>
+  </div>
+ </div>
+ <nav class="tabs">
+  <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></b>
+  <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v7a2 2 0 0 0 4 0V3M8 10v11M17 21V3c-2 1-3 4-3 7h3"/></svg></b>
+  <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/></svg></b>
+  <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6.5 6.5l11 11M4 9l5-5M15 20l5-5M2.5 11.5 4 10M20 14l1.5-1.5"/></svg></b>
+  <b class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>기록</b>
+ </nav>
+</div>
+<div class="cap">기록: 달력을 운동량 히트맵으로, 숫자 타일 3개</div>
+</div>
+
+</div>
+<script>
+const tg=document.getElementById('tg');
+tg.onclick=()=>{
+ const on=document.body.classList.toggle('lightpage');
+ document.querySelectorAll('.phone').forEach(p=>p.classList.toggle('light',on));
+ tg.textContent=on?'다크 모드로 보기':'라이트 모드로 보기';
+};
+if(location.hash==='#light')tg.click();
+</script>
+</body>
+</html>
