@@ -378,7 +378,7 @@ const REQS = [
   { n: 45, text: "냉장고 재료를 말로 등록", screen: "diet", sel: "#fInput", fridge: true },
   { n: 46, text: "장 봐온 재료를 말로 추가", screen: "diet", sel: "#fInput", fridge: true },
   { n: 47, text: "요리에 쓴 재료를 말하면 목록에서 빠짐", screen: "diet", sel: "#fInput", fridge: true },
-  { n: 11, text: "재료로 만들 수 있는 요리·일주일 식단 추천 (화면만)", screen: "diet", sel: "#dishes", fridge: true }
+  { n: 11, text: "재료로 만들 수 있는 요리·목표 칼로리에 맞는 일주일 식단 추천", screen: "diet", sel: "#dishes", fridge: true }
 ];
 </script>
 <style>
@@ -1009,11 +1009,20 @@ button.more:hover{color:var(--ink)}
 .dnav{position:sticky;top:-8px;z-index:6;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px 0 8px;margin:6px 0 -6px}
 .dnav button{border-radius:12px;padding:10px 0;font-size:14px;font-weight:700;color:var(--ink);background:var(--sage);display:flex;align-items:center;justify-content:center;gap:5px}
 .dnav button.on{background:var(--dark);color:var(--on-acc)}
-.cups{display:flex;gap:8px;margin-top:18px}
-.cups .cup{flex:1;width:auto;height:58px;font-size:13px}.cups .cup.plus{flex:0 0 52px;font-size:20px}
-.cup{width:44px;height:48px;border-radius:12px;background:var(--blue-soft);color:var(--blue);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:5px;font-size:10.5px;font-weight:800;gap:2px}
-.cup svg{width:16px;fill:currentColor;opacity:.85}
-.cup.plus{background:var(--bg);color:var(--mut);justify-content:center;font-size:20px;font-weight:500;padding:0}
+.cups{display:grid;grid-template-columns:repeat(auto-fit,minmax(56px,1fr));gap:4px;margin-top:18px}
+.cup{display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px 0;border-radius:14px;color:var(--ink)}
+.cup:hover{background:var(--bg)}.cup:active svg{transform:scale(.92)}
+.cup svg{width:52px;height:61px;transition:transform .12s}
+.cup b{font-size:14px;font-weight:800}.cup b small{font-size:11px;font-weight:600;color:var(--mut);margin-left:1px}
+.cup .wt,.vpick .wt,.vn .wt{fill:var(--blue)}
+.vo{fill:none;stroke:var(--off);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+.cup.plus i{width:52px;height:61px;display:grid;place-items:center;font-style:normal;font-size:24px;color:var(--mut);border:2px dashed var(--line2);border-radius:14px}
+.cup.plus b{font-size:12px;font-weight:700;color:var(--mut);line-height:21px}
+.vpick{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:8px 0 14px}
+.vpick button{background:var(--card);border-radius:14px;padding:10px 0 8px;border:2px solid transparent;color:var(--ink)}
+.vpick button.on{border-color:var(--accent)}
+.vpick svg{width:36px;height:42px;display:block;margin:0 auto}.vpick small{display:block;font-size:11px;font-weight:700;margin-top:5px;white-space:nowrap}
+.vn{display:flex;align-items:center;gap:8px}.vn svg{width:24px;height:28px}
 .wlog{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .wlog span{display:inline-flex;align-items:center;gap:2px;font-size:11.5px;color:var(--text);background:var(--bg);border-radius:999px;padding:3px 4px 3px 10px}
 .wlog .x{width:20px;height:20px;font-size:13px}
@@ -1076,15 +1085,11 @@ button.more:hover{color:var(--ink)}
 .recipe .rsteps li{margin-bottom:6px}
 .dishes-empty{background:var(--card);border-radius:18px;padding:18px;margin-top:10px;font-size:13px;color:var(--mut);text-align:center}
 #fInput{margin-top:16px}
-#recBtn.card{margin-top:12px;padding:16px 18px;border-top:0}
+#recBtn.card,#planBtn.card{margin-top:12px;padding:16px 18px;border-top:0}
 .fchip{display:inline-flex;align-items:center;gap:2px;background:var(--card);border-radius:999px;padding:5px 6px 5px 12px;font-size:13px;color:var(--ink)}
 .fchip button{width:22px;height:22px;border-radius:50%;color:var(--mut);font-size:13px}
 .fchip button:hover{color:var(--red)}
 .rec-btn{width:100%;margin-top:12px;display:flex;justify-content:space-between;align-items:center;font-weight:700;color:var(--ink);font-size:14px;padding:12px 4px 2px;border-top:1px solid var(--line2)}
-.recday{display:grid;grid-template-columns:30px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--line2);font-size:13px}
-.recday:first-child{border-top:0}
-.recday b{color:var(--ink);font-weight:800}
-.recday span{color:var(--text)}
 
 /* 검색 (예전 단체) */
 .smake{display:block;width:100%;margin-top:10px;border-radius:16px;padding:12px;font-size:13.5px;font-weight:700;background:var(--card);color:var(--ink);border:1.5px dashed var(--line)}
@@ -1628,6 +1633,39 @@ html.embed .phone.ipad{box-shadow:none}
 .inhero .ia{font-size:14px;color:var(--mut);margin-top:8px}.inhero .ia b{color:var(--ink);font-size:16px}
 .inhero div>small{display:block;font-size:12.5px;color:var(--mut);margin-top:2px}
 @media (prefers-reduced-motion:reduce){.fillpic .lv{transition:none}}
+/* ---- 배 속 영양제 · 음식 그림 · 일주일 식단 · 영수증 (2026-12-29) ---- */
+.fillpic .ao,.fillpic .ai{fill:none;stroke-linecap:round;stroke:var(--line2);stroke-width:17}.phone.theme-dark .fillpic .ao{stroke:var(--off)}.fillpic .ai{stroke:var(--bg)!important;stroke-width:11}
+.recipe .ring b{color:var(--ink)}
+.fillpic .tum{fill:var(--green-soft)}
+.pl rect{fill:none;stroke:var(--off);stroke-width:1.6;stroke-dasharray:3 2.4}
+.pl.on rect{fill:#fff;stroke:var(--green);stroke-dasharray:none}.pl.on path{fill:var(--green)}
+.pl.drop{animation:pillin .6s cubic-bezier(.3,.8,.4,1.2)}
+@keyframes pillin{from{transform:translateY(-60px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.pl.drop{animation:none}}
+.fart{width:100%;height:100%;display:block}
+.dnav.pseg{position:static;grid-template-columns:1fr 1fr;margin-top:0}
+.pdays{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:8px}
+.pdays button{border-radius:14px;padding:8px 0;background:var(--card);color:var(--ink);text-align:center}
+.pdays small{display:block;font-size:11px;color:var(--mut)}.pdays b{font-family:var(--nf);font-style:italic;font-weight:800;font-size:20px}
+.pdays .on{background:var(--dark);color:var(--on-acc)}.pdays .on small{color:inherit}
+.ptot{display:flex;justify-content:space-between;align-items:baseline;margin:16px 2px 4px;font-size:13px;color:var(--mut)}
+.ptot b{font-family:var(--nf);font-style:italic;font-weight:800;font-size:34px;color:var(--ink)}
+.pmeal{padding:0;overflow:hidden}
+.pimg{height:190px;padding:10px 0;position:relative;background:var(--sage)}.pimg .ptag{position:absolute;left:14px;top:14px;background:var(--dark);color:var(--on-acc)}
+.pbody{padding:16px 18px 18px}.pbody h4{font-size:13.5px;color:var(--ink);font-weight:800;margin:16px 0 8px}
+.phd{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.phd h2{font-size:19px;font-weight:900;color:var(--ink)}
+.phd b{font-family:var(--nf);font-style:italic;font-weight:800;font-size:26px;color:var(--ink);white-space:nowrap}.phd b small{font-size:13px;color:var(--mut);margin-left:2px}
+.pbody .rmeta{font-size:12.5px;color:var(--mut)}.pbody .rsauce{font-size:12.5px;color:var(--mut);margin-top:8px}
+.pings{display:flex;flex-wrap:wrap;gap:6px}.pings span{font-size:12.5px;font-weight:600;color:var(--ink);background:var(--bg);border-radius:999px;padding:6px 11px}
+.pings .no{background:var(--accent-soft);color:var(--accent)}
+.pbody .rsteps{margin:0;padding-left:20px;font-size:13.5px;line-height:1.55;color:var(--text)}.pbody .rsteps li{margin-bottom:5px}
+.cta.calm{background:var(--card);color:var(--ink)}
+.recipe.card .ring li{padding:10px 0}.pbuy{margin-left:auto;font-size:12.5px;font-weight:700;border-radius:999px;padding:7px 12px;background:var(--accent-soft);color:var(--accent)}
+.rcpt{display:flex;gap:12px;align-items:center;margin:8px 0 12px}.rcpt img{width:64px;height:80px;object-fit:cover;border-radius:12px;background:var(--card)}
+.rcpt b{display:block;font-size:15px;color:var(--ink)}.rcpt small{font-size:12.5px;color:var(--mut)}
+.rcr{display:flex;align-items:center;gap:10px;padding:5px 0}.rcr .field{flex:1;min-width:0}.rcr small{font-size:11.5px;color:var(--mut);white-space:nowrap}
+.rcr .stcb{width:26px;height:26px;border-radius:50%;border:2px solid var(--line2);display:grid;place-items:center;color:transparent;flex:none}
+.rcr .stcb svg{width:14px;height:14px}.rcr.on .stcb{background:var(--dark);border-color:var(--dark);color:#fff}.rcr:not(.on) .field{opacity:.5}
 </style>
 </head>
 <body>
@@ -1694,6 +1732,7 @@ html.embed .phone.ipad{box-shadow:none}
    <div class="note">말한 내용에서 음식 이름을 찾아 칼로리를 대략 추정해요. 지금은 예시 추정이에요.</div>
   </div>
   <div class="card" id="foodList"></div>
+  <button class="rec-btn card" id="planBtn" type="button"><span>목표 칼로리에 맞는 일주일 식단</span><span>→</span></button>
   </div>
   <!-- 물 -->
   <div id="dWater" hidden>
@@ -1707,7 +1746,7 @@ html.embed .phone.ipad{box-shadow:none}
   <!-- 영양제 -->
   <div id="dSupp" hidden>
   <div class="card"><div class="card-h"><h2 id="sTitleT">오늘 먹은 영양제</h2></div>
-   <div class="inhero"><svg class="fillpic supp" viewBox="0 0 120 120" aria-hidden="true"><defs><clipPath id="clip-supp"><rect x="36" y="8" width="48" height="104" rx="24"/></clipPath></defs><g transform="rotate(18 60 60)"><g class="bg"><rect x="36" y="8" width="48" height="104" rx="24"/></g><g clip-path="url(#clip-supp)"><rect class="lv" id="lv-supp" data-h="104" x="0" y="8" width="120" height="104" style="transform:translateY(104px)"/></g><path class="dc" d="M36 60h48"/><g class="ol"><rect x="36" y="8" width="48" height="104" rx="24"/></g></g></svg><div><b class="ip num" id="sPct"></b><div class="ia"><b id="sAmt"></b> <span id="sGoal"></span></div><small id="sLeft"></small></div></div>
+   <div class="inhero"><svg class="fillpic supp" viewBox="0 0 120 120" role="img" id="belly"><path class="ao" d="M35 42 15 78M85 42l20 36"/><path class="ai" d="M35 42 15 78M85 42l20 36"/><path class="bg" d="M46 31h28c9 0 14 6 15 15 5 9 8 18 8 29 0 17-7 29-12 41H35c-5-12-12-24-12-41 0-11 3-20 8-29 1-9 6-15 15-15z"/><path class="ol" d="M46 31h28c9 0 14 6 15 15 5 9 8 18 8 29 0 17-7 29-12 41H35c-5-12-12-24-12-41 0-11 3-20 8-29 1-9 6-15 15-15z"/><circle class="bg" cx="60" cy="15" r="12"/><circle class="ol" cx="60" cy="15" r="12"/><ellipse class="tum" cx="60" cy="77" rx="32" ry="28"/><g id="pills" transform="translate(60 77) scale(.88) translate(-60 -78)"></g></svg><div><b class="ip num" id="sPct"></b><div class="ia"><b id="sAmt"></b> <span id="sGoal"></span></div><small id="sLeft"></small></div></div>
   </div>
   <div class="card" id="suppCard"></div>
   </div>
@@ -1725,11 +1764,18 @@ html.embed .phone.ipad{box-shadow:none}
    <div class="dishes" id="dishes"></div>
    <div class="card" id="fInput">
     <div class="card-h"><h2>재료 넣고 빼기</h2><span class="more">말로 해도 돼요</span></div>
+    <button class="cta" id="receiptBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg>영수증 찍어서 넣기</button>
+    <input type="file" id="receiptIn" accept="image/*" hidden>
     <div class="vin"><input class="field" id="fIn" placeholder="예: 두부랑 연어 사 왔어" aria-label="재료 추가 또는 빼기"><button class="mic" id="fMic" type="button" aria-label="말해서 재료 넣고 빼기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button class="add" id="fAdd" type="button">확인</button></div>
     <div class="note">"달걀이랑 우유 사 왔어"는 넣고, "브로콜리 다 먹었어", "현미밥 썼어"는 빼요.</div>
    </div>
-   <button class="rec-btn card" id="recBtn" type="button" aria-expanded="false"><span>이 재료로 일주일 식단 추천받기</span><span id="recArrow">→</span></button>
-   <div id="recOut"></div>
+   <button class="rec-btn card" id="recBtn" type="button"><span>목표 칼로리에 맞는 일주일 식단</span><span>→</span></button>
+  </div>
+  <!-- 일주일 식단 추천 -->
+  <div id="dietPlan" hidden>
+   <div class="head"><div><div class="eyebrow" id="planSubT"></div><h1>일주일 식단</h1></div>
+    <button class="round" id="planBack" type="button" aria-label="돌아가기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button></div>
+   <div id="planBody"></div>
   </div>
  </section>
 
@@ -1877,9 +1923,9 @@ addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
 const records=RECORDS.map(r=>({...r}));
 const foods=FOODS_TODAY.map(f=>({...f}));
 const fridge=[...FRIDGE];
-/* 물·영양제 (식단 탭). cups는 자주 마시는 컵 용량, 최대 3개. log는 오늘 마신 기록 [시각, ml]. 이 브라우저에 저장 */
-const CUP_MAX=3;
-const DRINK_DEMO={goal:2000,cups:[250,500],log:[['07:40',250],['09:30',500],['11:50',250],['13:20',500],['15:40',250]],supps:[{name:'비타민 D',when:'아침',n:1,took:'08:15'},{name:'유산균',when:'아침',n:1,took:'08:15'},{name:'종합비타민',when:'아침',n:1,took:'08:15'},{name:'비타민 C',when:'점심',n:1,took:'12:50'},{name:'오메가3',when:'저녁',n:2,took:null},{name:'마그네슘',when:'자기 전',n:1,took:null}]};
+/* 물·영양제 (식단 탭). cups는 자주 마시는 용기 {t:모양, ml}, 최대 4개. log는 오늘 마신 기록 [시각, ml]. 이 브라우저에 저장 */
+const CUP_MAX=4;
+const DRINK_DEMO={goal:2000,cups:[{t:'cup',ml:250},{t:'bottle',ml:500}],log:[['07:40',250],['09:30',500],['11:50',250],['13:20',500],['15:40',250]],supps:[{name:'비타민 D',when:'아침',n:1,took:'08:15'},{name:'유산균',when:'아침',n:1,took:'08:15'},{name:'종합비타민',when:'아침',n:1,took:'08:15'},{name:'비타민 C',when:'점심',n:1,took:'12:50'},{name:'오메가3',when:'저녁',n:2,took:null},{name:'마그네슘',when:'자기 전',n:1,took:null}]};
 /* 영양제 추가할 때 고를 수 있는 목록 [이름, 보통 먹는 때, 몇 알]. 고르면 때·알 수가 자동으로 채워진다 */
 const SUPP_DB=[['비타민 D','아침',1],['비타민 C','점심',1],['종합비타민','아침',1],['비타민 B군','아침',1],['오메가3','저녁',2],['유산균','아침',1],['마그네슘','자기 전',1],['칼슘','저녁',1],['아연','저녁',1],['철분','아침',1],['루테인','점심',1],['밀크씨슬','아침',1],['단백질 쉐이크','점심',1],['크레아틴','점심',1],['콜라겐','자기 전',1],['코엔자임 Q10','아침',1],['엽산','아침',1],['홍삼','아침',1]];
 const drink=JSON.parse(JSON.stringify(DRINK_DEMO));
@@ -3054,9 +3100,15 @@ function renderDayHead(){
  $('dNext').disabled=n===0;$('dToday').hidden=n===0;
  $('dKcalT').textContent=n?'이날의 칼로리':'오늘의 칼로리';$('wTitleT').textContent=n?'이날 마신 물':'오늘 마신 물';$('sTitleT').textContent=n?'이날 먹은 영양제':'오늘 먹은 영양제';
 }
-/* 섭취 비율 그림(밥그릇·물컵·캡슐)을 비율만큼 채운다. 100%를 넘으면 가득 찬 채로 숫자만 올라간다 */
+/* 섭취 비율 그림(밥그릇·물컵)을 비율만큼 채운다. 100%를 넘으면 가득 찬 채로 숫자만 올라간다 */
 function setFill(k,pct){const r=$('lv-'+k),h=+r.dataset.h;r.style.transform=`translateY(${h*(1-Math.max(0,Math.min(100,pct))/100)}px)`}
 const pctIn=(id,p)=>{$(id).replaceChildren(String(p),el('small',null,'%'))};
+/* 배 안의 영양제: 등록한 만큼 자리를 두고, 먹은 것만 색이 찬다 (방금 먹은 것은 위에서 떨어진다). 자리는 12개까지 */
+let pillNew=false;
+function drawBelly(took,n){const N=Math.min(12,n),T=n>12?Math.round(took/n*12):took,per=N<=4?2:N<=9?3:4,rows=Math.ceil(N/per),w=N<=4?22:N<=9?17:13,h=w*.5,gx=w+4,gy=Math.min(18,48/Math.max(1,rows));let o='';
+ for(let i=0;i<N;i++){const r=Math.floor(i/per),c=r===rows-1?N-r*per:per,x=60+((i%per)-(c-1)/2)*gx,y=78+((rows-1)/2-r)*gy,on=i<T;
+  o+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${i%2?-22:22})"><g class="pl${on?' on':''}${on&&pillNew&&i===T-1?' drop':''}"><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="${h/2}"/>${on?`<path d="M0 ${-h/2}h${w/2-h/2}a${h/2} ${h/2} 0 0 1 0 ${h}H0z"/>`:''}</g></g>`}
+ $('pills').innerHTML=o;$('belly').setAttribute('aria-label',`영양제 ${n}개 중 ${took}개 먹음`);pillNew=false}
 function showDietTab(k){dietTab=k;['dFood','dWater','dSupp'].forEach(id=>$(id).hidden=id!==k);
  document.querySelectorAll('#dNav button').forEach(b=>{const on=b.dataset.to===k;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)})}
 function renderDiet(){
@@ -3080,15 +3132,22 @@ function renderDiet(){
   r.append(mb,t,k,btn('x','×',()=>{foods.splice(i,1);syncFoods(dietDay);toast(`${f.name} 기록을 지웠어요`);render()},`${f.name} 삭제`));box.append(r)});
  fl.append(box);
  renderDrink();
- $('dietMain').hidden=dietView!=='main';$('dietFridge').hidden=dietView!=='fridge';
+ $('dietMain').hidden=dietView!=='main';$('dietFridge').hidden=dietView!=='fridge';$('dietPlan').hidden=dietView!=='plan';if(dietView==='plan')renderPlan();
  showDietTab(dietTab);
  $('fBadge').textContent=fridge.length||'';
  renderFridge();
- if($('recBtn').getAttribute('aria-expanded')==='true')renderRec();
 }
 /* ---- 물 · 영양제 ---- */
 function saveDrink(){setup.drink={...JSON.parse(JSON.stringify(drink)),day:TODAY};saveSetup()}
-const CUP_SVG=ml=>`<svg viewBox="0 0 16 ${ml>=500?22:ml>=350?18:14}" aria-hidden="true"><path d="M1 0h14l-1.6 ${ml>=500?22:ml>=350?18:14}H2.6z"/></svg>`;
+/* 용기 모양: [이름, 보통 용량, 몸통, 물 높이, 덧그림] */
+const VESSEL={
+ cup:['컵',200,'M11 14h26l-3 36a3 3 0 0 1-3 3H17a3 3 0 0 1-3-3z',26,''],
+ mug:['머그컵',300,'M8 18h26v30a5 5 0 0 1-5 5H13a5 5 0 0 1-5-5z',28,'<path d="M34 25h4a5 5 0 0 1 5 5v6a5 5 0 0 1-5 5h-4"/>'],
+ tumbler:['텀블러',450,'M12 15h24l-3 35a3 3 0 0 1-3 3H18a3 3 0 0 1-3-3z',25,'<path d="M10 10h28v5H10zM27 10l3-8"/>'],
+ bottle:['물병',500,'M19 9h10v5c0 4 6 5 6 12v23a4 4 0 0 1-4 4H17a4 4 0 0 1-4-4V26c0-7 6-8 6-12z',27,'<path d="M19 3h10v6H19z"/>'],
+ sports:['운동 물통',750,'M12 15h24v12c0 2-2 3-2 5s2 3 2 5v13a3 3 0 0 1-3 3H15a3 3 0 0 1-3-3V37c0-2 2-3 2-5s-2-3-2-5z',23,'<path d="M14 9h20v6H14zM20 3h8v6h-8z"/>']};
+let vesN=0;
+const CUP_SVG=t=>{const v=VESSEL[t]||VESSEL.cup,id='ves'+(++vesN);return `<svg viewBox="0 0 48 56" aria-hidden="true"><clipPath id="${id}"><path d="${v[2]}"/></clipPath><rect class="wt" clip-path="url(#${id})" x="0" y="${v[3]}" width="48" height="56"/><g class="vo"><path d="${v[2]}"/>${v[4]}</g></svg>`};
 function renderDrink(){
  const wlog=wLogOf(),at=dToday()?nowHM:()=>'';
  const amt=wlog.reduce((s,x)=>s+x[1],0),g=drink.goal,pct=Math.round(amt/g*100);
@@ -3097,35 +3156,38 @@ function renderDrink(){
  pctIn('wPct',pct);setFill('water',pct);
  $('wLeft').textContent=amt>=g?'목표 달성!':`${(g-amt).toLocaleString()}ml 남음`;
  const cp=$('cups');cp.textContent='';
- drink.cups.forEach(ml=>cp.append(btn('cup',`${CUP_SVG(ml)}${ml}`,()=>{wlog.push([at(),ml]);saveDrink();toast(`물 ${ml}ml 기록했어요`);renderDrink()},`물 ${ml}ml 기록`)));
- cp.append(btn('cup plus','+',openCups,'내 컵 설정'));
+ drink.cups.forEach(({t,ml})=>cp.append(btn('cup',`${CUP_SVG(t)}<b>${ml}<small>ml</small></b>`,()=>{wlog.push([at(),ml]);saveDrink();toast(`물 ${ml}ml 기록했어요`);renderDrink()},`${(VESSEL[t]||VESSEL.cup)[0]} ${ml}ml 기록`)));
+ cp.append(btn('cup plus','<i>+</i><b>용기 추가</b>',openCups,'내 용기 추가·삭제'));
  const wl=$('wLog');wl.textContent='';
  wlog.forEach((x,i)=>{const tx=[x[0],x[1]+'ml'].filter(Boolean),c=el('span',null,tx.join(' · '));c.append(btn('x','×',()=>{wlog.splice(i,1);saveDrink();toast(`${tx.join(' ')} 기록을 지웠어요`);renderDrink()},`${tx.join(' ')} 지우기`));wl.append(c)});
  /* 영양제 */
  const sc=$('suppCard');sc.textContent='';
  const h=el('div','card-h');const took=drink.supps.filter(tookOf).length,sn=drink.supps.length,sp=sn?Math.round(took/sn*100):0;h.append(el('h2',null,'내 영양제'),el('span','more',`${sn}개`));
- pctIn('sPct',sp);setFill('supp',sp);$('sAmt').textContent=took;$('sGoal').textContent=`/ ${sn}개`;$('sLeft').textContent=!sn?'등록한 영양제가 없어요':took<sn?`${sn-took}개 남음`:'모두 먹었어요';
+ pctIn('sPct',sp);drawBelly(took,sn);$('sAmt').textContent=took;$('sGoal').textContent=`/ ${sn}개`;$('sLeft').textContent=!sn?'등록한 영양제가 없어요':took<sn?`${sn-took}개 남음`:'모두 먹었어요';
  sc.append(h);
  const box=el('div');box.style.marginTop='4px';
  if(!drink.supps.length)box.append(el('div','empty','등록한 영양제가 없어요. 먹고 있는 영양제를 추가해 보세요.'));
  const ORD=['아침','점심','저녁','자기 전'];
  drink.supps.slice().sort((a,b)=>ORD.indexOf(a.when)-ORD.indexOf(b.when)).forEach(x=>{const r=el('div','supp'),t=el('div');t.append(el('b',null,x.name),el('small',null,`${x.when} · ${x.n}알`));
-  r.append(t,btn('tk'+(tookOf(x)?' on':''),tookOf(x)?(dToday()?`먹음 ${x.took}`:'먹음'):'먹었어요',()=>{setTook(x,tookOf(x)?null:nowHM());saveDrink();toast(tookOf(x)?`${x.name} 먹은 걸로 기록했어요`:`${x.name} 기록을 취소했어요`);renderDrink()}),
+  r.append(t,btn('tk'+(tookOf(x)?' on':''),tookOf(x)?(dToday()?`먹음 ${x.took}`:'먹음'):'먹었어요',()=>{pillNew=!tookOf(x);setTook(x,tookOf(x)?null:nowHM());saveDrink();toast(tookOf(x)?`${x.name} 먹은 걸로 기록했어요`:`${x.name} 기록을 취소했어요`);renderDrink()}),
    btn('x','×',()=>{drink.supps.splice(drink.supps.indexOf(x),1);saveDrink();toast(`${x.name}를 목록에서 뺐어요`);renderDrink()},`${x.name} 삭제`));box.append(r)});
  sc.append(box,btn('smake','+ 영양제 추가',openSupp));
 }
+/* 용기 추가: 모양을 먼저 고르고 용량을 정한다 */
 function openCups(){
- const f=el('div','form'),list=el('div');
- const draw=()=>{list.textContent='';if(!drink.cups.length)list.append(el('div','empty','등록한 컵이 없어요.'));
-  drink.cups.forEach((ml,i)=>{const r=el('div','cupl');r.append(el('span',null,`컵 ${i+1} · ${ml}ml`),btn('x','×',()=>{drink.cups.splice(i,1);saveDrink();draw();renderDrink()},`컵 ${i+1} 지우기`));list.append(r)})};
- draw();
- const ml=el('input','field num');ml.type='number';ml.min='50';ml.step='50';ml.placeholder='예: 350';
- const lab=el('label',null,`새 컵 용량 (ml) · 최대 ${CUP_MAX}개`);lab.append(ml);
- f.append(list,lab,el('div','note','자주 마시는 컵·텀블러·물병 용량을 등록해 두면 누르기만 해도 기록돼요.'));
- openSheet('내 컵',f,[{label:'컵 추가',cls:'primary',keep:true,fn:()=>{const v=Math.round(+ml.value);
-   if(drink.cups.length>=CUP_MAX){toast(`컵은 ${CUP_MAX}개까지예요. 하나를 지우고 추가해 주세요`);return false}
+ const f=el('div','form'),list=el('div'),pk=el('div','vpick');let t='cup',typed=false;
+ const ml=el('input','field num');ml.type='number';ml.min='50';ml.step='50';ml.value=VESSEL.cup[1];ml.oninput=()=>{typed=true};
+ const draw=()=>{list.textContent='';if(!drink.cups.length)list.append(el('div','empty','등록한 용기가 없어요.'));
+  drink.cups.forEach((c,i)=>{const r=el('div','cupl'),n=el('span','vn');n.innerHTML=CUP_SVG(c.t);n.append(`${(VESSEL[c.t]||VESSEL.cup)[0]} · ${c.ml}ml`);r.append(n,btn('x','×',()=>{drink.cups.splice(i,1);saveDrink();draw();renderDrink()},`${n.textContent} 지우기`));list.append(r)})};
+ const pick=()=>{pk.textContent='';Object.entries(VESSEL).forEach(([k,v])=>{const b=btn(k===t?'on':'',`${CUP_SVG(k)}<small>${v[0]}</small>`,()=>{t=k;if(!typed)ml.value=v[1];pick()});b.setAttribute('aria-pressed',k===t);pk.append(b)})};
+ draw();pick();
+ const lab=el('label',null,'용량 (ml)');lab.append(ml);
+ f.append(list,el('div','pick-h',`새 용기 모양 · 최대 ${CUP_MAX}개`),pk,lab);
+ openSheet('내 용기',f,[{label:'용기 추가',cls:'primary',keep:true,fn:()=>{const v=Math.round(+ml.value);
+   if(drink.cups.length>=CUP_MAX){toast(`용기는 ${CUP_MAX}개까지예요. 하나를 지우고 추가해 주세요`);return false}
    if(!(v>=50&&v<=2000)){toast('50~2,000ml 사이로 적어 주세요');return false}
-   drink.cups.push(v);drink.cups.sort((a,b)=>a-b);saveDrink();ml.value='';draw();renderDrink();toast(`${v}ml 컵을 추가했어요`);return false}},{label:'닫기',cls:'plain'}]);
+   if(drink.cups.some(c=>c.t===t&&c.ml===v)){toast('이미 있는 용기예요');return false}
+   drink.cups.push({t,ml:v});drink.cups.sort((a,b)=>a.ml-b.ml);saveDrink();typed=false;draw();renderDrink();toast(`${VESSEL[t][0]} ${v}ml를 추가했어요`);return false}},{label:'닫기',cls:'plain'}]);
 }
 function openSupp(){
  const f=el('div','form'),lab=(t,x)=>{const l=el('label',null,t);l.append(x);return l};
@@ -3165,43 +3227,93 @@ $('photoIn').onchange=e=>{
 /* ---- 냉장고 (요구사항 10·11·45~47) ---- */
 let dietView='main';
 const FROZEN=['냉동','만두','아이스','새우','닭가슴살'];
-const ING_IC={블루베리:'🫐',치즈:'🧀',시금치:'🥬',오트밀:'🥣',파프리카:'🫑',마늘:'🧄',레몬:'🍋',달걀:'🥚',계란:'🥚',닭가슴살:'🍗',브로콜리:'🥦',현미밥:'🍚',밥:'🍚',그릭요거트:'🥛',요거트:'🥛',우유:'🥛',바나나:'🍌',연어:'🐟',두부:'🧈',양파:'🧅',당근:'🥕',토마토:'🍅',사과:'🍎',고구마:'🍠',감자:'🥔',양상추:'🥬',상추:'🥬',새우:'🦐',소고기:'🥩',돼지고기:'🥓',치즈:'🧀',버섯:'🍄',아보카도:'🥑',만두:'🥟',김치:'🌶️',오이:'🥒',빵:'🍞'};
+const ING_IC={블루베리:'🫐',치즈:'🧀',시금치:'🥬',오트밀:'🥣',파프리카:'🫑',마늘:'🧄',레몬:'🍋',달걀:'🥚',계란:'🥚',닭가슴살:'🍗',브로콜리:'🥦',현미밥:'🍚',밥:'🍚',그릭요거트:'🥛',요거트:'🥛',우유:'🥛',바나나:'🍌',연어:'🐟',두부:'🧈',양파:'🧅',당근:'🥕',토마토:'🍅',사과:'🍎',고구마:'🍠',감자:'🥔',양상추:'🥬',상추:'🥬',새우:'🦐',소고기:'🥩',돼지고기:'🥓',치즈:'🧀',버섯:'🍄',아보카도:'🥑',만두:'🥟',김치:'🌶️',오이:'🥒',빵:'🍞',또띠아:'🌯',파스타:'🍝',아몬드:'🌰',애호박:'🥒',된장:'🥣',나물:'🥬',배추:'🥬'};
 const ingBase=x=>x.replace(/\s*\d+\s*(개|팩|봉|병|모|알|g|kg|ml|L)?$/,'').trim();
 const ingIcon=x=>{const b=ingBase(x);const k=Object.keys(ING_IC).sort((a,c)=>c.length-a.length).find(k=>b.includes(k));return k?ING_IC[k]:'🥫'};
 const hasIng=k=>fridge.some(x=>{const b=ingBase(x);return b.includes(k)||(b.length>1&&k.includes(b))});
-/* 요리 예시. 실제 앱에서는 레시피 데이터와 목표 칼로리를 함께 본다 */
-const RECIPES=[['닭가슴살 현미 덮밥','🍛',520,15,['닭가슴살','현미밥','브로콜리']],['달걀 브로콜리 볶음','🥦',260,10,['달걀','브로콜리']],['바나나 그릭요거트 볼','🍌',300,5,['그릭요거트','바나나']],
- ['달걀 볶음밥','🍳',450,15,['달걀','현미밥','양파']],['닭가슴살 샐러드','🥗',350,10,['닭가슴살','양상추']],['연어 포케','🐟',520,15,['연어','현미밥']],
- ['두부 스테이크','🍽️',320,20,['두부','달걀']],['오믈렛','🍳',280,10,['달걀','우유']],['고구마 요거트','🍠',250,15,['고구마','그릭요거트']],['토마토 달걀 볶음','🍅',240,10,['토마토','달걀']]];
-/* 레시피 (1인분 예시). 재료: [이름, 양] — 이름이 RECIPES 재료와 같으면 냉장고에 있는지 표시. 양념은 집에 있다고 본다. m=[탄,단,지] g */
-const RECIPE_DETAIL={
- '닭가슴살 현미 덮밥':{m:[62,45,10],ing:[['닭가슴살','1팩 (100g)'],['현미밥','1개'],['브로콜리','한 줌']],sauce:'간장 1큰술, 올리고당 반 큰술, 다진 마늘 약간',
+/* 요리 예시 (1인분). n 이름, ic 아이콘, k kcal, t 분, w 언제(b 아침·m 점심/저녁·s 간식), m [탄,단,지] g, ing [재료, 양, 단위], sauce 양념(집에 있다고 본다),
+   art 그림: [그릇, 바탕색, [모양, 색, 개수]…]. 실제 앱에서는 레시피 데이터와 음식 사진을 쓴다 */
+const MEALS=[
+ {n:'닭가슴살 현미 덮밥',ic:'🍛',k:520,t:15,w:'m',m:[62,45,10],ing:[['닭가슴살',100,'g'],['현미밥',1,'개'],['브로콜리',60,'g']],sauce:'간장 1큰술, 올리고당 반 큰술, 다진 마늘 약간',art:['bowl','#EFE6D2',['sl','#E0A366',5],['lf','#3F8F4F',5]],
   steps:['닭가슴살을 한입 크기로 썰어요.','브로콜리는 작게 나눠 끓는 물에 1분 데쳐요.','팬에 닭가슴살을 4~5분 굽다가 양념을 넣고 졸여요.','데운 현미밥 위에 닭가슴살과 브로콜리를 올려요.']},
- '달걀 브로콜리 볶음':{m:[8,18,16],ing:[['달걀','2개'],['브로콜리','반 송이']],sauce:'소금, 후추, 올리브유 1작은술',
+ {n:'달걀 브로콜리 볶음',ic:'🥦',k:260,t:10,w:'b',m:[8,18,16],ing:[['달걀',2,'개'],['브로콜리',100,'g']],sauce:'소금, 후추, 올리브유 1작은술',art:['plate','#FFE9A8',['lf','#3F8F4F',7],['cb','#FFD24A',5]],
   steps:['브로콜리를 작게 나눠 1분 데쳐요.','달걀을 풀어 소금을 조금 넣어요.','팬에 기름을 두르고 달걀을 반쯤 익힌 뒤 브로콜리를 넣어 같이 볶아요.','후추로 마무리해요.']},
- '바나나 그릭요거트 볼':{m:[45,17,6],ing:[['그릭요거트','150g'],['바나나','1개']],sauce:'꿀 1작은술, 견과류 약간 (있으면)',
+ {n:'바나나 그릭요거트 볼',ic:'🍌',k:300,t:5,w:'b',m:[45,17,6],ing:[['그릭요거트',150,'g'],['바나나',1,'개']],sauce:'꿀 1작은술, 견과류 약간 (있으면)',art:['bowl','#FBFAF5',['rd','#FFDF7E',6],['dt','#A66B3F',5]],
   steps:['그릇에 그릭요거트를 담아요.','바나나를 동그랗게 썰어 올려요.','꿀과 견과류를 뿌려요.']},
- '달걀 볶음밥':{m:[58,18,15],ing:[['달걀','2개'],['현미밥','1개'],['양파','1/4개']],sauce:'간장 1작은술, 소금, 파 약간',
+ {n:'달걀 볶음밥',ic:'🍳',k:450,t:15,w:'m',m:[58,18,15],ing:[['달걀',2,'개'],['현미밥',1,'개'],['양파',0.25,'개']],sauce:'간장 1작은술, 소금, 파 약간',art:['plate','#F1D9A0',['eg','#fff',1],['dt','#5FA85A',8],['dt','#E58A3C',6]],
   steps:['양파를 잘게 다져요.','팬에 양파를 볶다가 한쪽으로 밀고 달걀을 스크램블해요.','밥을 넣고 센 불에서 2~3분 볶아요.','간장을 팬 가장자리에 둘러 향을 내고 소금으로 간해요.']},
- '닭가슴살 샐러드':{m:[15,40,14],ing:[['닭가슴살','1팩 (100g)'],['양상추','한 줌']],sauce:'발사믹 1큰술, 올리브유 1작은술',
+ {n:'닭가슴살 샐러드',ic:'🥗',k:350,t:10,w:'m',m:[15,40,14],ing:[['닭가슴살',120,'g'],['양상추',80,'g']],sauce:'발사믹 1큰술, 올리브유 1작은술',art:['bowl','#8CC97A',['sl','#E0A366',5],['lf','#5FA85A',6],['dt','#E5484D',4]],
   steps:['양상추를 씻어 물기를 빼고 먹기 좋게 뜯어요.','닭가슴살을 데우거나 구워서 썰어요.','그릇에 담고 드레싱을 뿌려요.']},
- '연어 포케':{m:[60,32,18],ing:[['연어','120g'],['현미밥','1개']],sauce:'간장 1큰술, 참기름 1작은술, 깨, 김가루',
+ {n:'연어 포케',ic:'🐟',k:520,t:15,w:'m',m:[60,32,18],ing:[['연어',120,'g'],['현미밥',1,'개']],sauce:'간장 1큰술, 참기름 1작은술, 깨, 김가루',art:['bowl','#EFE6D2',['cb','#FF8C69',7],['lf','#3F6B4A',4]],
   steps:['연어를 깍둑썰기해요.','간장과 참기름을 섞어 연어에 버무려요.','현미밥 위에 연어를 올리고 깨와 김가루를 뿌려요.']},
- '두부 스테이크':{m:[12,26,18],ing:[['두부','한 모 반쪽'],['달걀','1개']],sauce:'소금, 후추, 간장 1작은술',
+ {n:'두부 스테이크',ic:'🍽️',k:320,t:20,w:'m',m:[12,26,18],ing:[['두부',0.5,'모'],['달걀',1,'개']],sauce:'소금, 후추, 간장 1작은술',art:['plate','#F5F3EE',['rd','#D9A05B',3],['lf','#5FA85A',4]],
   steps:['두부를 키친타월로 눌러 물기를 빼요.','두부를 으깨 달걀과 소금, 후추를 넣고 섞어요.','손바닥만 하게 빚어 약불에서 앞뒤로 4분씩 구워요.','간장을 살짝 둘러 마무리해요.']},
- '오믈렛':{m:[6,20,19],ing:[['달걀','3개'],['우유','2큰술']],sauce:'소금, 버터 조금',
+ {n:'오믈렛',ic:'🍳',k:280,t:10,w:'b',m:[6,20,19],ing:[['달걀',3,'개'],['우유',30,'ml']],sauce:'소금, 버터 조금',art:['plate','#F5F3EE',['om','#FFD24A',1],['dt','#5FA85A',5]],
   steps:['달걀에 우유와 소금을 넣고 잘 풀어요.','약불 팬에 버터를 녹이고 달걀물을 부어요.','가장자리가 익으면 젓가락으로 저어 가며 반쯤 익혀요.','반으로 접어 접시에 담아요.']},
- '고구마 요거트':{m:[40,12,4],ing:[['고구마','1개 (중)'],['그릭요거트','100g']],sauce:'시나몬 가루 약간 (있으면)',
+ {n:'고구마 요거트',ic:'🍠',k:250,t:15,w:'b',m:[40,12,4],ing:[['고구마',1,'개'],['그릭요거트',100,'g']],sauce:'시나몬 가루 약간 (있으면)',art:['bowl','#FBFAF5',['cb','#E58A3C',7]],
   steps:['고구마를 전자레인지에 5~6분 돌려 익혀요.','껍질을 벗기고 으깨요.','그릭요거트를 올리고 시나몬을 뿌려요.']},
- '토마토 달걀 볶음':{m:[10,14,15],ing:[['토마토','1개'],['달걀','2개']],sauce:'소금, 설탕 한 꼬집, 식용유',
-  steps:['토마토를 웨지 모양으로 썰어요.','달걀을 풀어 부드럽게 스크램블한 뒤 꺼내 둬요.','같은 팬에 토마토를 볶아 즙이 나오면 달걀을 다시 넣어요.','소금과 설탕으로 간해요.']}
-};
+ {n:'토마토 달걀 볶음',ic:'🍅',k:240,t:10,w:'b',m:[10,14,15],ing:[['토마토',1,'개'],['달걀',2,'개']],sauce:'소금, 설탕 한 꼬집, 식용유',art:['plate','#FFE9A8',['wd','#E5484D',5],['cb','#FFD24A',5]],
+  steps:['토마토를 웨지 모양으로 썰어요.','달걀을 풀어 부드럽게 스크램블한 뒤 꺼내 둬요.','같은 팬에 토마토를 볶아 즙이 나오면 달걀을 다시 넣어요.','소금과 설탕으로 간해요.']},
+ {n:'블루베리 오트밀',ic:'🫐',k:310,t:7,w:'b',m:[50,13,7],ing:[['오트밀',50,'g'],['우유',200,'ml'],['블루베리',50,'g']],sauce:'꿀 1작은술',art:['bowl','#E9D8B8',['dt','#4B5FA6',12]],
+  steps:['오트밀에 우유를 붓고 전자레인지에 2분 돌려요.','한 번 저어 30초 더 돌려요.','블루베리를 올리고 꿀을 뿌려요.']},
+ {n:'달걀 토스트',ic:'🍞',k:340,t:10,w:'b',m:[34,18,15],ing:[['식빵',2,'장'],['달걀',1,'개'],['치즈',1,'장']],sauce:'버터 조금, 후추',art:['plate','#F5F3EE',['br','#D9A05B',1],['eg','#fff',1]],
+  steps:['팬에 버터를 녹이고 식빵을 앞뒤로 노릇하게 구워요.','같은 팬에 달걀 프라이를 해요.','빵 위에 치즈와 달걀을 올리고 후추를 뿌려요.']},
+ {n:'소고기 버섯 덮밥',ic:'🥩',k:560,t:20,w:'m',m:[66,34,18],ing:[['소고기',100,'g'],['버섯',60,'g'],['현미밥',1,'개'],['양파',0.25,'개']],sauce:'간장 1큰술 반, 올리고당 반 큰술, 참기름',art:['bowl','#EFE6D2',['sl','#8A4B38',6],['rd','#C8A27C',4]],
+  steps:['양파와 버섯을 얇게 썰어요.','팬에 소고기를 볶다가 겉이 익으면 양파와 버섯을 넣어요.','양념을 넣고 2~3분 졸여요.','밥 위에 올려요.']},
+ {n:'두부 김치찌개와 밥',ic:'🍲',k:480,t:20,w:'m',m:[64,24,14],ing:[['김치',100,'g'],['두부',0.5,'모'],['현미밥',1,'개']],sauce:'고춧가루 1작은술, 다진 마늘, 식용유',art:['bowl','#D9552F',['cb','#FFF8E7',5],['lf','#F2A07B',4]],
+  steps:['냄비에 기름을 두르고 김치를 3분 볶아요.','물 300ml를 붓고 고춧가루와 마늘을 넣어 10분 끓여요.','두부를 썰어 넣고 3분 더 끓여요.','밥과 함께 먹어요.']},
+ {n:'새우 볶음밥',ic:'🦐',k:490,t:15,w:'m',m:[64,28,13],ing:[['새우',100,'g'],['현미밥',1,'개'],['달걀',1,'개'],['양파',0.25,'개']],sauce:'굴소스 1작은술, 소금, 후추',art:['plate','#F1D9A0',['sh','#FF9E80',5],['dt','#5FA85A',7]],
+  steps:['양파를 다지고 새우는 물에 헹궈 물기를 빼요.','팬에 새우와 양파를 3분 볶아요.','달걀을 풀어 넣고 반쯤 익으면 밥을 넣어요.','굴소스를 넣고 센 불에서 2분 볶아요.']},
+ {n:'닭가슴살 또띠아 랩',ic:'🌯',k:430,t:10,w:'m',m:[40,38,13],ing:[['또띠아',1,'장'],['닭가슴살',100,'g'],['양상추',40,'g'],['토마토',0.5,'개']],sauce:'머스터드 1작은술, 그릭요거트 1큰술 (있으면)',art:['plate','#F5F3EE',['wr','#EBCB94',2]],
+  steps:['또띠아를 마른 팬에 앞뒤로 30초씩 데워요.','닭가슴살과 토마토를 길게 썰어요.','또띠아에 소스를 바르고 양상추, 닭가슴살, 토마토를 올려요.','양옆을 접고 돌돌 말아 반으로 잘라요.']},
+ {n:'연어구이와 채소',ic:'🐟',k:420,t:20,w:'m',m:[16,34,24],ing:[['연어',150,'g'],['브로콜리',80,'g'],['버섯',60,'g']],sauce:'올리브유 1작은술, 소금, 후추, 레몬즙',art:['plate','#F5F3EE',['fl','#FF8C69',1],['lf','#3F8F4F',5],['rd','#C8A27C',3]],
+  steps:['연어에 소금과 후추를 뿌려 5분 둬요.','팬에 기름을 두르고 연어를 껍질 쪽부터 4분, 뒤집어 3분 구워요.','같은 팬에 브로콜리와 버섯을 구워요.','레몬즙을 뿌려요.']},
+ {n:'소고기 샤브샤브',ic:'🍲',k:430,t:20,w:'m',m:[24,38,20],ing:[['소고기',130,'g'],['배추',120,'g'],['버섯',80,'g'],['두부',0.25,'모']],sauce:'멸치 육수 또는 물 500ml, 간장, 식초',art:['bowl','#C99A5B',['sl','#A85A48',4],['lf','#A9CF8B',5],['cb','#FFF8E7',3]],
+  steps:['배추와 버섯, 두부를 먹기 좋게 썰어요.','냄비에 육수를 끓이고 채소와 두부를 넣어요.','소고기를 한 장씩 넣어 색이 변하면 건져요.','간장과 식초를 섞은 소스에 찍어 먹어요.']},
+ {n:'두부 비빔밥',ic:'🍚',k:500,t:15,w:'m',m:[72,22,14],ing:[['두부',0.5,'모'],['현미밥',1,'개'],['오이',0.5,'개'],['당근',0.25,'개']],sauce:'고추장 1큰술, 참기름 1작은술',art:['bowl','#EFE6D2',['cb','#FFF8E7',5],['rd','#8CC97A',4],['dt','#E58A3C',7]],
+  steps:['두부를 으깨 마른 팬에 5분 볶아 물기를 날려요.','오이와 당근을 가늘게 채 썰어요.','밥 위에 두부와 채소를 올려요.','고추장과 참기름을 넣고 비벼요.']},
+ {n:'된장찌개와 밥',ic:'🍲',k:460,t:20,w:'m',m:[66,22,12],ing:[['된장',1.5,'큰술'],['두부',0.5,'모'],['애호박',0.25,'개'],['현미밥',1,'개']],sauce:'다진 마늘, 고춧가루 약간',art:['bowl','#B98545',['cb','#FFF8E7',5],['rd','#A9CF8B',4]],
+  steps:['애호박과 두부를 깍둑썰기해요.','물 350ml에 된장을 풀고 끓여요.','애호박과 마늘을 넣고 5분, 두부를 넣고 3분 더 끓여요.','밥과 함께 먹어요.']},
+ {n:'닭가슴살 토마토 파스타',ic:'🍝',k:540,t:20,w:'m',m:[74,40,9],ing:[['파스타면',80,'g'],['닭가슴살',100,'g'],['토마토',2,'개']],sauce:'올리브유 1작은술, 다진 마늘, 소금',art:['plate','#F2C879',['nd','#E9B25C',1],['sl','#E0A366',3],['wd','#E5484D',4]],
+  steps:['끓는 물에 소금을 넣고 면을 8분 삶아요.','팬에 마늘과 썬 닭가슴살을 볶아요.','토마토를 썰어 넣고 5분 졸여 소스를 만들어요.','면과 면수 두 큰술을 넣고 1분 볶아요.']},
+ {n:'사과와 치즈',ic:'🍎',k:150,t:3,w:'s',m:[20,5,6],ing:[['사과',0.5,'개'],['치즈',1,'장']],sauce:'',art:['plate','#F5F3EE',['wd','#E5484D',4],['cb','#FFC83D',3]],steps:['사과를 씻어 먹기 좋게 썰어요.','치즈를 나눠 사과에 올려요.']},
+ {n:'삶은 달걀',ic:'🥚',k:150,t:12,w:'s',m:[1,13,10],ing:[['달걀',2,'개']],sauce:'소금 약간',art:['plate','#F5F3EE',['eg','#fff',3]],steps:['끓는 물에 달걀을 넣고 10분 삶아요.','찬물에 식혀 껍질을 벗겨요.']},
+ {n:'바나나 우유',ic:'🥛',k:200,t:3,w:'s',m:[37,7,4],ing:[['바나나',1,'개'],['우유',150,'ml']],sauce:'',art:['bowl','#FFF1BF',['rd','#FFDF7E',4]],steps:['바나나와 우유를 믹서에 넣고 30초 갈아요.']},
+ {n:'아몬드 한 줌',ic:'🌰',k:170,t:1,w:'s',m:[6,6,15],ing:[['아몬드',28,'g']],sauce:'',art:['bowl','#F5F3EE',['al','#A66B3F',12]],steps:['한 줌(약 23알)을 덜어 먹어요.']},
+ {n:'오이 요거트 스틱',ic:'🥒',k:100,t:5,w:'s',m:[9,9,3],ing:[['오이',1,'개'],['그릭요거트',80,'g']],sauce:'소금, 후추 약간',art:['plate','#FBFAF5',['sl','#8CC97A',7]],steps:['오이를 길게 썰어요.','요거트에 소금과 후추를 섞어 찍어 먹어요.']}
+];
+const RECIPES=MEALS.map(x=>[x.n,x.ic,x.k,x.t,x.ing.map(i=>i[0])]);
+/* 양 적기: 1.5 → 1½ (g·ml은 5 단위) */
+const amtTxt=(v,u)=>{if(u==='g'||u==='ml')return `${Math.round(v/5)*5}${u}`;const q=Math.round(v*4)/4,n=Math.floor(q),f={0:'',.25:'¼',.5:'½',.75:'¾'}[q-n];return `${n||!f?n:''}${f}${u}`};
+const mealOf=n=>MEALS.find(x=>x.n===n);
+/* 음식 그림: 위에서 본 그릇에 재료를 모아 올린다 */
+function foodArt(name){const a=(mealOf(name)||{}).art;if(!a)return '';const [v,base,...tops]=a,T=tops.length,big=tops.some(t=>['eg','om','fl','br','wr','nd'].includes(t[0])&&t[2]<3);
+ const one=(k,c,x,y,j)=>{const g=(r,b)=>`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r})">${b}</g>`;return{
+  sl:()=>g(-24,`<rect x="-13" y="-4" width="26" height="8" rx="3.5" fill="${c}"/><path d="M-6-3v6M1-3v6M8-3v6" stroke="rgba(0,0,0,.18)" stroke-width="1.4"/>`),
+  rd:()=>g(0,`<circle r="8" fill="${c}"/><circle r="5" fill="rgba(255,255,255,.28)"/>`),
+  eg:()=>g(j*50,`<ellipse rx="${big?18:12}" ry="${big?15:10}" fill="#fff" stroke="rgba(0,0,0,.08)"/><circle r="${big?7:5}" fill="#FFB52E"/>`),
+  lf:()=>g(j*67,`<ellipse rx="8" ry="5" fill="${c}"/><circle cx="-4" cy="-3" r="4" fill="${c}"/><circle cx="4" cy="-3" r="4" fill="${c}"/><path d="M-6 0H6" stroke="rgba(255,255,255,.3)" stroke-width="1.2"/>`),
+  cb:()=>g(j*31,`<rect x="-6" y="-6" width="12" height="12" rx="2.5" fill="${c}" stroke="rgba(0,0,0,.1)"/>`),
+  dt:()=>g(0,`<circle r="3.2" fill="${c}"/>`),
+  wd:()=>g(j*72,`<path d="M-10 0a10 10 0 0 1 20 0z" fill="${c}"/><path d="M-6-1a6 6 0 0 1 12 0z" fill="rgba(255,255,255,.3)"/>`),
+  sh:()=>g(j*60,`<path d="M-7 4a8 8 0 1 1 13 1" fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round"/>`),
+  al:()=>g(j*55,`<path d="M0-7c5 4 5 10 0 14c-5-4-5-10 0-14z" fill="${c}"/>`),
+  om:()=>g(-15,`<path d="M-32 8a32 24 0 0 1 64 0c0 6-64 6-64 0z" fill="${c}"/><path d="M-22 4c8-6 32-6 42 0" stroke="#E5484D" stroke-width="3" fill="none" stroke-linecap="round"/>`),
+  fl:()=>g(-18,`<path d="M-30 0c4-14 40-18 58-4c4 4-2 14-10 16c-20 4-46 2-48-12z" fill="${c}"/><path d="M-14-7l5 18M-1-10l5 21M12-9l4 17" stroke="rgba(255,255,255,.5)" stroke-width="2"/>`),
+  br:()=>g(-8,`<rect x="-29" y="-27" width="58" height="54" rx="10" fill="#C58A45"/><rect x="-24" y="-22" width="48" height="44" rx="7" fill="#F0CE93"/>`),
+  wr:()=>g(-25,`<rect x="-26" y="-9" width="52" height="18" rx="9" fill="${c}"/><ellipse cx="24" rx="6" ry="9" fill="#8CC97A"/><circle cx="24" cy="2" r="3.5" fill="#E5484D"/>`),
+  nd:()=>g(0,`<g fill="none" stroke="${c}" stroke-width="4"><circle r="30"/><circle r="22" cx="3"/><circle r="14" cx="-3" cy="2"/></g>`)}[k]()};
+ let o='';tops.forEach(([k,c,n],i)=>{const solo=T===1||(['eg','om','fl','br','nd'].includes(k)&&n===1),ang=i/T*6.283-1.2,R=solo?0:20;
+  for(let j=0;j<n;j++){const sp=k==='dt'?(big?4.5:5.5):7.4,r=solo&&n===1?0:big&&!solo&&k==='dt'?27+(j%3)*4:sp*Math.sqrt(j+(solo?.4:0)),t=big&&!solo&&k==='dt'?j*2.4+i:j*2.4;
+   let x=100+Math.cos(ang)*(big&&k==='dt'?0:R)+Math.cos(t)*r*1.15,y=66+Math.sin(ang)*(big&&k==='dt'?0:R)+Math.sin(t)*r;if(k==='wr'){x=100;y=54+j*24}
+   const dx=x-100,dy=y-66,d=Math.hypot(dx,dy);if(d>36){x=100+dx/d*36;y=66+dy/d*36}o+=one(k,c,x,y,j)}});
+ return `<svg class="fart" viewBox="0 0 200 132" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${name} 그림"><ellipse cx="102" cy="71" rx="60" ry="59" fill="rgba(0,0,0,.18)"/><circle cx="100" cy="66" r="58" fill="${v==='bowl'?'#34405F':'#F7F5F0'}"/><circle cx="100" cy="66" r="${v==='bowl'?52:46}" fill="${v==='bowl'?'#26304D':'#ECE8DF'}"/><circle cx="100" cy="66" r="${v==='bowl'?48:44}" fill="${base}"/>${o}</svg>`}
 function openRecipe(r){
- const d=RECIPE_DETAIL[r[0]],b=el('div','recipe'),miss=r[4].filter(k=>!hasIng(k));
- const im=el('div','rimg',r[1]);im.style.background=TINT[RECIPES.indexOf(r)%4];im.setAttribute('role','img');im.setAttribute('aria-label',r[0]+' 사진 자리');
+ const d=mealOf(r[0]),b=el('div','recipe'),miss=r[4].filter(k=>!hasIng(k));
+ const im=el('div','rimg');im.style.background=TINT[RECIPES.indexOf(r)%4];im.innerHTML=foodArt(r[0]);
  b.append(im,el('div','rmeta',`1인분 · ${r[2]}kcal · ${r[3]}분`+(d?` · 탄 ${d.m[0]} · 단 ${d.m[1]} · 지 ${d.m[2]}g`:'')));
  b.append(el('h4',null,'재료'));const ul=el('ul','ring');
- (d?d.ing:r[4].map(k=>[k,''])).forEach(([k,q])=>{const has=hasIng(k),li=el('li',has?'':'no');const ic=el('span','ic',ingIcon(k));ic.setAttribute('aria-hidden','true');
+ d.ing.forEach(([k,qv,qu])=>{const q=amtTxt(qv,qu),has=hasIng(k),li=el('li',has?'':'no');const ic=el('span','ic',ingIcon(k));ic.setAttribute('aria-hidden','true');
   li.append(ic,el('b',null,k),el('span','q',q),el('span','st',has?'냉장고에 있어요':'없어요'));ul.append(li)});
  b.append(ul);if(d&&d.sauce)b.append(el('div','rsauce','양념 · '+d.sauce));
  if(d){b.append(el('h4',null,'만드는 법'));const ol=el('ol','rsteps');d.steps.forEach(t=>ol.append(el('li',null,t)));b.append(ol)}
@@ -3221,11 +3333,11 @@ function renderFridge(){
  for(let r=0;r<rows;r++){const s=el('div','shelf');fr.slice(r*3,r*3+3).forEach(x=>s.append(chip(x)));if(!fridge.length&&r===0)s.append(el('div','fempty','냉장고가 비었어요. 장 본 재료를 아래에 말해 주세요.'));sh.append(s)}
  /* 만들 수 있는 요리: 없는 재료가 1개 이하인 것만, 다 있는 것 먼저 */
  const ds=$('dishes');ds.textContent='';
- const list=RECIPES.map(r=>({r,miss:r[4].filter(k=>!hasIng(k))})).filter(x=>x.miss.length<=1&&x.miss.length<x.r[4].length).sort((a,b)=>a.miss.length-b.miss.length);
+ const list=RECIPES.map(r=>({r,miss:r[4].filter(k=>!hasIng(k))})).filter(x=>x.miss.length<=1&&x.miss.length<x.r[4].length).sort((a,b)=>a.miss.length-b.miss.length).slice(0,12);
  $('dishCount').textContent=list.length?`${list.length}개 · 옆으로 밀어 보세요`:'';
  if(!list.length){ds.hidden=true;let e=$('dishesEmpty');if(!e){e=el('div','dishes-empty');e.id='dishesEmpty';ds.after(e)}e.hidden=false;e.textContent=fridge.length?'지금 재료로 만들 수 있는 요리가 없어요. 재료를 더 넣어 보세요.':'재료를 넣으면 만들 수 있는 요리를 보여 드려요.';return}
  ds.hidden=false;const e=$('dishesEmpty');if(e)e.hidden=true;
- list.forEach(({r,miss},i)=>{const d=el('div','dish');const im=el('div','img',r[1]);im.style.background=TINT[i%4];im.setAttribute('role','img');im.setAttribute('aria-label',r[0]+' 사진 자리');
+ list.forEach(({r,miss},i)=>{const d=el('div','dish');const im=el('div','img');im.style.background=TINT[i%4];im.innerHTML=foodArt(r[0]);
   const tx=el('div','tx');tx.append(el('b',null,r[0]),el('small',null,`${r[2]}kcal · ${r[3]}분`));
   tx.append(miss.length?el('small','need',`${miss[0]}만 있으면 돼요`):el('small','ok','지금 재료로 바로'));d.append(im,tx);
   d.tabIndex=0;d.setAttribute('role','button');d.onclick=()=>{if(!dragMoved)openRecipe(r)};d.onkeydown=e=>{if(e.key==='Enter')openRecipe(r)};ds.append(d)});
@@ -3263,17 +3375,73 @@ $('fAdd').onclick=()=>{
  const added=items.filter(x=>!fridge.includes(x));added.forEach(x=>fridge.push(x));$('fIn').value='';toast(added.length?`${added.join(', ')} 넣었어요`:'이미 냉장고에 있어요');render();
 };
 $('fIn').onkeydown=e=>{if(e.key==='Enter')$('fAdd').click()};
-$('recBtn').onclick=()=>{const b=$('recBtn'),on=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',on);$('recArrow').textContent=on?'↓':'→';if(on)renderRec();else $('recOut').textContent=''};
-function renderRec(){
- /* 냉장고 요리 목록과 같은 기준: 재료가 다 있는 요리를 먼저, 모자라면 기본 메뉴로 채운다 */
- if(!fridge.length){const o=$('recOut');o.textContent='';o.append(el('div','note','냉장고에 재료를 넣으면 그 재료로 일주일 식단을 짜 드려요.'));return}
- const pool=RECIPES.filter(r=>r[4].every(hasIng)).map(r=>r[0]);
- if(pool.length<3)pool.push(...['현미밥과 된장국','채소 비빔밥','두부 샐러드'].slice(0,3-pool.length));
- const o=$('recOut');o.textContent='';const box=el('div');box.style.marginTop='8px';
- for(let i=0;i<7;i++){const d=pd(addDays(TODAY,i+1)),r=el('div','recday');r.append(el('b',null,DOW[d.getDay()]),el('span',null,[0,1,2].map(j=>pool[(i*3+j)%pool.length]).join(' · ')));box.append(r)}
- o.append(box,el('div','note','냉장고 재료로 만든 예시예요. 실제 앱에서는 목표 칼로리에 맞춰 짜 줘요.'));
+/* ---- 영수증으로 재료 넣기 (화면만): 사진을 고르면 산 것을 읽어 보여 주고, 확인한 것만 냉장고에 넣는다.
+   실제 앱에서는 영수증 글자 인식을 쓴다. 지금은 예시 결과 */
+const RECEIPT_GUESS=[[['소고기 300g',1],['두부 1모',1],['애호박 1개',1],['달걀 10개',1],['식빵 1봉',1],['종량제 봉투 20L',0]],[['새우 200g',1],['당근 2개',1],['버섯 1팩',1],['오트밀 500g',1],['우유 1병',1],['주방 세제',0]]];
+let receiptN=0;
+$('receiptBtn').onclick=()=>$('receiptIn').click();
+$('receiptIn').onchange=e=>{const file=e.target.files[0];e.target.value='';if(!file)return;toast('영수증을 읽는 중…');setTimeout(()=>receiptSheet(URL.createObjectURL(file)),900)};
+function receiptSheet(src){
+ const rows=RECEIPT_GUESS[receiptN++%RECEIPT_GUESS.length].map(([n,on])=>({n,on:!!on})),box=el('div'),top=el('div','rcpt'),im=el('img'),tx=el('div');im.src=src;im.alt='올린 영수증';
+ tx.append(el('b',null,`${rows.length}개를 찾았어요`),el('small',null,'넣을 것만 체크하고, 틀린 이름은 눌러서 고쳐요.'));top.append(im,tx);box.append(top);
+ rows.forEach(x=>{const r=el('div','rcr'),c=btn('stcb',ICON.check,()=>{x.on=!x.on;r.classList.toggle('on',x.on);c.setAttribute('aria-pressed',x.on)},`${x.n} 넣기`),i=el('input','field');c.setAttribute('aria-pressed',x.on);r.classList.toggle('on',x.on);
+  i.value=x.n;i.setAttribute('aria-label','재료 이름과 양');i.oninput=()=>{x.n=i.value.trim()};r.append(c,i);if(!x.on)r.append(el('small',null,'식재료 아님'));box.append(r)});
+ box.append(el('div','note','지금은 화면 확인용 예시 결과예요. 실제 앱에서는 올린 영수증의 글자를 읽어요.'));
+ openSheet('영수증에서 찾은 재료',box,[{label:'냉장고에 넣기',cls:'primary',keep:true,fn:()=>{const a=rows.filter(x=>x.on&&x.n);if(!a.length){toast('넣을 재료를 골라 주세요');return false}
+  a.forEach(x=>addIng(x.n));render();toast(`재료 ${a.length}개를 냉장고에 넣었어요`)}},{label:'취소',cls:'plain'}]);
 }
+/* 재료 넣기: 같은 재료가 같은 단위로 있으면 양을 더한다 */
+function addIng(t){const P=/^(.*?)\s*(\d+(?:\.\d+)?)\s*(\D*)$/,a=t.match(P),i=fridge.findIndex(x=>ingBase(x)===ingBase(t));
+ if(i<0){fridge.push(t);return}const b=fridge[i].match(P);
+ if(a&&b&&a[3]===b[3])fridge[i]=`${b[1]} ${+a[2]+ +b[2]}${a[3]}`;else if(a&&!b)fridge[i]=t;else if(a&&b)fridge.push(t)}
 
+/* ---- 목표 칼로리에 맞는 일주일 식단 (2026-12-29) ----
+   냉장고 재료와 상관없이 하루 합계가 목표 칼로리에 가까운 메뉴를 고르고, 필요한 재료를 따로 알려 준다.
+   setup.mealPlan={goal,start,days:[[{n 이름,x 인분,w 끼니}]]} */
+let planDayI=0,planView='menu',planFrom='main';
+const MEAT=/닭|소고기|연어|새우/;
+function makeMealPlan(){
+ const G=kcalGoal,veg=setup.diet&&setup.diet.a&&setup.diet.a.style==='veg',ok=MEALS.filter(x=>!veg||!x.ing.some(i=>MEAT.test(i[0]))),by=w=>ok.filter(x=>x.w===w),B=by('b'),M=by('m'),S=by('s'),used={},days=[];
+ const snacks=[[]];S.forEach(x=>{snacks.slice().forEach(a=>{if(a.length<3)snacks.push([...a,x])})});
+ const avg=a=>a.reduce((t,x)=>t+x.k,0)/a.length,u=x=>used[x.n]||0;
+ for(let d=0;d<7;d++){let best=null,bs=1e9;
+  B.forEach(b=>M.forEach((l,li)=>M.forEach((n,ni)=>{if(ni<=li)return;const pen=(u(b)+u(l)+u(n))*250+Math.abs(l.k+n.k-avg(M)*2)*.05+Math.random()*25;if(pen>=bs)return;
+   [1,1.5,2].forEach(bx=>[1,1.25,1.5,2,2.5].forEach(mx=>snacks.forEach(sn=>{const t=b.k*bx+(l.k+n.k)*mx+sn.reduce((a,x)=>a+x.k,0),sc=Math.abs(t-G)+pen+sn.length*12+sn.reduce((a,x)=>a+u(x)*15,0)+(bx-1+mx-1)*30;if(sc<bs){bs=sc;best=[b,bx,l,n,mx,sn]}})))})));
+  const [b,bx,l,n,mx,sn]=best,[p,q]=Math.random()<.5?[l,n]:[n,l];[b,l,n,...sn].forEach(x=>used[x.n]=u(x)+1);
+  days.push([{n:b.n,x:bx,w:'아침'},{n:p.n,x:mx,w:'점심'},...sn.map(x=>({n:x.n,x:1,w:'간식'})),{n:q.n,x:mx,w:'저녁'}])}
+ setup.mealPlan={goal:G,start:addDays(TODAY,1),days};saveSetup();
+}
+const planKcal=d=>Math.round(d.reduce((a,x)=>a+mealOf(x.n).k*x.x,0));
+function openPlan(from){planFrom=from;planDayI=0;planView='menu';dietView='plan';$('s-diet').scrollTop=0;render()}
+$('recBtn').onclick=()=>openPlan('fridge');$('planBtn').onclick=()=>openPlan('main');
+$('planBack').onclick=()=>{dietView=planFrom;$('s-diet').scrollTop=0;render()};
+function renderPlan(){
+ const o=$('planBody');o.textContent='';$('planSubT').textContent=kcalGoal?`하루 ${kcalGoal.toLocaleString()}kcal에 맞췄어요`:'식단 목표가 필요해요';
+ if(!kcalGoal){const c=el('div','card');c.append(el('div','note','하루 목표 칼로리를 정하면 그에 맞는 일주일 식단을 짜 드려요.'),btn('cta','식단 목표 설정',openDg));o.append(c);return}
+ const mp=setup.mealPlan;if(!mp||mp.goal!==kcalGoal||mp.start<=TODAY||mp.days.some(d=>d.some(x=>!mealOf(x.n))))makeMealPlan();
+ const P=setup.mealPlan,redraw=()=>{renderPlan();$('s-diet').scrollTop=0},seg=el('div','dnav pseg');
+ [['menu','메뉴 · 레시피'],['shop','필요한 재료']].forEach(([k,t])=>seg.append(btn(planView===k?'on':'',t,()=>{planView=k;redraw()})));o.append(seg);
+ if(planView==='shop'){planShop(o,P);return}
+ const st=el('div','pdays');P.days.forEach((d,i)=>{const t=pd(addDays(P.start,i)),b=btn(i===planDayI?'on':'','',()=>{planDayI=i;redraw()},`${t.getMonth()+1}월 ${t.getDate()}일 식단`);b.append(el('small',null,DOW[t.getDay()]),el('b','num',t.getDate()));st.append(b)});o.append(st);
+ const D=P.days[planDayI],tot=planKcal(D),h=el('div','ptot'),mac=j=>Math.round(D.reduce((a,x)=>a+mealOf(x.n).m[j]*x.x,0));
+ const n=el('div');n.append(el('b','num',tot.toLocaleString()),` / ${kcalGoal.toLocaleString()} kcal`);h.append(n,el('small',null,`탄 ${mac(0)} · 단 ${mac(1)} · 지 ${mac(2)}g`));o.append(h);
+ D.forEach(x=>{const m=mealOf(x.n),c=el('div','card pmeal'),im=el('div','pimg');im.innerHTML=foodArt(m.n);im.append(el('span','ptag',x.w));
+  const t=el('div','pbody'),hd=el('div','phd');hd.append(el('h2',null,m.n),el('b','num',Math.round(m.k*x.x)+''));hd.lastChild.append(el('small',null,'kcal'));
+  t.append(hd,el('div','rmeta',`${x.x===1?'1인분':amtTxt(x.x,'인분')} · ${m.t}분 · 탄 ${Math.round(m.m[0]*x.x)} · 단 ${Math.round(m.m[1]*x.x)} · 지 ${Math.round(m.m[2]*x.x)}g`),el('h4',null,'필요한 재료'));
+  const ch=el('div','pings');m.ing.forEach(([k,v,u])=>{const s=el('span',hasIng(k)?'':'no',`${ingIcon(k)} ${k} ${amtTxt(v*x.x,u)}`);ch.append(s)});t.append(ch);if(m.sauce)t.append(el('div','rsauce','양념 · '+m.sauce));
+  t.append(el('h4',null,'만드는 법'));const ol=el('ol','rsteps');m.steps.forEach(y=>ol.append(el('li',null,y)));t.append(ol);c.append(im,t);o.append(c)});
+ o.append(el('div','note','주황색 재료는 지금 냉장고에 없어요. 양념은 집에 있다고 봤어요.'),btn('cta calm','다른 메뉴로 다시 추천받기',()=>{makeMealPlan();redraw();toast('일주일 식단을 새로 짰어요')}));
+}
+/* 일주일 동안 필요한 재료를 합쳐서: 사야 할 것 / 냉장고에 있는 것 */
+function planShop(o,P){
+ const sum={};P.days.flat().forEach(x=>mealOf(x.n).ing.forEach(([k,v,u])=>{const y=sum[k+u]=sum[k+u]||{k,v:0,u};y.v+=v*x.x}));
+ const all=Object.values(sum).map(y=>({...y,v:y.u==='g'||y.u==='ml'?y.v:Math.ceil(y.v),has:hasIng(y.k)})).sort((a,b)=>a.k.localeCompare(b.k,'ko'));
+ const sec=(t,sub,ls,buy)=>{const c=el('div','card recipe'),h=el('div','card-h');h.append(el('h2',null,t),el('span','more',`${ls.length}개`));c.append(h,el('div','note',sub));const ul=el('ul','ring');
+  ls.forEach(y=>{const li=el('li'),a=amtTxt(y.v,y.u);li.append(el('span','ic',ingIcon(y.k)),el('b',null,y.k),el('span','q',a));if(buy)li.append(btn('pbuy','샀어요',()=>{addIng(`${y.k} ${a}`);const p=$('s-diet').scrollTop;render();$('s-diet').scrollTop=p;toast(`${jo(y.k,'을','를')} 냉장고에 넣었어요`)},`${y.k} 샀어요`));ul.append(li)});
+  if(!ls.length)c.append(el('div','empty',buy?'모두 준비됐어요.':'냉장고에 있는 재료가 없어요.'));c.append(ul);o.append(c)};
+ sec('사야 할 재료','일주일 메뉴에 필요한 양을 모두 더했어요.',all.filter(y=>!y.has),true);
+ sec('냉장고에 있는 재료','필요한 양이에요. 남은 양이 충분한지 확인해 보세요.',all.filter(y=>y.has),false);
+}
 /* ---- 검색 (예전 단체 탭) ----
    모임 · 운동 루틴 · 음식 메뉴를 한 칸에서 찾는다. 위 칩으로 종류를 고르고,
    '전체'에서 검색어가 없으면 종류마다 3개씩만 보여 주고 '더 보기'로 그 종류만 펼친다. */
@@ -3334,7 +3502,7 @@ function renderGroup(){
   if(ms.length){const h=el('div','sec-h');h.append(el('h2',null,'음식 메뉴'),el('span',null,`${ms.length}개`));sm.append(h);
    cut(ms).forEach(m=>{const r=el('div','mrow'),ic=el('div','mic',m.ic);ic.setAttribute('aria-hidden','true');const t=el('div');
     const nm=m.recipe?btn('mname',m.name,()=>openRecipe(m.recipe)):el('b','mname',m.name);t.append(nm,el('small',null,`${m.kcal}kcal · ${m.sub}`));
-    r.append(ic,t,btn('gbtn','+ 기록',()=>{const mm=m.m||(RECIPE_DETAIL[m.name]||{}).m||[0,0,0];
+    r.append(ic,t,btn('gbtn','+ 기록',()=>{const mm=m.m||(mealOf(m.name)||{}).m||[0,0,0];
      foods.push({meal:guessMeal(''),name:m.name,kcal:m.kcal,c:mm[0],p:mm[1],f:mm[2],time:nowHM(),src:'검색'});toast(`${m.name} ${m.kcal}kcal를 오늘 식단에 넣었어요`);render()},`${m.name} 식단에 기록`));sm.append(r)});
    const mb=moreBtn(ms.length,'음식 메뉴');if(mb)sm.append(mb)}
  }
@@ -4316,7 +4484,7 @@ function drawDg(){
 /* 처음 설치한 상태: 오늘 먹은 음식·물·영양제·냉장고·참여 모임을 비운다 */
 function applyFresh(){
  /* 기능을 모두 확인할 수 있게 지난 기록(운동·식단·체성분·목표·종목별 무게·러닝 진행)은 남기고, 오늘 입력하는 것만 비운다 */
- Object.assign(drink,{goal:2000,cups:[250],log:[],supps:[]});
+ Object.assign(drink,{goal:2000,cups:[{t:'cup',ml:250}],log:[],supps:[]});
  foods.length=0;fridge.length=0;
  groups.forEach(g=>g.joined=false);
 }
@@ -4333,6 +4501,7 @@ function initSetup(){
   /* 2026-12-23: 저장된 영양제가 예전 예시 3개 그대로면 새 예시 6개로 바꾼다 (먹은 시각은 이어받음) */
   const old=['비타민 D','오메가3','유산균'],sv=d.supps||[];
   if(sv.length===3&&sv.every(x=>old.includes(x.name))){const tk={};sv.forEach(x=>tk[x.name]=x.took);d.supps=DRINK_DEMO.supps.map(x=>({...x,took:x.name in tk?tk[x.name]:(d.log&&d.log.length?x.took:null)}))}
+  if(d.cups)d.cups=d.cups.map(c=>typeof c==='number'?{t:c>=500?'bottle':c>=350?'tumbler':'cup',ml:c}:c);   /* 예전 저장값은 용량만 있었다 */
   Object.assign(drink,d)}   /* 물·영양제는 하루 단위 */
  seedToday();
  if(setup.bodyrec)bodyRecs.splice(0,bodyRecs.length,...setup.bodyrec);if(setup.goals)goals.splice(0,goals.length,...setup.goals);
@@ -4347,7 +4516,7 @@ function seedToday(){
  if(setup.seedDay!==TODAY){
   if(!drink.supps.length)drink.supps=JSON.parse(JSON.stringify(DRINK_DEMO.supps));
   if(!drink.log.length)drink.log=SEED_WATER.map(x=>[...x]);
-  if(!drink.cups.includes(500))drink.cups=[250,500];
+  if(!drink.cups.length)drink.cups=DRINK_DEMO.cups.map(x=>({...x}));
   drink.supps.forEach(x=>{if(!x.took)x.took=x.when==='아침'?'08:15':x.when==='점심'?'12:50':null});
   setup.seedDay=TODAY;saveDrink();
  }
