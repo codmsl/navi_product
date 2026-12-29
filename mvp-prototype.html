@@ -354,7 +354,7 @@ const REQS = [
   { n: 7, text: "운동 경험 수준에 맞는 루틴 추천", screen: "workout", sel: "#routineBtn", rt: true },
   { n: 53, text: "추천받은 루틴을 직접 고치고 확정", screen: "workout", sel: "#routineBtn", rt: true },
   { n: 51, text: "루틴을 정한 뒤에도 다시 고치기", screen: "workout", sel: "#routineBtn" },
-  { n: 54, text: "기구·자리가 없을 때 비슷한 운동으로 교체", screen: "workout", m: "gym", sel: "#routineCard" },
+  { n: 54, text: "기구·자리가 없을 때 비슷한 운동으로 교체", screen: "workout", m: "gym", sel: "#swapBtn" },
   { n: 3, text: "운동한 무게와 횟수 기록", screen: "workout", m: "gym", sel: "#wBody" },
   { n: 22, text: "세트별로 다른 무게와 횟수를 각각", screen: "workout", m: "gym", sel: "#wBody" },
   { n: 23, text: "운동 중간에 그 자리에서 바로 기록", screen: "workout", m: "gym", sel: "#wBody" },
@@ -863,20 +863,7 @@ button.more:hover{color:var(--ink)}
 .stcard .stnote{margin-top:4px}
 .stmain{font-size:12px;font-weight:700;color:var(--mut);margin:14px 2px 0}
 .rbody .stmain+.rlist,.card .stmain+.rlist{margin-top:4px}
-.stlive .stck{display:grid;grid-template-columns:28px 1fr auto auto;align-items:center;gap:8px;padding:9px 18px;border-top:1px solid var(--line);font-size:14px;color:var(--ink)}
-.stlive .stcb{width:22px;height:22px;border-radius:50%;border:2px solid var(--line2)}
-.stlive .stck.on .stcb{background:var(--dark);border-color:var(--dark);box-shadow:inset 0 0 0 3px var(--card)}
-.stlive .stck.on>span{color:var(--mut);text-decoration:line-through}
-.stlive .stpz{font-size:11.5px;font-weight:700;border-radius:999px;padding:4px 9px;background:var(--bg);color:var(--text)}
-.stlive .stpz.on{background:var(--dark);color:var(--on-acc)}
-.stlive .stpose{padding:0 18px 8px}
-.stlive{padding:0;overflow:hidden}
-.stlive .sth{display:flex;justify-content:space-between;align-items:center;width:100%;padding:14px 18px;text-align:left}
-.stlive .sth b{font-size:14.5px;color:var(--ink)}
-.stlive .sth span{font-size:12.5px;color:var(--mut);font-variant-numeric:tabular-nums}
-.stlive .stck small{font-size:12px;color:var(--mut)}
-.stlive .note{padding:0 18px 14px}
-.rst{font-size:12px;color:var(--mut);margin:-4px 2px 8px}
+
 .rhead .rname{padding:7px 10px;font-size:15px;font-weight:800;color:var(--ink);background:var(--bg)}
 .radd{margin-top:10px}
 .exlib .exseg{margin-top:2px;grid-template-columns:1fr 1fr}
@@ -1593,6 +1580,45 @@ html.embed .phone.ipad{box-shadow:none}
  body{padding:0;display:block}
  .phone{width:100%;height:100vh;height:100dvh;border:0;border-radius:0;box-shadow:none}
 }
+/* ---- 오늘 운동 나열 · 준비/마무리 단계 (2026-12-29) ---- */
+.pmore{display:grid;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.pmore[hidden]{display:none}
+.pmi{display:grid;grid-template-columns:20px 1fr auto;gap:8px;align-items:center;font-size:14px;color:var(--ink)}
+.pmi i{width:18px;height:18px;border-radius:50%;border:2px solid var(--line2);display:grid;place-items:center}
+.pmi.ok i{background:var(--accent);border-color:var(--accent);color:#fff}.pmi i svg{width:11px;height:11px}
+.pmi.ok b{color:var(--mut)}.pmi small{font-size:12px;color:var(--mut)}
+.tlist{display:grid;gap:10px}
+.dark+.tlist{margin-top:10px}
+.titem{background:var(--card);border-radius:22px;padding:16px;border:2px solid transparent}
+.titem.nx{border-color:var(--accent)}
+.tih{display:grid;grid-template-columns:44px 1fr 24px;gap:12px;align-items:center;width:100%;text-align:left;color:var(--ink)}
+.tih.rest{grid-template-columns:1fr}
+.tih .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;padding:0;font-size:20px}.tih .ic svg{width:23px;height:23px}
+.tih b{font-size:19px;font-weight:900;letter-spacing:-.03em;display:flex;align-items:center;gap:6px}
+.tih small{display:block;font-size:12.5px;color:var(--mut);margin-top:2px}.tih .chg{color:var(--accent);margin-left:6px}
+.tir{font-size:22px;color:var(--mut);text-align:center}
+.tir.ok{width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center}.tir svg{width:14px;height:14px}
+.titem.done .tih b{color:var(--mut)}
+.tia{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:14px}
+.titem.done .tia{grid-template-columns:1fr 1fr}
+.tia button{border-radius:14px;padding:13px 18px;font-size:14.5px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:6px;background:var(--bg);color:var(--ink)}
+.tia .go{background:var(--accent-soft);color:var(--accent)}.titem.nx .go{background:var(--dark);color:var(--on-acc)}
+.tia svg{width:15px;height:15px}
+.titem.done .tia button{padding:10px;font-size:13px}
+.tadd{border:2px dashed var(--line2);border-radius:22px;padding:16px;font-size:15px;font-weight:800;color:var(--mut)}
+.tadd:hover{color:var(--ink);border-color:var(--mut)}
+.wdetail+.wdetail{margin-top:0;border-top:1px solid var(--line)}
+.segs i.gap{margin-left:6px}.segs i.sk{background:var(--line2);opacity:.5}
+.sheet .addpick button{background:var(--card)}
+#routineBtn{background:var(--card);color:var(--ink)}
+.cta.xl.calm{background:var(--card);color:var(--ink);font-size:16px}
+.lset .side{font-size:13.5px;font-weight:700;color:var(--mut)}
+.lv-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.lv-acts button{border-radius:16px;padding:13px 10px;font-size:14px;font-weight:800;background:var(--card);color:var(--ink);display:flex;align-items:center;justify-content:center;gap:6px}
+.lv-acts svg{width:15px;height:15px}
+.rt-it{display:grid;grid-template-columns:1fr auto auto;gap:6px;align-items:center;padding:0 14px 10px}
+.rt-it b{display:block;font-size:14px;color:var(--ink)}.rt-it small{font-size:12px;color:var(--mut)}
+.rt-it button{font-size:12.5px;font-weight:700;border-radius:999px;padding:7px 12px;background:var(--bg);color:var(--ink)}
 </style>
 </head>
 <body>
@@ -1713,6 +1739,7 @@ html.embed .phone.ipad{box-shadow:none}
    <div id="planFull">
    <div class="plan-top"><div><span class="label" id="planLabel">TODAY'S PLAN</span><div class="plan-title" id="planTitle"></div></div><b class="ptime num" id="planTime"></b></div>
    <div class="plan-sub" id="planSub"></div>
+   <div class="pmore" id="planMore" hidden></div>
    <button class="cta-lime" id="startBtn" type="button"></button>
    <button class="plan-alt" id="changeBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3.5-3.5M20 16H7l3.5 3.5"/></svg>오늘 계획 바꾸기</button>
    </div>
@@ -1851,11 +1878,11 @@ function loadRoutine(k){routineKey=k;ROUTINE=ROUTINES[k].list.slice();log.splice
 loadRoutine('lower');
 let mode=kindMode(WEEK.find(w=>w.date===TODAY).kind);
 let sess=null;            /* {mode,start,pausedMs,pausedAt,state:'live'|'paused'} */
-const doneSum={};         /* 저장하고 끝낸 운동 요약 (종류별) */
+const doneSum={};         /* 저장하고 끝낸 운동 요약 (오늘 목록의 운동별, itKey) */
 let openEx=0,restEnd=0,orderOpen=false,planDay=TODAY;
-const run={km:0,pace:RUN_PLAN.paceSec,hist:[],last:0};
+const run={km:0,pace:RUN_PLAN.paceSec,hist:[]};
 const voice={all:true,pace:true,safety:false};
-const group={sport:'풋살',playing:true,playMs:0,last:0};
+const group={sport:'풋살',playing:true,playMs:0};
 let screen='home';
 let profile=null;         /* 운동 성향 {a:{답}, view, type}. 이 브라우저에만 저장 */
 /* 처음 설치 후 설정한 것: 기본 정보·운동 루틴·식단 목표. 이 브라우저에 저장 */
@@ -1876,8 +1903,23 @@ document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{if(b.dataset.go
 
 /* ---- 계획 달성 ---- */
 const todayPlan=()=>WEEK.find(w=>w.date===TODAY);
-const recFits=(r,p)=>p.kind==='etc'?(r.kind==='etc'&&r.type===p.type)||(p.type==='수영'&&r.kind==='swim'):r.kind===p.kind;
-const todayDone=()=>{const p=todayPlan();return p.kind==='rest'||records.some(r=>r.date===TODAY&&recFits(r,p))};
+/* 2026-12-29 하루에 운동 여러 개. 그날 계획(WEEK 한 칸)이 첫 번째 운동이고, 나머지는 more에 들어간다.
+   extras는 계획보다 더 하려고 오늘만 더한 운동. 달성률·연속 기록에는 넣지 않는다 */
+const extras=[];
+const bare=x=>{const {date,more,...o}=x;return o};
+const dayItems=w=>[...(w.kind==='rest'?[]:[w]),...(w.more||[])];
+/* 그날 운동 목록을 통째로 바꾼다. 비면 쉬는 날(rest로 문구를 바꿀 수 있음) */
+function setDay(w,list,rest){const l=list.map(bare);Object.keys(w).forEach(k=>{if(k!=='date')delete w[k]});
+ if(!l.length){Object.assign(w,{kind:'rest',time:'',title:'쉬는 날',sub:'가볍게 걷기'},rest||{});return}
+ Object.assign(w,l[0]);if(l.length>1)w.more=l.slice(1)}
+/* 고른 운동(catalog 한 칸) → 계획에 넣는 모양 */
+const toItem=(c,time)=>({kind:c.kind,time:time||'',title:c.title,sub:c.sub||'',...(c.type?{type:c.type}:{}),...(c.sport?{sport:c.sport}:{})});
+const itKey=x=>[x.kind,x.type||x.sport||'',x.title].join('|');
+const itDone=x=>records.some(r=>r.date===TODAY&&r.pk===itKey(x));
+/* 오늘 할 운동 전부: [{it,extra,key,done}] */
+const todayItems=()=>[...(routineSet?dayItems(todayPlan()):[]).map(it=>({it,extra:false})),...extras.map(it=>({it,extra:true}))].map(e=>({...e,key:itKey(e.it),done:itDone(e.it)}));
+const nextItem=()=>todayItems().find(e=>!e.done)||null;
+const todayDone=()=>dayItems(todayPlan()).every(itDone);
 function streakInfo(){
  const days=[...PAST_PLANS.map(p=>({date:p.date,title:p.title,done:p.done})),{date:TODAY,title:todayPlan().title,done:todayDone(),today:true}];
  let cur=0;for(let i=days.length-1;i>=0;i--){if(days[i].today&&!days[i].done)continue;if(days[i].done)cur++;else break}
@@ -1908,8 +1950,7 @@ function renderHome(){
    쉬는 날의 운동, 목표를 안 정한 식단, 등록 안 한 영양제는 빼고 센다. 박스 안 물 높이가 달성률이다 */
 function dayParts(){
  const out=[],cap=x=>Math.max(0,Math.min(100,Math.round(x*100))),p=todayPlan();
- if(routineSet&&p.kind!=='rest'){let v=todayDone()?1:0;
-  if(!v&&sess&&sess.mode==='gym'&&p.kind==='workout'){const a=log.flat();v=a.length?a.filter(x=>x.done).length/a.length:0}
+ if(routineSet&&p.kind!=='rest'){const its=dayItems(p),v=its.reduce((a,x)=>a+(itDone(x)?1:sess&&sess.mode==='gym'&&sess.key===itKey(x)?doneSets()/Math.max(1,allSets()):0),0)/its.length;
   out.push(['운동',cap(v),()=>{wView='today';wMenuOn=false;wEdit=null;go('workout')}])}
  if(kcalGoal)out.push(['식단',cap(foods.reduce((a,f)=>a+f.kcal,0)/kcalGoal),()=>goDietSec('dFood')]);
  out.push(['물',cap(drink.log.reduce((a,x)=>a+x[1],0)/drink.goal),()=>goDietSec('dWater')]);
@@ -1944,22 +1985,21 @@ function renderKcalCard(){
  $('kcalMeals').textContent=(foods.length?foods.map(f=>`${f.meal} ${f.kcal}`).join(' · ')+' · ':'')+(tot<=kcalGoal?`${(kcalGoal-tot).toLocaleString()}kcal 남음`:`목표보다 ${(tot-kcalGoal).toLocaleString()}kcal 더 먹었어요`);
 }
 function renderPlanCard(t){
- const p=WEEK.find(w=>w.date===planDay),isT=planDay===TODAY;
- $('planLabel').textContent=isT?"TODAY'S PLAN":`${mdw(planDay)}요일 계획`;
- const pt=$('planTitle');pt.textContent=p.title;$('planLabel').replaceChildren(kindTag(p.kind,p.kind==='etc'?p.type:p.kind==='meet'?planType(p):null));if(!isT)$('planLabel').prepend(`${mdw(planDay)} · `);
- $('planTime').textContent=p.time||'';
- const tm=kindMode(p.kind),live=sess&&sess.mode===tm;
- fillSub($('planSub'),p,isT);
- $('changeBtn').hidden=!isT||!!sess||(todayDone()&&p.kind!=='rest');
+ /* 오늘 운동이 여러 개면 다음에 할 것을 크게, 전체는 아래에 나열 */
+ const es=todayItems(),cur=sess?es.find(e=>e.key===sess.key)||null:nextItem(),all=es.length>0&&!cur,p=cur?cur.it:es.length?es[es.length-1].it:todayPlan();
+ $('planLabel').replaceChildren(kindTag(p.kind,p.kind==='etc'?p.type:p.kind==='meet'?planType(p):null));
+ $('planTitle').textContent=all&&es.length>1?`오늘 운동 ${es.length}개 완료`:p.title;$('planTime').textContent=all?'':p.time||'';
+ if(all)$('planSub').textContent='오늘 계획을 해냈어요';else fillSub($('planSub'),p);
+ const pm=$('planMore');pm.textContent='';pm.hidden=es.length<2;
+ if(es.length>1)es.forEach(e=>{const r=el('div','pmi'+(e.done?' ok':'')),i=el('i');if(e.done)i.innerHTML=ICON.check;r.append(i,el('b',null,e.it.title),el('small',null,e.done?'완료':e.it.time||(e.extra?'추가한 운동':'')));pm.append(r)});
+ const cb=$('changeBtn');cb.hidden=!!sess;cb.innerHTML=cur?SWAP_ICON+'오늘 계획 바꾸기':'+ 운동 추가';cb.onclick=()=>cur?changeSheet(cur):addSheet();
  const sb=$('startBtn');sb.style.display='';sb.innerHTML='';
- if(!isT){sb.textContent='오늘 계획으로 돌아가기';sb.onclick=()=>{planDay=TODAY;renderHome()}}
- else if(p.kind==='rest')sb.style.display='none';
- else if(todayDone()){sb.textContent='완료 · 기록 보기';sb.onclick=()=>{selDay=TODAY;calTab='ex';calType=null;go('cal')}}
- else{sb.append(live?'이어서 하기':'운동 시작하기',el('span',null,'→'));sb.onclick=()=>{mode=tm;go('workout')}}
+ if(!es.length)sb.style.display='none';
+ else if(all){sb.textContent='완료 · 기록 보기';sb.onclick=()=>{selDay=TODAY;calTab='ex';calType=null;go('cal')}}
+ else{sb.append(sess?'이어서 하기':'운동 시작하기',el('span',null,'→'));sb.onclick=()=>{wView='today';wMenuOn=false;wEdit=null;go('workout')}}
  renderWeekCard();
  renderMotive(t);
 }
-
 /* ---- 이번 주 계획 + 목표 (2026-11-20, 시안처럼 한 카드로) ----
    위: 기간과 이번 주 목표(계획한 운동 중 몇 번 했는지) + 막대
    가운데: 7일 띠 (요일 · 날짜 · 운동 종류, 한 날은 체크). 누르면 아래에 그날 계획
@@ -1969,7 +2009,7 @@ const weekDone=w=>w.kind!=='rest'&&(w.date===TODAY?todayDone():records.some(r=>r
 function renderWeekCard(){
  const wk=$('week');wk.textContent='';
  if(!WEEK.some(w=>w.date===weekSel))weekSel=TODAY;
- const plan=WEEK.filter(w=>w.kind!=='rest').length,done=WEEK.filter(weekDone).length;
+ const plan=WEEK.reduce((a,w)=>a+dayItems(w).length,0),done=WEEK.reduce((a,w)=>a+(w.date===TODAY?dayItems(w).filter(itDone).length:weekDone(w)?dayItems(w).length:0),0);
  const h=el('div','wtop');h.append(el('span','wrange',`${md(WEEK[0].date)} – ${md(WEEK[6].date)}`));
  const g=el('span','wgoal');g.append('이번 주 목표 ',el('b','num',`${done} / ${plan}회`));h.append(g);wk.append(h);
  const bar=el('div','bar'),bi=el('i');bi.style.width=(plan?Math.min(100,done/plan*100):0)+'%';bar.append(bi);wk.append(bar);
@@ -1980,16 +2020,17 @@ function renderWeekCard(){
  const st=el('div','wstrip');
  WEEK.forEach(w=>{const d=pd(w.date),can=moving&&w.date>TODAY,ok=weekDone(w);
   const b=el('button',['wd',w.date===TODAY?'today':'',!moving&&w.date===weekSel?'sel':'',w.kind==='rest'?'wrest':'',ok?'ok':'',moving?(can?'target':'off'):''].join(' ').replace(/\s+/g,' ').trim());b.type='button';
-  b.append(el('small',null,w.date===TODAY?'오늘':DOW[d.getDay()]),el('b','num',d.getDate()),el('em',null,can?'여기로':KIND[w.kind]||''));
+  b.append(el('small',null,w.date===TODAY?'오늘':DOW[d.getDay()]),el('b','num',d.getDate()),el('em',null,can?'여기로':(KIND[w.kind]||'')+(w.more?` +${w.more.length}`:'')));
   const ck=el('i');if(ok)ck.innerHTML=ICON.check;b.append(ck);
-  b.title=`${mdw(w.date)} ${w.title}${ok?' · 했어요':''}`;
+  b.title=`${mdw(w.date)} ${dayItems(w).map(x=>x.title).join(' · ')||w.title}${ok?' · 했어요':''}`;
   if(moving){if(can)b.onclick=()=>moveTo(w);else b.disabled=true}else b.onclick=()=>{weekSel=w.date;renderWeekCard()};
   st.append(b)});
  wk.append(st);
  if(moving)return;
- const w=WEEK.find(x=>x.date===weekSel),dt=el('div','wdetail'),t=el('div');
- t.append(el('b',null,`${w.date===TODAY?'오늘':DOW[pd(w.date).getDay()]+'요일'}${w.time?' '+w.time:''}  ${w.title}`),el('small',null,weekDone(w)?'했어요':(w.sub||'')));
- dt.append(t,kindTag(w.kind,w.kind==='etc'?w.type:w.kind==='meet'?planType(w):null));wk.append(dt);
+ const w=WEEK.find(x=>x.date===weekSel),its=dayItems(w);
+ (its.length?its:[w]).forEach((x,i)=>{const dt=el('div','wdetail'),t=el('div'),ok=x.kind!=='rest'&&(w.date===TODAY?itDone(x):weekDone(w));
+  t.append(el('b',null,`${i?'':w.date===TODAY?'오늘 ':DOW[pd(w.date).getDay()]+'요일 '}${x.time?x.time+' ':''} ${x.title}`),el('small',null,ok?'했어요':(x.sub||'')));
+  dt.append(t,kindTag(x.kind,x.kind==='etc'?x.type:x.kind==='meet'?planType(x):null));wk.append(dt)});
  if(w.date===TODAY){const hd=el('div','wsub');const wa=drink.log.reduce((a,x)=>a+x[1],0),tk=drink.supps.filter(x=>x.took).length;
   hd.textContent=`물 ${(wa/1000).toFixed(1)} / ${(drink.goal/1000).toFixed(1)}L · 영양제 ${tk} / ${drink.supps.length}`;wk.append(hd)}
 }
@@ -2003,7 +2044,7 @@ function renderMotive(t){
  if(view==='streak'){const s=streakInfo();big=`${s.cur}일 연속 달성`;sub=`최고 기록 ${s.best}일 · ${ok?'오늘도 해냈어요':'오늘도 흐름을 이어가요'}`}
  else if(view==='week'){/* 끊기면 무너지는 사람·새출발형: 연속 대신 줄지 않는 누적 */
   big=`운동한 날 총 ${totalWorkouts()}일`;sub=fail==='fresh'?'지난주는 지난주에 두고, 이번 주는 이번 주만 세요':'빠진 날은 세지 않아요 · 쌓이기만 해요'}
- else if(view==='today'){big=ok?'오늘 할 일 완료':'오늘 할 일 1개';sub=ok?'그걸로 충분해요. 나머지는 쉬어도 돼요':`${todayPlan().title} 하나만 하면 돼요`}
+ else if(view==='today'){const lf=dayItems(todayPlan()).filter(x=>!itDone(x));big=ok?'오늘 할 일 완료':`오늘 할 일 ${lf.length}개`;sub=ok?'그걸로 충분해요. 나머지는 쉬어도 돼요':lf.length>1?`${lf[0].title}부터 하나씩 해요`:`${lf[0].title} 하나만 하면 돼요`}
  else if(view==='total'){const n=totalWorkouts(),next=[10,20,30,50,100,200].find(x=>x>n)||n+50;big=`쌓인 운동 ${n}일째`;sub=`다음 목표 ${next}일 · ${next-n}일 남았어요`}
  else{const km=(y,m)=>monthStats(y,m).km,y=t.getFullYear(),m=t.getMonth(),prev=km(y,m-1),cur=km(y,m),d=cur-prev;
   if(!records.some(r=>r.kind!=='meal')){big='성장 기록';sub='첫 운동을 기록하면 지난번의 나와 비교해 드려요'}
@@ -2013,129 +2054,152 @@ function renderMotive(t){
  $('streakCard').onclick=()=>{calTab='ex';calType=null;selDay=null;go('cal')};
 }
 /* ---- 오늘 운동 바꾸기 (요구사항 71·74). 원래 계획은 PLAN0에 남겨 둔다 ---- */
-const PLAN0={...WEEK.find(w=>w.date===TODAY),routine:'lower'};
-const CHOICES=[
- {h:'근력',items:[{kind:'workout',routine:'lower'},{kind:'workout',routine:'upper'},{kind:'workout',routine:'full'}]},
- {h:'유산소',items:[{kind:'run',title:'러닝 5km',sub:`${RUN_PLAN.name} · 목표 페이스 ${paceTxt(RUN_PLAN.paceSec)}`}]},
- {h:'구기 종목',items:TEAM_SPORTS.map(sp=>({kind:'meet',title:sp,sub:`${(W_TYPES[sp]||{}).sub||'경기'} · 뛴 시간 기록`,sport:sp}))}
-].map(g=>({...g,items:g.items.map(c=>c.routine?{...c,title:ROUTINES[c.routine].title,sub:ROUTINES[c.routine].sub}:c)}));
+/* 오늘 원래 계획 (시각 기본값으로 쓴다). 운동마다 바뀐 내용은 그 운동의 from(원래 이름)·t0(원래 시각)·note에 남긴다 */
+const PLAN0={...WEEK.find(w=>w.date===TODAY)};
 /* 계획 아래 줄: 시각 · 설명 · 바뀐 내용 */
-function fillSub(e,p,isT){
- e.textContent='';
- if(isT&&todayDone()&&p.kind!=='rest'){e.textContent='오늘 계획을 해냈어요';return}
- e.append([p.time,p.sub].filter(Boolean).join(' · '));
- if(!isT)return;
- const n=[];if(p.title!==PLAN0.title)n.push(p.note||`${PLAN0.title}에서 바꿨어요`);
- else if(p.time&&p.time!==PLAN0.time)n.push(`${PLAN0.time}에서 미뤘어요`+(p.remind?` · ${minus30(p.time)} 알림`:''));
+function fillSub(e,p){
+ e.textContent=[p.time,p.sub].filter(Boolean).join(' · ');
+ const n=[];if(p.note)n.push(p.note);else if(p.from)n.push(`${p.from}에서 바꿨어요`);
+ if(p.t0&&p.time!==p.t0)n.push(`${p.t0}에서 미뤘어요`+(p.remind?` · ${minus30(p.time)} 알림`:''));
  if(n.length)e.append(el('span','chg','· '+n.join(' · ')));
 }
 const toMin=t=>{const [h,m]=t.split(':').map(Number);return h*60+m},toHM=m=>`${pad(Math.floor(m/60))}:${pad(m%60)}`;
 const minus30=t=>toHM(toMin(t)-30);
 /* 받침에 맞는 조사: jo('하체 루틴','을','를') → '하체 루틴을' */
 const jo=(w,a,b)=>{const c=w.charCodeAt(w.length-1),k=c>=0xAC00&&c<=0xD7A3?(c-0xAC00)%28:0;return w+(a==='으로'?(k&&k!==8?a:b):(k?a:b))};
-const REST_CHOICE={kind:'rest',title:'오늘은 쉬기',sub:'가볍게 걷기 · 쉬는 것도 계획이에요'};
-/* 오늘 계획 바꾸기: 대화기록 15:30~15:43 흐름. 다른 시간 / 다른 요일 / 다른 운동 중 사용자가 고른다 */
-function changeSheet(){
- const p=todayPlan();
- if(p.kind==='rest'){kindSheet();return}
+/* 오늘 운동 하나 바꾸기: 대화기록 15:30~15:43 흐름. 다른 시간 / 다른 요일 / 다른 운동 / 빼기 중 사용자가 고른다 */
+function changeSheet(e){
+ const p=e.it,only=!e.extra&&dayItems(todayPlan()).length===1;
  const box=el('div');box.append(el('div',null,`오늘 ${p.time?p.time+' ':''}${p.title}, 어떻게 할까요?`));
  const opt=(t,sub,fn)=>{const b=el('button','pick');b.type='button';const l=el('div');l.append(el('b',null,t),el('small',null,sub));b.append(l,el('span','more','›'));b.onclick=fn;box.append(b)};
- opt('다른 시간에 할게요','오늘 안에 시각만 미뤄요',timeSheet);
- opt('다른 요일로 옮길게요','이번 주 계획에서 옮길 날을 골라요',startMove);
- opt('다른 운동으로 바꿀게요','몸 상태나 장소에 맞게 오늘 운동을 바꿔요',kindSheet);
- opt('오늘은 쉴게요','가볍게 걷기 · 쉬는 것도 계획이에요',()=>{closeSheet();changePlan(REST_CHOICE)});
+ opt(p.time?'다른 시간에 할게요':'시간을 정할게요','오늘 안에서 시각을 골라요',()=>timeSheet(e));
+ if(!e.extra)opt('다른 요일로 옮길게요','이번 주 계획에서 옮길 날을 골라요',()=>startMove(e));
+ opt('다른 운동으로 바꿀게요','몸 상태나 장소에 맞게 이 운동만 바꿔요',()=>kindSheet(e));
+ opt(only?'오늘은 쉴게요':'오늘은 이 운동을 뺄게요',only?'가볍게 걷기 · 쉬는 것도 계획이에요':'나머지 운동은 그대로예요',()=>{closeSheet();dropItem(e)});
  openSheet('오늘 계획 바꾸기',box,[{label:'그대로 할게요',cls:'plain'}]);
 }
-function timeSheet(){
- const p=todayPlan(),base=toMin(PLAN0.time||p.time||'19:00'),box=el('div');
- let pick=p.time!==PLAN0.time?p.time:null,remind=p.remind!=null?p.remind:!(profile&&profile.a.nudge==='off');
- box.append(el('div',null,`원래 ${PLAN0.time||'정한 시각'}. 오늘 몇 시에 할까요?`));
+function dropItem(e){
+ if(e.extra)extras.splice(extras.indexOf(e.it),1);
+ else setDay(todayPlan(),dayItems(todayPlan()).filter(x=>x!==e.it),{title:'오늘은 쉬기',sub:'가볍게 걷기 · 쉬는 것도 계획이에요'});
+ const rest=!todayItems().length;render();toast(rest?'오늘은 쉬어요. 푹 쉬고 내일 이어가요':`${jo(e.it.title,'을','를')} 오늘 목록에서 뺐어요`);
+}
+function timeSheet(e){
+ const p=e.it,t0=p.t0||p.time,base=t0?toMin(t0)+30:Math.ceil((toMin(nowHM())+1)/30)*30,box=el('div');
+ let pick=p.t0||!p.time?p.time||null:null,remind=p.remind!=null?p.remind:!(profile&&profile.a.nudge==='off');
+ box.append(el('div',null,t0?`원래 ${t0}. 오늘 몇 시에 할까요?`:'오늘 몇 시에 할까요?'));
  const tc=el('div','tchips');
- for(let m=base+30;m<=Math.min(base+240,23*60);m+=30){const t=toHM(m),b=btn(t===pick?'on':'',t,()=>{pick=t;tc.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))});tc.append(b)}
+ for(let m=Math.min(base,23*60);m<=Math.min(base+240,23*60);m+=30){const t=toHM(m),b=btn(t===pick?'on':'',t,()=>{pick=t;tc.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))});tc.append(b)}
  const sw=btn('sw','',()=>{remind=!remind;sw.setAttribute('aria-checked',remind)},'다시 알림 받기');sw.setAttribute('role','switch');sw.setAttribute('aria-checked',remind);
  const row=el('div','swrow');const tx=el('div');tx.append(el('b',null,'그 시각 30분 전에 다시 알려 주기'),el('small',null,'성향 설정에 따라 기본값이 정해져요'));row.append(tx,sw);row.style.marginTop='12px';
  box.append(tc,row);
- openSheet('다른 시간에 할게요',box,[{label:'이 시각으로 미루기',cls:'primary',keep:true,fn:()=>{
+ openSheet(t0?'다른 시간에 할게요':'시간 정하기',box,[{label:'이 시각으로 정하기',cls:'primary',keep:true,fn:()=>{
    if(!pick){toast('시각을 골라 주세요');return false}
-   Object.assign(todayPlan(),{time:pick,remind});closeSheet();planDay=TODAY;render();
-   toast(`${pick}로 미뤘어요`+(remind?`. ${minus30(pick)}에 다시 알려 드릴게요`:''));return false}},
-  {label:'뒤로',cls:'plain',keep:true,fn:()=>{changeSheet();return false}}]);
+   Object.assign(p,{time:pick,remind},t0?{t0}:{});closeSheet();render();
+   toast(`${p.title} ${pick}`+(remind?` · ${minus30(pick)}에 알려 드릴게요`:'로 정했어요'));return false}},
+  {label:'뒤로',cls:'plain',keep:true,fn:()=>{changeSheet(e);return false}}]);
 }
-/* 다른 요일로 옮기기 (요구사항 70·72·73·75). 홈의 이번 주 계획을 펼쳐 옮길 날을 고른다.
-   그날 이미 운동이 있으면 오늘이랑 바꾸기 / 그날 운동은 이번 주에 빼기 중에서 고른다 */
-let moving=null;  /* {item: 옮기는 오늘 계획, snap: 되돌리기용 이번 주 계획} */
-const planOf=w=>({kind:w.kind,time:w.time,title:w.title,sub:w.sub,...(w.type?{type:w.type}:{}),...(w.sport?{sport:w.sport}:{})});
-function startMove(){
+/* 다른 요일로 옮기기 (요구사항 70·72·73·75). 홈의 이번 주 계획에서 옮길 날을 고른다.
+   그날 이미 운동이 있으면 둘 다 하기 / 오늘이랑 바꾸기 / 그날 운동은 이번 주에 빼기 중에서 고른다 */
+let moving=null;  /* {item: 옮기는 운동, src: 오늘 목록의 그 운동, snap: 되돌리기용 이번 주 계획} */
+const oneOf=w=>({kind:w.kind,time:w.time,title:w.title,sub:w.sub,...(w.type?{type:w.type}:{}),...(w.sport?{sport:w.sport}:{})});
+/* 저장하는 모양. 예시로 끼워 둔 운동(demo)은 저장하지 않는다 */
+const planOf=w=>{const m=(w.more||[]).filter(x=>!x.demo).map(oneOf);return {...oneOf(w),...(m.length?{more:m}:{})}};
+function startMove(e){
  closeSheet();
- moving={item:planOf(todayPlan()),snap:WEEK.map(w=>({...w}))};
+ moving={item:oneOf(e.it),src:e.it,snap:WEEK.map(w=>({...w,...(w.more?{more:w.more.map(x=>({...x}))}:{})}))};
  planDay=TODAY;go('home');
  setTimeout(()=>$('week').scrollIntoView({block:'center',behavior:'smooth'}),60);
 }
 function moveTo(w){
- const it=moving.item,lab=`${DOW[pd(w.date).getDay()]}요일`,tp=todayPlan();
- const place=()=>Object.assign(w,{...it,time:it.time||w.time||'19:00'});
- const rest=note=>Object.assign(tp,{kind:'rest',time:'',title:'쉬는 날',sub:`${jo(it.title,'을','를')} 옮긴 날 · 가볍게 쉬어요`,note});
- if(w.kind==='rest'){place();rest(`${lab}로 옮겼어요`);finishMove(`${jo(it.title,'을','를')} ${lab}로 옮겼어요`);return}
- const other=planOf(w),box=el('div');
- box.append(el('div',null,`${lab}에는 이미 ${jo(other.title,'이','가')} 있어요. 어떻게 할까요?`));
+ const it=moving.item,src=moving.src,lab=`${DOW[pd(w.date).getDay()]}요일`,tp=todayPlan(),others=dayItems(w).map(oneOf),me={...it,time:it.time||w.time||'19:00'};
+ const leave=add=>setDay(tp,[...dayItems(tp).filter(x=>x!==src),...(add||[])],{sub:`${jo(it.title,'을','를')} 옮긴 날 · 가볍게 쉬어요`});
+ if(!others.length){leave();setDay(w,[me]);finishMove(`${jo(it.title,'을','를')} ${lab}로 옮겼어요`);return}
+ const ot=others.map(x=>x.title).join(' · '),box=el('div');
+ box.append(el('div',null,`${lab}에는 이미 ${jo(ot,'이','가')} 있어요. 어떻게 할까요?`));
  const opt=(t,sub,fn)=>{const b=el('button','pick');b.type='button';const l=el('div');l.append(el('b',null,t),el('small',null,sub));b.append(l);b.onclick=()=>{closeSheet();fn()};box.append(b)};
- opt('오늘이랑 바꾸기',`오늘 ${other.title}, ${lab} ${it.title}`,()=>{
-  place();Object.assign(tp,{...other,note:`${lab} 계획과 바꿨어요`});
-  if(other.kind==='workout'){const k=Object.keys(ROUTINES).find(k=>ROUTINES[k].title===other.title);if(k&&k!==routineKey){loadRoutine(k);delete doneSum.gym}}
-  finishMove(`오늘은 ${jo(other.title,'으로','로')}, ${lab}은 ${jo(it.title,'으로','로')} 바꿨어요`)});
- opt('이번 주에 빼기',`${lab}에 ${jo(it.title,'을','를')} 하고, ${jo(other.title,'은','는')} 이번 주에 안 해요`,()=>{
-  place();rest(`${lab}로 옮겼어요`);finishMove(`${jo(it.title,'을','를')} ${lab}로 옮기고, ${jo(other.title,'은','는')} 이번 주에서 뺐어요`)});
+ if(!others.some(x=>itKey(x)===itKey(it)))opt('둘 다 하기',`${lab}에 ${ot} · ${it.title}`,()=>{leave();setDay(w,[...others,{...it}]);finishMove(`${lab}에 ${jo(it.title,'을','를')} 더했어요`)});
+ opt('오늘이랑 바꾸기',`오늘 ${ot}, ${lab} ${it.title}`,()=>{leave(others.map(x=>({...x,note:`${lab} 계획과 바꿨어요`})));setDay(w,[me]);finishMove(`오늘은 ${jo(ot,'으로','로')}, ${lab}은 ${jo(it.title,'으로','로')} 바꿨어요`)});
+ opt('이번 주에 빼기',`${lab}에 ${jo(it.title,'을','를')} 하고, ${jo(ot,'은','는')} 이번 주에 안 해요`,()=>{leave();setDay(w,[me]);finishMove(`${jo(it.title,'을','를')} ${lab}로 옮기고, ${jo(ot,'은','는')} 이번 주에서 뺐어요`)});
  openSheet(`${lab}에 이미 운동이 있어요`,box,[{label:'다른 날 고르기',cls:'plain'}]);
 }
 function finishMove(msg){moving=null;planDay=TODAY;render();toast(msg)}
 function cancelMove(){if(!moving)return;WEEK.forEach((w,i)=>{Object.keys(w).forEach(k=>delete w[k]);Object.assign(w,moving.snap[i])});finishMove('원래 계획으로 되돌렸어요')}
-function kindSheet(){
- const cur=todayPlan(),box=el('div');
- box.append(el('div',null,'몸 상태나 일정에 맞게 골라요. 바꿔도 연속 기록은 그대로 이어져요.'));
- CHOICES.forEach(g=>{box.append(el('div','pick-h',g.h));
-  g.items.forEach(c=>{const on=c.title===cur.title,b=el('button','pick'+(on?' on':''));b.type='button';b.setAttribute('aria-pressed',on);
-   const t=el('b',null,c.title);if(c.title===PLAN0.title)t.append(el('em',null,'원래 계획'));
-   const l=el('div');l.append(t,el('small',null,c.sub));b.append(l,kindTag(c.kind));
-   b.onclick=()=>{closeSheet();if(!on)changePlan(c)};box.append(b)})});
- openSheet('다른 운동으로 바꾸기',box,[{label:'그대로 할게요',cls:'plain'}]);
+/* 운동 고르기 창: 1단계 운동 종류 → 2단계 그 종류의 루틴. 내 운동이 앞에 온다 */
+const allTypes=()=>[...new Set([...getTypes(),...Object.keys(W_TYPES)])];
+function pickSheet(title,intro,fn){
+ const box=el('div');let n=null;
+ const draw=()=>{box.textContent='';
+  if(!n){const pk=el('div','addpick');pk.style.marginTop='12px';allTypes().forEach(t=>pk.append(btn('',`${(W_TYPES[t]||{}).em||'⭐'} ${t}`,()=>{const c=catalog(t);if(c.length===1){closeSheet();fn(c[0])}else{n=t;draw()}})));box.append(el('div',null,intro),pk);return}
+  box.append(btn('rt-back','‹ 운동 종류',()=>{n=null;draw()}),el('div','pick-h',`${n} · 무엇을 할까요?`));
+  catalog(n).forEach(c=>{const b=el('button','pick');b.type='button';const l=el('div');l.append(el('b',null,c.title),el('small',null,c.sub||''));b.append(l,kindTag(c.kind,n));b.onclick=()=>{closeSheet();fn(c)};box.append(b)})};
+ draw();openSheet(title,box,[{label:'닫기',cls:'plain'}]);
 }
-function changePlan(c){
- if(sess){toast('진행 중인 운동을 먼저 끝내 주세요');return}
- const tp=todayPlan();Object.assign(tp,{kind:c.kind,title:c.title,sub:c.sub,time:c.kind==='rest'?'':(tp.time||PLAN0.time),note:null});
- if(c.routine&&c.routine!==routineKey){loadRoutine(c.routine);delete doneSum.gym;openEx=0;restEnd=0}
- if(c.sport)group.sport=c.sport;delete tp.type;delete tp.sport;if(c.sport)tp.sport=c.sport;if(c.type)tp.type=c.type;
- if(c.kind!=='rest')mode=kindMode(c.kind);planDay=TODAY;rOpen=undefined;render();
- toast(c.kind==='rest'?'오늘은 쉬어요. 푹 쉬고 내일 이어가요':c.title===PLAN0.title?'원래 계획으로 돌아왔어요':`오늘은 ${c.title}! 계획을 바꿨어요`);
-}
-$('changeBtn').onclick=changeSheet;
-/* 요구사항 패널·주소로 특정 운동 화면을 보려 할 때: 오늘 계획을 그 종류로 맞춘다 */
-function planFor(m){if(!routineSet)useDemo();if(sess||planMode()===m)return;const all=CHOICES.flatMap(g=>g.items);
- changePlan(m==='gym'?all[0]:all.find(c=>kindMode(c.kind)===m&&c.kind!=='rest'))}
-
+const inToday=x=>todayItems().some(e=>e.key===itKey(x));
+function addSheet(){pickSheet('오늘 운동 추가','헬스 하는 날에도 러닝이나 풋살을 더할 수 있어요. 오늘만 더해지고 이번 주 계획은 그대로예요.',c=>{
+ const x=toItem(c);if(inToday(x)){toast(`${jo(c.title,'은','는')} 이미 오늘 목록에 있어요`);return}
+ extras.push(x);render();toast(`${jo(c.title,'을','를')} 오늘 운동에 더했어요`)})}
+function kindSheet(e){pickSheet('다른 운동으로 바꾸기',`${e.it.title} 대신 할 운동을 골라요. 오늘만 바뀌어요.`,c=>{
+ const p=e.it,x=toItem(c,p.time);if(itKey(x)===e.key)return;if(inToday(x)){toast(`${jo(c.title,'은','는')} 이미 오늘 목록에 있어요`);return}
+ const from=p.from||p.title;['type','sport','note','from'].forEach(k=>delete p[k]);Object.assign(p,x,from===c.title?{}:{from});
+ render();toast(from===c.title?'원래 운동으로 돌아왔어요':`${jo(c.title,'으로','로')} 바꿨어요`)})}
+/* 주소(#workout-run)로 특정 운동을 보려 할 때: 오늘 목록에서 그 종류를 찾고, 없으면 오늘만 더한다 */
+function planFor(m){if(!routineSet)useDemo();const f=()=>todayItems().find(e=>!e.done&&kindMode(e.it.kind)===m);
+ if(!f()){const c=catalog({gym:'헬스',run:'러닝',group:'풋살'}[m]).map(c=>toItem(c)).find(x=>!inToday(x));if(c)extras.push(c)}return f()}
 /* ---- 운동: 공통 ---- */
-const elapsed=()=>{if(!sess)return 0;const end=sess.state==='paused'?sess.pausedAt:Date.now();return Math.max(0,Math.floor((end-sess.start-sess.pausedMs)/1000*(sess.mode==='run'?SIM:1)))};
-function startSess(m){
+/* 2026-12-29 준비·본·마무리 운동을 같은 모양의 단계(sess.steps)로 이어서 한다.
+   헬스는 종목마다 한 단계, 러닝·구기는 본 운동이 한 단계. 러닝·구기의 시간·거리는 본 운동 단계에서만 쌓인다 */
+const wallSec=()=>{if(!sess)return 0;const end=sess.state==='paused'?sess.pausedAt:Date.now();return Math.max(0,Math.floor((end-sess.start-sess.pausedMs)/1000))};
+const elapsed=()=>!sess?0:sess.mode==='gym'?wallSec():Math.floor(sess.mainMs/1000*(sess.mode==='run'?SIM:1));
+const curStep=()=>sess.steps[sess.pos];
+const clockSec=()=>curStep().p==='main'?elapsed():wallSec();
+const stepSets=s=>s.p==='main'?(sess.mode==='gym'?log[s.i]:null):sess[s.p][s.i].sets;
+const stepDone=s=>{const x=stepSets(s);return x?x.every(y=>y.done):!!sess.mainDone};
+const stepName=s=>s.p!=='main'?sess[s.p][s.i].name:sess.mode==='gym'?ROUTINE[s.i].name:sess.mode==='run'?'러닝':group.sport;
+/* 다음에 할 단계. 헬스 본 운동은 순서를 건너뛰어 남은 것이 있으면 앞으로 돌아간다 */
+function nextStep(){const ok=i=>!stepDone(sess.steps[i])&&!sess.skip.has(i),P=sess.pos,st=sess.steps;
+ const main=i=>st[i].p==='main',order=st.map((_,i)=>i),after=order.filter(i=>i>P&&ok(i));
+ if(sess.mode==='gym'&&main(P))return after.concat(order.filter(i=>i<P&&main(i)&&ok(i))).sort((a,b)=>main(b)-main(a))[0]??-1;
+ return after[0]??-1}
+/* 러닝·구기 본 운동 시간을 지금까지 쌓는다 */
+function tickMain(){if(!sess)return;const t=Date.now(),d=t-sess.last;sess.last=t;
+ if(sess.mode==='gym'||sess.state!=='live'||curStep().p!=='main')return;sess.mainMs+=d;
+ if(sess.mode==='run'){run.pace=RUN_PLAN.paceSec+Math.sin(t/6000)*14+(Math.random()-.5)*8;run.km+=d/1000*SIM/run.pace;run.hist.push(run.pace);if(run.hist.length>90)run.hist.shift()}
+ else if(group.playing)group.playMs+=d}
+function goStep(i){tickMain();sess.skip.delete(i);sess.pos=i;const s=curStep();if(s.p==='main'){if(sess.mode==='gym')openEx=s.i;else sess.mainDone=false}
+ restEnd=0;orderOpen=false;renderWorkout();$('s-workout').scrollTop=0}
+function skipStep(){const n=stepName(curStep());tickMain();sess.skip.add(sess.pos);const nx=nextStep();toast(`${jo(n,'을','를')} 건너뛰었어요`);nx>=0?goStep(nx):renderWorkout()}
+/* 준비·마무리 동작의 양('좌우 30초', '10회 × 3')을 세트로 나눈다. 좌우면 왼쪽·오른쪽을 따로 */
+function stSets(a){const m=a.match(/^(.*?)\s*×\s*(\d+)/),n=m?Math.max(1,Math.min(10,+m[2])):1;let t=m?m[1]:a;const lr=/^좌우\s*/.test(t);if(lr)t=t.replace(/^좌우\s*/,'');
+ const q=t.match(/^(\D*?)\s*(\d+(?:\.\d+)?)\s*(.*)$/),out=[];
+ for(let j=0;j<n;j++)(lr?['왼쪽','오른쪽']:['']).forEach(side=>out.push({side:side||(q?q[1]:''),v:q?+q[2]:null,u:q?q[3]:t,done:false}));return out}
+const stMove=x=>({name:x[0],sets:stSets(x[1])});
+/* 오늘 목록의 운동 하나를 시작 */
+function startItem(e){
  if(sess){toast(`진행 중인 ${MODES[sess.mode].label} 운동을 먼저 끝내 주세요`);mode=sess.mode;renderWorkout();return}
- sess={mode:m,start:Date.now(),pausedMs:0,pausedAt:0,state:'live'};
- {const S=stOf(stKeyMode(m));sess.st={warm:S.warm.map(x=>[...x]),cool:S.cool.map(x=>[...x])};sess.st.warmD=sess.st.warm.map(()=>false);sess.st.coolD=sess.st.cool.map(()=>false)}
- if(m==='run'){run.km=0;run.hist=[];run.last=Date.now()}
- if(m==='group'){group.playMs=0;group.playing=true;group.last=Date.now()}
- if(m==='gym'){restEnd=0;openEx=Math.max(0,log.findIndex(l=>l.some(s=>!s.done)))}
- toast(`${MODES[m].label} 시작! 화면을 꺼도 계속 기록돼요`);render();
+ const p=e.it;if(p.kind==='etc'){etcSheet(e);return}
+ const m=kindMode(p.kind);
+ if(m==='gym'){const k=Object.keys(ROUTINES).find(k=>ROUTINES[k].title===p.title)||'lower';
+  if(!ROUTINES[k].list.length){toast('아직 종목이 없는 루틴이에요. 헬스 화면에서 종목을 먼저 넣어 주세요');return}loadRoutine(k);openEx=0;restEnd=0}
+ if(m==='run'){run.km=0;run.hist=[]}
+ if(m==='group'){group.sport=planType(p);group.playMs=0;group.playing=true}
+ const S=stOf(stKeyMode(m)),t=Date.now();
+ sess={mode:m,key:e.key,it:oneOf(p),start:t,pausedMs:0,pausedAt:0,state:'live',last:t,mainMs:0,mainDone:false,skip:new Set(),pos:0,warm:S.warm.map(stMove),cool:S.cool.map(stMove)};
+ sess.steps=[...sess.warm.map((_,i)=>({p:'warm',i})),...(m==='gym'?ROUTINE:[0]).map((_,i)=>({p:'main',i})),...sess.cool.map((_,i)=>({p:'cool',i}))];
+ orderOpen=false;wView='today';toast(`${p.title} 시작! 화면을 꺼도 계속 기록돼요`);render();$('s-workout').scrollTop=0;
 }
 function togglePause(){
- if(!sess)return;const t=Date.now();
+ if(!sess)return;const t=Date.now();tickMain();
  if(sess.state==='live'){sess.state='paused';sess.pausedAt=t;restEnd=0;toast('일시정지했어요. 시간이 멈춰 있어요')}
- else{sess.pausedMs+=t-sess.pausedAt;sess.state='live';run.last=group.last=t;toast('다시 시작!')}
+ else{sess.pausedMs+=t-sess.pausedAt;sess.state='live';toast('다시 시작!')}
  render();
 }
 function summary(){
  const m=sess.mode,sec=elapsed(),mins=Math.max(1,Math.round(sec/60));
  if(m==='gym'){const n=doneSets(),nEx=log.filter(l=>l.some(s=>s.done)).length;return{ok:n>0,why:'완료한 세트가 아직 없어요.',cells:[[mmss(sec),'운동 시간'],[`${nEx}종목`,'한 운동'],[`${n}세트`,'완료 세트']],
-  rec:{kind:'workout',title:WEEK.find(w=>w.date===TODAY).kind==='workout'?WEEK.find(w=>w.date===TODAY).title:'헬스',meta:`${mins}분 · ${nEx}종목 ${n}세트`}}}
+  rec:{kind:'workout',title:sess.it.title,meta:`${mins}분 · ${nEx}종목 ${n}세트`}}}
  if(m==='run'){const km=run.km,avg=sec/km;return{ok:km>=0.01,why:'달린 거리가 거의 없어요.',cells:[[`${km.toFixed(2)}km`,'거리'],[mmss(sec),'시간'],[paceTxt(avg),'평균 페이스']],
   rec:{kind:'run',title:`러닝 ${km.toFixed(2)}km`,meta:`${mmss(sec).replace(':','분 ')}초 · ${paceTxt(avg)}/km`}}}
- const pm=Math.round(group.playMs/60000);return{ok:sec>=1,why:'',cells:[[mmss(sec),'전체 시간'],[`${pm}분`,'뛴 시간'],[group.sport,'종목']],
+ const pm=Math.round(group.playMs/60000);return{ok:sec>=1,why:'아직 본 운동을 시작하지 않았어요.',cells:[[mmss(sec),'전체 시간'],[`${pm}분`,'뛴 시간'],[group.sport,'종목']],
   rec:{kind:'meet',title:group.sport,meta:`${mins}분 · 뛴 시간 ${pm}분`}};
 }
 /* 운동 중단: 일시정지, 저장하고 끝내기, 기록하지 않고 그만두기 중에서 고른다 */
@@ -2151,41 +2215,32 @@ function stopSheet(){
  openSheet(`${MODES[sess.mode].label} 운동을 멈출까요?`,body,acts);
 }
 function saveSess(){
- const s=summary(),m=sess.mode,stc=sess.st?{st:[sess.st.warmD.filter(Boolean).length,sess.st.warm.length,sess.st.coolD.filter(Boolean).length,sess.st.cool.length]}:{};records.push({date:TODAY,...s.rec,...stc,...(m==='gym'?{ex:ROUTINE.map((e,i)=>[e.name,log[i].filter(x=>x.done).map(x=>[x.w,x.r])]).filter(x=>x[1].length)}:{})});
- doneSum[m]={title:s.rec.title,cells:s.cells};sess=null;restEnd=0;
- const p=todayPlan();toast(p.kind===MODES[m].kind?`저장했어요 · 오늘 계획 달성! ${streakInfo().cur}일 연속`:`저장했어요 · ${s.rec.title}`);render();
+ tickMain();const s=summary(),m=sess.mode,key=sess.key,n=w=>sess[w].filter(x=>x.sets.every(y=>y.done)).length;
+ records.push({date:TODAY,pk:key,...s.rec,st:[n('warm'),sess.warm.length,n('cool'),sess.cool.length],...(m==='gym'?{ex:ROUTINE.map((e,i)=>[e.name,log[i].filter(x=>x.done).map(x=>[x.w,x.r])]).filter(x=>x[1].length)}:{})});
+ doneSum[key]={cells:s.cells};sess=null;restEnd=0;savedToast();render();
 }
-function discardSess(){
- const m=sess.mode;sess=null;restEnd=0;
- if(m==='gym'){log.forEach(l=>l.forEach(s=>s.done=false));openEx=0}
- if(m==='run'){run.km=0;run.hist=[]}
- if(m==='group')group.playMs=0;
- toast('기록하지 않고 그만뒀어요');render();
-}
-function resetMode(m){delete doneSum[m];if(m==='gym'){log.forEach(l=>l.forEach(s=>s.done=false));openEx=0}render()}
-
+function savedToast(){const left=todayItems().filter(e=>!e.done).length;toast(left?`저장했어요 · 오늘 운동 ${left}개 남았어요`:`저장했어요 · 오늘 계획 달성! ${streakInfo().cur}일 연속`)}
+function discardSess(){sess=null;restEnd=0;toast('기록하지 않고 그만뒀어요');render()}
 /* 운동 탭 메인: 오늘 계획이 곧 이 화면의 운동. 종류는 계획(또는 진행 중인 운동)을 따른다 */
-const planMode=()=>{const p=todayPlan();return p.kind==='rest'?null:kindMode(p.kind)};
+const planMode=()=>{const e=nextItem();return e?kindMode(e.it.kind):null};
 const SWAP_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3.5-3.5M20 16H7l3.5 3.5"/></svg>';
 function renderWorkout(){
  const t=pd(TODAY);
  $('wEyebrow').textContent=`${t.getMonth()+1}월 ${t.getDate()}일 ${DOW[t.getDay()]}요일`;
  mode=sess?sess.mode:planMode();
  const b=$('wBody');b.textContent='';
- if(wView!=='today'&&!getTypes().includes(wView))wView='today';
+ if(wView!=='today'&&!getTypes().includes(wView)&&!todayItems().some(e=>planType(e.it)===wView))wView='today';
  $('wTitle').textContent=sess?'운동 중':wView==='today'?'오늘의 운동':wView;
  $('wSel').disabled=!!sess;$('wAdd').hidden=!!sess;if(sess)wMenuOn=false;
  $('wSel').setAttribute('aria-expanded',wMenuOn);renderWMenu();
  $('s-workout').classList.toggle('inlive',!!sess);
- if(sess){({gym:gymLive,run:runLive,group:groupLive})[mode](b);return}
+ if(sess){(curStep().p==='main'?{gym:gymLive,run:runLive,group:groupLive}[mode]:stLive)(b);return}
  if(wView!=='today'){typeView(b,wView);return}
  if(!routineSet){const c=el('div','dark');c.id='wHero';c.append(el('span','label',"TODAY'S PLAN"),el('div','plan-title','아직 운동 계획이 없어요'),
-   el('div','plan-sub','목표와 지금 상태를 알려 주시면 루틴을 추천해 드려요'),btn('cta-lime','운동 목표 설정 <span>→</span>',()=>openRt(true)));b.append(c);return}
- b.append(workHero());
- if(mode&&doneSum[mode])doneView(b);
- routineList(b);
+   el('div','plan-sub','목표와 지금 상태를 알려 주시면 루틴을 추천해 드려요'),btn('cta-lime','운동 목표 설정 <span>→</span>',()=>openRt(true)));b.append(c);todayList(b);return}
+ todayList(b);
  const rb=btn('cta alt','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="16" r="3"/></svg>계획 수정하기',openRtEdit);rb.id='routineBtn';
- b.append(rb,el('div','note','요일마다 할 운동을 바꿔요. 오늘 하루만 바꾸려면 위의 "오늘 계획 바꾸기"를 눌러요. 루틴 안의 종목은 헬스 화면에서 고쳐요.'));
+ b.append(rb,el('div','note','요일마다 할 운동을 바꿔요. 오늘만 바꾸려면 운동 옆의 "바꾸기"를 눌러요.'));
 }
 /* ---- 상단 ∨ 메뉴 ---- */
 function renderWMenu(){
@@ -2193,7 +2248,7 @@ function renderWMenu(){
  const tp=routineSet?todayPlan():null;
  const row=(id,em,name,sub,tag)=>{const b=el('button','wm'+(wView===id?' on':''));b.type='button';const t=el('div');t.append(el('b',null,name),el('small',null,sub));
   b.append(el('span','e',em),t,el('span','tag',tag||''));b.onclick=()=>{wView=id;wMenuOn=false;wEdit=null;renderWorkout();$('s-workout').scrollTop=0};m.append(b)};
- row('today','📅','오늘의 운동',tp?`${tp.title}${tp.time?' · '+tp.time:''}`:'아직 계획이 없어요');
+ row('today','📅','오늘의 운동',tp?todayItems().map(e=>e.it.title).join(' · ')||tp.title:'아직 계획이 없어요');
  getTypes().forEach(n=>{const days=typeDays(n).length;
   row(n,(W_TYPES[n]||{}).em||'⭐',n,(W_TYPES[n]||{}).sub||'내가 추가한 운동',routineSet&&days?`주 ${days}회`:'')});
  m.append(btn('wadd','+ 운동 종류 추가',addTypeSheet));
@@ -2213,30 +2268,30 @@ function removeType(n){
  openSheet(`${n}를 뺄까요?`,'운동 종류 목록에서만 빠져요. 이번 주 계획과 지난 기록은 그대로예요.',[{label:'빼기',cls:'danger',fn:()=>{setTypes(getTypes().filter(x=>x!==n));wView='today';renderWorkout();toast(`${n}를 목록에서 뺐어요`)}},{label:'취소',cls:'plain'}]);
 }
 /* ---- 종류별 화면: 그 종류에서 정해 둔 루틴을 보고 고친다 ---- */
-const typeDays=n=>WEEK.filter(w=>w.kind!=='rest'&&planType(w)===n);
-/* 종류 화면에서 요일을 누르면: 그 종류의 루틴 중에서 고르거나, 이날은 쉬기 */
+const typeDays=n=>WEEK.filter(w=>dayItems(w).some(x=>planType(x)===n));
+const daysOf=(n,title)=>WEEK.filter(w=>dayItems(w).some(x=>planType(x)===n&&x.title===title)).map(w=>DOW[pd(w.date).getDay()]);
+/* 종류 화면에서 요일을 누르면: 그 종류의 루틴 중에서 고른다. 그날 다른 운동이 있으면 함께 하도록 더한다 */
 function daySheet(n,w){
  if(sess){toast('운동을 끝낸 뒤 바꿀 수 있어요');return}
- const d=DOW[pd(w.date).getDay()],cur=planType(w)===n,box=el('div');
- box.append(el('div',null,w.kind==='rest'?`${d}요일은 지금 쉬는 날이에요.`:cur?`${d}요일에는 지금 ${w.title}${w.time?' · '+w.time:''}`:`${d}요일에는 지금 ${jo(w.title,'이','가')} 있어요. 고르면 ${jo(n,'으로','로')} 바뀌어요.`));
+ const d=DOW[pd(w.date).getDay()],its=dayItems(w),cur=its.find(x=>planType(x)===n),oth=its.filter(x=>x!==cur).map(x=>x.title).join(' · '),box=el('div');
+ box.append(el('div',null,cur?`${d}요일에는 지금 ${cur.title}${cur.time?' · '+cur.time:''}`:oth?`${d}요일에는 지금 ${jo(oth,'이','가')} 있어요. 고르면 ${n}도 함께 해요.`:`${d}요일은 지금 쉬는 날이에요.`));
  box.append(el('div','pick-h',`${n} 루틴`));
- catalog(n).forEach(c=>{const on=cur&&w.title===c.title,b=el('button','pick'+(on?' on':''));b.type='button';b.setAttribute('aria-pressed',on);
-  const l=el('div');l.append(el('b',null,c.title),el('small',null,c.sub||''));b.append(l);b.onclick=()=>{closeSheet();if(!on)setDayPlan(w,c)};box.append(b)});
- const acts=[];if(cur)acts.push({label:'이날은 쉬기',cls:'danger',fn:()=>setDayPlan(w,{kind:'rest',title:'쉬는 날',sub:'가볍게 걷기'})});acts.push({label:'닫기',cls:'plain'});
+ catalog(n).forEach(c=>{const on=!!cur&&cur.title===c.title,b=el('button','pick'+(on?' on':''));b.type='button';b.setAttribute('aria-pressed',on);
+  const l=el('div');l.append(el('b',null,c.title),el('small',null,c.sub||''));b.append(l);b.onclick=()=>{closeSheet();if(!on)setDayPlan(w,cur,c)};box.append(b)});
+ const acts=[];if(cur)acts.push({label:oth?`이날 ${n} 빼기`:'이날은 쉬기',cls:'danger',fn:()=>setDayPlan(w,cur,null)});acts.push({label:'닫기',cls:'plain'});
  openSheet(`${d}요일 계획`,box,acts);
 }
-function setDayPlan(w,c){
- const d=DOW[pd(w.date).getDay()],t0=w.time;Object.keys(w).forEach(k=>{if(k!=='date')delete w[k]});
- Object.assign(w,{kind:c.kind,title:c.title,sub:c.sub||'',time:c.kind==='rest'?'':(t0||PLAN0.time||'19:00')},c.type?{type:c.type}:{},c.sport?{sport:c.sport}:{});
- if(w.date===TODAY){if(c.rk&&c.rk!==routineKey){loadRoutine(c.rk);delete doneSum.gym}if(c.sport)group.sport=c.sport;if(c.kind!=='rest')mode=kindMode(c.kind);rOpen=undefined}
- savePlan();routineSet=true;render();toast(c.kind==='rest'?`${d}요일은 쉬어요`:`${d}요일에 ${jo(c.title,'을','를')} 넣었어요`);
+function setDayPlan(w,cur,c){
+ const d=DOW[pd(w.date).getDay()],its=dayItems(w),x=c&&toItem(c,cur?cur.time:its.length?'':PLAN0.time||'19:00');
+ setDay(w,cur?its.flatMap(y=>y===cur?(x?[x]:[]):[y]):[...its,x]);
+ savePlan();routineSet=true;render();toast(c?`${d}요일에 ${jo(c.title,'을','를')} 넣었어요`:w.kind==='rest'?`${d}요일은 쉬어요`:`${d}요일에서 뺐어요`);
 }
 function savePlan(){setup.plan=[];WEEK.forEach(x=>setup.plan[pd(x.date).getDay()]=planOf(x));saveSetup()}
 function typeView(b,n){
  const T=W_TYPES[n]||{},k=T.kind;
  const days=typeDays(n);
  const hero=el('div','card');const h=el('div','card-h');h.append(el('h2',null,`${T.em||'⭐'} ${n}`),el('span','more',T.sub||'내가 추가한 운동'));hero.append(h);
- {const td=el('div','tdays');WEEK.forEach(w=>{const on=days.includes(w),oth=!on&&w.kind!=='rest',d=DOW[pd(w.date).getDay()],sp=btn((on?'on':oth?'oth':'')+(w.date===TODAY?' td':''),d,()=>daySheet(n,w),`${d}요일 ${on?w.title:oth?`다른 운동(${w.title})`:'쉬는 날'} 바꾸기`);sp.setAttribute('aria-pressed',on);td.append(sp)});hero.append(el('div','tdh','이번 주 계획'),td)}
+ {const td=el('div','tdays');WEEK.forEach(w=>{const on=days.includes(w),oth=!on&&w.kind!=='rest',mine=on&&dayItems(w).find(x=>planType(x)===n),d=DOW[pd(w.date).getDay()],sp=btn((on?'on':oth?'oth':'')+(w.date===TODAY?' td':''),d,()=>daySheet(n,w),`${d}요일 ${on?mine.title:oth?`다른 운동(${w.title})`:'쉬는 날'} 바꾸기`);sp.setAttribute('aria-pressed',on);td.append(sp)});hero.append(el('div','tdh','이번 주 계획'),td)}
  b.append(hero);
  if(n==='헬스')gymTypeView(b);
  else if(n==='러닝')runTypeView(b);
@@ -2246,13 +2301,13 @@ function typeView(b,n){
 }
 function gymTypeView(b){
  /* 2026-11-20 '루틴 수정'은 제목 오른쪽 버튼 하나로: 누르면 모든 루틴이 펼쳐지고 종목·세트를 고친다 */
- const locked=k=>!!sess||(k===routineKey&&doneSets()>0),all=wEdit==='gym';
+ const locked=()=>!!sess,all=wEdit==='gym';
  const sh=el('div','sec-h');sh.append(el('h2',null,'내 헬스 루틴'),btn('dsec-btn'+(all?' on':''),all?'완료':'루틴 수정',()=>{
   if(all){wEdit=null;renderWorkout();toast('루틴을 고쳤어요');return}
   if(sess){toast('운동을 끝낸 뒤 고칠 수 있어요');return}wEdit='gym';renderWorkout()}));b.append(sh);
  Object.entries(ROUTINES).forEach(([k,r])=>{
   const ed=all&&!locked(k),on=ed||rOpen===r.title,c=el('div','rcard'+(on?' open':''));
-  const days=WEEK.filter(w=>w.title===r.title).map(w=>DOW[pd(w.date).getDay()]);
+  const days=daysOf('헬스',r.title);
   const h=el(ed?'div':'button','rhead');if(!ed){h.type='button';h.setAttribute('aria-expanded',on)}
   const ic=el('div','ic k-workout');ic.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${KIND_IC.workout}</svg>`;
   const tx=el('div');
@@ -2276,11 +2331,14 @@ function gymTypeView(b){
    c.append(d)}
   b.append(c)});
  if(all)b.append(btn('cta alt radd','+ 루틴 추가',addRoutine));
- b.append(el('div','note','여기서 고친 루틴은 다음에 그 루틴을 할 때부터 적용돼요. 새 루틴은 "계획 수정하기"에서 요일에 넣어요. 오늘만 기구가 없으면 오늘의 운동에서 "교체"를 눌러요.'));
+ b.append(el('div','note','여기서 고친 루틴은 다음에 그 루틴을 할 때부터 적용돼요. 새 루틴은 "계획 수정하기"에서 요일에 넣어요. 오늘만 기구가 없으면 운동 중에 "운동 대체"를 눌러요.'));
 }
+/* 계획·오늘 목록에 들어 있는 운동 이름 바꾸기 (오늘 한 기록과의 연결도 함께) */
+function renameItems(n,old,v){[...WEEK.flatMap(dayItems),...extras].filter(x=>planType(x)===n&&x.title===old).forEach(x=>{const a=itKey(x);x.title=v;const b=itKey(x);
+ records.forEach(r=>{if(r.pk===a)r.pk=b});if(doneSum[a]){doneSum[b]=doneSum[a];delete doneSum[a]}})}
 /* 루틴 이름 바꾸기: 이번 주 계획·지난 기록·계획 수정 목록의 이름도 함께 */
 function renameRoutine(k,v){const r=ROUTINES[k],old=r.title;r.title=v;
- WEEK.forEach(w=>{if(w.title===old)w.title=v});if(PLAN0.title===old)PLAN0.title=v;records.forEach(x=>{if(x.kind==='workout'&&x.title===old)x.title=v});
+ renameItems('헬스',old,v);savePlan();records.forEach(x=>{if(x.kind==='workout'&&x.title===old)x.title=v});
  if(SESS[k]){SESS[k].title=v;SESS_LABEL[k]=v}renderWorkout();toast(`${v}로 바꿨어요`)}
 function addRoutine(){let n=1;while(Object.values(ROUTINES).some(x=>x.title===`새 루틴 ${n}`))n++;
  const k='c'+Date.now(),t=`새 루틴 ${n}`;ROUTINES[k]={title:t,sub:'헬스장',list:[]};SESS[k]={kind:'workout',title:t,sub:'헬스장'};SESS_LABEL[k]=t;
@@ -2617,21 +2675,7 @@ function stCustomSheet(key,w){
  a.placeholder='예: 손목 털기';q.placeholder='예: 20초, 좌우 10회';f.append(lab('동작',a),lab('양',q));
  openSheet(`${ST_LAB[w][0]}에 직접 추가`,f,[{label:'추가',cls:'primary',keep:true,fn:()=>{const v=a.value.trim();if(!v){toast('동작 이름을 적어 주세요');return false}stOwn(key)[w].push([v,q.value.trim()||'-']);stSave();renderWorkout();toast(`${v}를 넣었어요`)}},{label:'취소',cls:'plain'}]);
 }
-/* 운동 중 체크 카드 (건너뛰어도 된다). 자세가 있는 동작은 '자세'로 자세 자리를 연다 */
-function stLiveCard(w,open){
- const st=sess.st,list=st[w],done=st[w+'D'],n=done.filter(Boolean).length,c=el('div','card stlive'+(open?' open':''));st.pose=st.pose||{};
- const h=el('button','sth');h.type='button';h.setAttribute('aria-expanded',open);h.append(el('b',null,ST_LAB[w][0]),el('span',null,`${n} / ${list.length}${n===list.length&&list.length?' · 다 했어요':''}`));
- h.onclick=()=>{st[w+'Open']=!open;renderWorkout()};c.append(h);
- const cur=done.findIndex(x=>!x),shown=i=>st.pose[w+i]!==undefined?st.pose[w+i]:i===cur;   /* 지금 할 동작(첫 번째로 안 한 것)은 자세 자리를 기본으로 보여 준다 */
- if(open){list.forEach((x,i)=>{const S=stDb(x[0]),pk=w+i,r=el('div','stck'+(done[i]?' on':''));
-   const ck=btn('stcb','',()=>{done[i]=!done[i];if(done.every(Boolean))st[w+'Open']=false;renderWorkout()},`${x[0]} ${done[i]?'체크 취소':'했어요'}`);ck.setAttribute('aria-pressed',!!done[i]);
-   r.append(ck,el('span',null,x[0]),el('small',null,x[1]));
-   if(S&&S[3])r.append(btn('stpz'+(shown(i)?' on':''),'자세',()=>{st.pose[pk]=!shown(i);renderWorkout()},`${x[0]} 자세 보기`));
-   c.append(r);if(S&&S[3]&&shown(i))c.append(stPose(x[0]))});
-  c.append(el('div','note',w==='warm'?'하나씩 체크해요. 바쁘면 건너뛰어도 돼요.':'운동을 끝내기 전에 천천히 늘려요.'))}
- return c;
-}
-const stOpen=(w,dflt)=>{const v=sess.st[w+'Open'];return v===undefined?dflt:v};
+
 /* 2026-11-20 모든 운동 종류에 같은 '루틴 수정' 버튼 (제목 오른쪽). key = 그 종류의 편집 상태 */
 function editHead(title,key){const all=wEdit===key,sh=el('div','sec-h');
  sh.append(el('h2',null,title),btn('dsec-btn'+(all?' on':''),all?'완료':'루틴 수정',()=>{if(all){wEdit=null;renderWorkout();toast('루틴을 고쳤어요');return}
@@ -2646,7 +2690,7 @@ function runTypeView(b){
    inp.onchange=()=>{x[1]=inp.value.trim()||x[1]};r.append(w,inp,btn('x','×',()=>{if(RUN_PLAN.sessions.length<=1){toast('주차가 하나는 있어야 해요');return}RUN_PLAN.sessions.splice(i,1);fixRunWeeks();renderWorkout()},`${i+1}주차 빼기`));l.append(r)});
   const eb=el('div','edbar');eb.append(btn('','+ 주차 추가',()=>{const last=RUN_PLAN.sessions[RUN_PLAN.sessions.length-1];RUN_PLAN.sessions.push(['',last?last[1]:'5km × 3회',false]);fixRunWeeks();renderWorkout()}));
   c.append(f,l,eb,el('div','note','주차마다 거리와 횟수를 적어요. 예: 5km × 3회, 400m × 6'));b.append(c);rtCards(b,'러닝',true);b.append(stCard('s:러닝',true));return}
- const d=el('div','card');runDetail(d,{today:false});b.append(d);rtCards(b,'러닝',false);b.append(stCard('s:러닝',false));
+ const d=el('div','card');runDetail(d);b.append(d);rtCards(b,'러닝',false);b.append(stCard('s:러닝',false),voiceCard());
  const sh=el('div','sec-h');sh.append(el('h2',null,'러닝 목표 바꾸기'),el('span',null,'5주 계획을 다시 짜요'));b.append(sh);
  const pk=el('div','tchips');Object.entries(RUN_GOALS).forEach(([g,[nm,km]])=>{const b2=btn(RUN_PLAN.name===nm?'on':'',g,()=>{
    if(RUN_PLAN.name===nm)return;Object.assign(RUN_PLAN,{name:nm,week:1,progress:0,todayKm:km[0]});
@@ -2677,10 +2721,10 @@ function rtCard(n,r,ri,ed){
  const rts=rtList(n),on=ed||rtOpen[n]===r.title||(rtOpen[n]===undefined&&ri===0),c=el('div','rcard'+(on?' open':''));
  const h=el(ed?'div':'button','rhead');if(!ed){h.type='button';h.setAttribute('aria-expanded',on);h.onclick=()=>{rtOpen[n]=on?'':r.title;renderWorkout()}}
  const k=typeKindOf(n),ic=el('div','ic k-'+k);if(KIND_IC[k])ic.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${KIND_IC[k]}</svg>`;else ic.textContent=(W_TYPES[n]||{}).em||'⭐';
- const days=typeDays(n).filter(w=>w.title===r.title).map(w=>DOW[pd(w.date).getDay()]),meta=`${days.length?days.join(' · ')+' · ':''}${r.items.length}동작`,tx=el('div');
+ const days=daysOf(n,r.title),meta=`${days.length?days.join(' · ')+' · ':''}${r.items.length}동작`,tx=el('div');
  if(ed){const nm=el('input','field rname');nm.value=r.title;nm.maxLength=20;nm.setAttribute('aria-label','루틴 이름');
   nm.onchange=()=>{const v=nm.value.trim();if(!v||rts.some(x=>x!==r&&x.title===v)){nm.value=r.title;toast(v?'같은 이름의 루틴이 있어요':'루틴 이름을 적어 주세요');return}
-   WEEK.forEach(w=>{if(planType(w)===n&&w.title===r.title)w.title=v});r.title=v;saveRts();savePlan();renderWorkout()};tx.append(nm,el('small',null,meta))}
+   renameItems(n,r.title,v);r.title=v;saveRts();savePlan();renderWorkout()};tx.append(nm,el('small',null,meta))}
  else tx.append(el('b',null,r.title),el('small',null,meta+(r.sub?' · '+r.sub:'')));
  h.append(ic,tx);
  if(!ed){const ch=el('span','chev');ch.innerHTML=CHEV_SVG;h.append(ch)}
@@ -2699,23 +2743,26 @@ function rtCard(n,r,ri,ed){
    openSheet(`${r.title}에 동작 추가`,f,[{label:'추가',cls:'primary',keep:true,fn:()=>{if(!a.value.trim()){toast('동작 이름을 적어 주세요');return false}r.items.push([a.value.trim(),q.value.trim()||'-']);saveRts();renderWorkout()}},{label:'취소',cls:'plain'}])}));d.append(eb)}
  c.append(d);return c;
 }
-/* 오늘 운동: 계획을 보여 주고 바로 시작 */
-function workHero(){
- const p=todayPlan(),c=el('div','dark');c.id='wHero';
- const top=el('div','plan-top');top.append(el('span','label',"TODAY'S PLAN"));
- const done=mode&&doneSum[mode];
- if(!done){const cb=btn('more',SWAP_ICON+'오늘 계획 바꾸기',changeSheet);cb.id='wChange';cb.querySelector('svg').style.cssText='width:13px;height:13px';top.append(cb)}
- const tt=el('div','plan-title',p.title);tt.append(kindTag(p.kind,p.kind==='etc'?p.type:p.kind==='meet'?planType(p):null));
- const sub=el('div','plan-sub');fillSub(sub,p,true);
- c.append(top,tt,sub);
- if(p.kind==='rest'){c.append(btn('cta-lime','그래도 운동하고 싶어요',kindSheet))}
- else if(!done&&p.kind==='etc'){const sb=btn('cta-lime',ICON.check+`${p.type} 기록하기`,()=>etcSheet(p));sb.querySelector('svg').style.cssText='width:16px;height:16px';sb.id='startWork';c.append(sb)}
- else if(!done){const lab=mode==='gym'?`${p.title} 시작하기`:mode==='run'?'러닝 시작하기':`${group.sport} 시작하기`;
-  const sb=btn('cta-lime',ICON.play+lab,()=>startSess(mode));sb.querySelector('svg').style.cssText='width:16px;height:16px';sb.id='startWork';c.append(sb)}
- return c;
+/* 오늘 할 운동 나열 (2026-12-29). 어느 것이든 먼저 시작할 수 있고, 아래 추가 버튼으로 계획보다 더 할 수 있다 */
+function todayList(b){
+ const es=todayItems(),nx=nextItem(),l=el('div','tlist');l.id='wHero';
+ if(!es.length&&routineSet){const c=el('div','titem'),t=el('div','tih rest'),x=el('div');x.append(el('b',null,todayPlan().title),el('small',null,todayPlan().sub));t.append(x);c.append(t);l.append(c)}
+ es.forEach(e=>l.append(todayItem(e,!!nx&&nx.key===e.key)));
+ l.append(btn('tadd','+ 운동 추가',addSheet));b.append(l);
 }
-/* 이번 주 루틴: 같은 운동끼리 묶어서 카드로. 누르면 상세 */
-let rOpen;   /* 펼친 루틴 제목. undefined면 오늘 루틴을 펼친다 */
+function todayItem(e,first){
+ const p=e.it,n=planType(p),c=el('div','titem'+(e.done?' done':first?' nx':''));
+ const h=btn('tih','',()=>{rOpen=p.title;rtOpen[n]=p.title;wView=n;wEdit=null;renderWorkout();$('s-workout').scrollTop=0},`${p.title} 내용 보기 (${n} 화면)`);
+ const ic=el('div','ic k-'+p.kind);if(KIND_IC[p.kind]&&p.kind!=='etc')ic.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${KIND_IC[p.kind]}</svg>`;else ic.textContent=(W_TYPES[n]||{}).em||'⭐';
+ const tx=el('div'),nm=el('b',null,p.title),sub=el('small','plan-sub');if(e.extra)nm.append(el('span','ptag','추가'));
+ if(e.done)sub.textContent=doneSum[e.key]?doneSum[e.key].cells.map(x=>x[0]).join(' · '):'기록했어요';else fillSub(sub,p);tx.append(nm,sub);
+ const r=el('span','tir'+(e.done?' ok':''));r.innerHTML=e.done?ICON.check:'›';h.append(ic,tx,r);c.append(h);
+ const a=el('div','tia');
+ if(e.done)a.append(btn('sub','기록 보기',()=>{selDay=TODAY;calTab='ex';calType=null;go('cal')}),btn('sub','한 번 더 하기',()=>startItem(e)));
+ else{a.append(btn('go',(p.kind==='etc'?ICON.check+'기록하기':ICON.play+'시작하기'),()=>startItem(e),`${p.title} ${p.kind==='etc'?'기록하기':'시작하기'}`),btn('sub','바꾸기',()=>changeSheet(e),`${p.title} 바꾸기`))}
+ c.append(a);return c;
+}
+let rOpen;   /* 헬스 화면에서 펼친 루틴 제목 */
 /* 상단 ∨ 메뉴: wView는 'today'(오늘의 운동) 또는 운동 종류 이름. myTypes는 내가 하는 운동 종류 (기본 헬스) */
 let wView='today',wMenuOn=false,wEdit=null;
 let myTypes=null;   /* null이면 계획에서 정한다 */
@@ -2738,8 +2785,8 @@ function catalog(n){const k=typeKindOf(n);
 const planType=w=>w.kind==='workout'?'헬스':w.kind==='run'?'러닝':w.kind==='meet'?(w.sport||TEAM_SPORTS.find(x=>w.title.includes(x))||group.sport):w.kind==='etc'?w.type:null;
 function getTypes(){
  if(myTypes)return myTypes;
- const t=['헬스'];if(routineSet){if(WEEK.some(w=>w.kind==='run'))t.push('러닝');if(WEEK.some(w=>w.kind==='meet'))t.push(group.sport)}
- return t;
+ const t=['헬스'];if(routineSet)WEEK.flatMap(dayItems).forEach(x=>t.push(planType(x)));
+ return [...new Set(t)];
 }
 function setTypes(t){myTypes=t;setup.wtypes=t;setup.witems=typeItems;saveSetup()}
 function itemsOf(n){if(!typeItems[n]){const sv=n==='스트레칭'&&typeof savedR!=='undefined'?STRETCHES.filter(r=>savedR.has(r.id)).flatMap(r=>r.list):[];typeItems[n]=(sv.length?sv:(W_TYPES[n]&&W_TYPES[n].items)||[]).map(x=>[...x])}return typeItems[n]}
@@ -2749,59 +2796,19 @@ const KIND_IC={
  etc:'<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/>',
  meet:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3.5 19c.6-3 2.8-4.6 5.5-4.6s4.9 1.6 5.5 4.6M15 14.6c2.6-.3 4.6 1.2 5.2 3.9"/>'
 };
-function routineList(b){
- const items=[];
- WEEK.forEach(w=>{if(w.kind==='rest')return;let it=items.find(x=>x.title===w.title);
-  if(!it){it={title:w.title,kind:w.kind,sub:w.sub,type:w.type,sport:w.sport,days:[],today:false};items.push(it)}
-  it.days.push(DOW[pd(w.date).getDay()]);if(w.date===TODAY)it.today=true});
- items.sort((a,b)=>b.today-a.today);
- const open=rOpen===undefined?(items.find(x=>x.today)||{}).title:rOpen;
- const sh=el('div','sec-h');sh.append(el('h2',null,'이번 주 루틴'),el('span',null,`${items.length}개 · 주 ${WEEK.filter(w=>w.kind!=='rest').length}회`));b.append(sh);
- items.forEach(it=>{
-  const on=open===it.title,c=el('div','rcard'+(on?' open':''));
-  const h=el('button','rhead');h.type='button';h.setAttribute('aria-expanded',on);
-  const ic=el('div','ic k-'+it.kind);ic.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${KIND_IC[it.kind]}</svg>`;
-  const tx=el('div'),nm=el('b',null,it.title);if(it.today)nm.append(el('span','ptag','오늘'));
-  tx.append(nm,el('small',null,`${it.days.join(' · ')} · ${it.sub}`));
-  const ch=el('span','chev');ch.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
-  h.append(ic,tx,ch);h.onclick=()=>{rOpen=on?'':it.title;renderWorkout()};c.append(h);
-  if(on){const d=el('div','rbody'),rk=Object.keys(ROUTINES).find(k=>ROUTINES[k].title===it.title),sk=it.kind==='workout'?(rk?stKeyGym(rk):'s:기본'):'s:'+planType(it);
-   d.append(stSection(sk,'warm',false),el('div','stmain','본 운동'));({workout:gymDetail,run:runDetail,meet:meetDetail,etc:etcDetail})[it.kind](d,it);d.append(stSection(sk,'cool',false));c.append(d)}
-  b.append(c)});
-}
-function gymDetail(d,it){
- const k=Object.keys(ROUTINES).find(k=>ROUTINES[k].title===it.title),live=it.today&&mode==='gym',list=live?ROUTINE:(k?ROUTINES[k].list:[]);
- if(live)d.id='routineCard';
- const l=el('div','rlist');
- list.forEach((ex,i)=>{const r=el('div','ri sw-row'),t=el('div',null,ex.name);if(ex.orig)t.append(el('span','swapped','바꾼 운동'));
-  r.append(t);   /* 2026-11-20 세트·무게·횟수는 루틴 목록에서 뺐다 (운동을 시작하면 세트 표에 나온다) */
-  if(live)r.append(btn('swap',SWAP_ICON+'교체',()=>swapSheet(i),`${ex.name} 다른 운동으로 교체`));l.append(r)});
- d.append(l,el('div','note',live?'기구가 없거나 자리가 없으면 교체를 눌러요. 시작하면 지난 기록이 세트마다 자동으로 채워져요.':`${it.days.join('·')}요일에 이 순서로 해요. 그날 운동 탭에서 종목을 교체할 수 있어요.`));
-}
-function runDetail(d,it){
- const box=el('div');if(it.today)box.id='runPlan';
+
+function runDetail(d){
+ const box=el('div');box.id='runPlan';
  const h=el('div','card-h');h.append(el('h2',null,`${RUN_PLAN.name} · ${RUN_PLAN.week}주차`),el('span','more',Math.round(RUN_PLAN.progress*100)+'%'));box.append(h);
  const bar=el('div','plan-bar');bar.style.background='var(--line)';const bi=el('i');bi.style.width=RUN_PLAN.progress*100+'%';bar.append(bi);box.append(bar);
  const l=el('div','rlist');RUN_PLAN.sessions.forEach(([w,t,dn])=>{const r=el('div','ri');r.append(el('span',null,`${w} · ${t}`),el('small',null,dn?'완료':w===`${RUN_PLAN.week}주차`?'이번 주':'예정'));l.append(r)});box.append(l);
  d.append(box);
- if(it.today){const v=voiceCard();v.style.background='var(--bg)';d.append(v,el('div','note','GPS는 실제 앱에서 연결돼요. 여기서는 시연용으로 시간이 10배 빠르게 흘러가요.'))}
-}
-function etcDetail(d,it){const r=rtList(it.type).find(x=>x.title===it.title)||rtList(it.type)[0],l=el('div','rlist');
- (r?r.items:[]).forEach(x=>{const row=el('div','ri');row.append(el('span',null,x[0]),el('small',null,x[1]));l.append(row)});
- d.append(l,el('div','note','끝나면 오늘의 운동 위에서 "기록하기"를 눌러 시간을 남겨요.'))}
-function meetDetail(d,it){
- if(it.today){const c=el('div');c.id='groupStart';
-  const h=el('div','card-h');h.append(el('h2',null,'어떤 종목을 하나요?'),el('span','more','유산소로도 기록돼요'));c.append(h);
-  const sc=el('div','sport-chips');TEAM_SPORTS.forEach(s=>sc.append(btn(group.sport===s?'on':'',s,()=>{group.sport=s;renderWorkout()})));c.append(sc);
-  c.append(el('div','note','뛴 시간과 쉰 시간을 나눠서 기록해요. 워치를 연결하면 이동 거리와 활동량도 남아요.'));d.append(c)}
- const mine=groups.filter(g=>g.joined&&g.date>=TODAY).sort((a,b)=>a.date.localeCompare(b.date))[0];
- const r=el('div','ri');const t=el('div',null,mine?mine.name:'참여 중인 모임이 없어요');t.append(el('br'),el('small',null,mine?`${mdw(mine.date)} ${mine.time} · ${mine.place}`:'근처 모임을 찾아 함께 해 보세요'));
- r.append(t,btn('more','모임 찾기 ↗',()=>{gCat='모임';$('gq').value='';go('group')}));if(!it.today)r.style.borderTop='0';d.append(r);
 }
 const cardioTxt=(w,r)=>`${w?`강도 ${w} · `:''}${r}분`;
 const lastTxt=ex=>isCardio(ex.name)?(ex.last.length?`지난번 ${md(ex.lastDate)} · ${cardioTxt(...ex.last[0])}`:`처음 해요 · 추천 ${cardioTxt(...ex.start[0])}`):ex.last.length?`지난번 ${md(ex.lastDate)} · ${ex.last.map(([w,r])=>`${w}×${r}`).join(' · ')}`
  :`처음 해요 · 추천 ${ex.start[0][0]?ex.start[0][0]+'kg':'맨몸'} × ${ex.start[0][1]}회`;
 function swapSheet(i){
+ if(log[i].some(s=>s.done)){toast('이미 기록한 세트가 있는 운동은 바꿀 수 없어요');return}
  const ex=ROUTINE[i],orig=ex.orig||ex,box=el('div');
  box.append(el('div',null,'같은 부위를 쓰는 운동이에요. 바꾸면 오늘만 바뀌고, 다음 루틴은 그대로예요.'));
  const pick=(name,why,sub,fn,on)=>{const b=el('button','pick'+(on?' on':''));b.type='button';const t=el('b',null,name);if(why)t.append(el('em',null,why));
@@ -2809,60 +2816,109 @@ function swapSheet(i){
  box.append(el('div','pick-h','원래 운동'));
  pick(orig.name,'',lastTxt(orig),()=>doSwap(i,orig),ex===orig);
  box.append(el('div','pick-h','바꿀 수 있는 운동'));
- (SWAPS[orig.id]||[]).forEach(([name,why,w,r])=>{const alt={id:orig.id+'-'+name,name,sets:orig.sets,lastDate:null,last:[],start:Array.from({length:orig.sets},()=>[w,r]),orig};
+ /* 정해 둔 대체 운동이 없으면 같은 부위 종목에서 고른다 */
+ const me=EX_DB.find(x=>x[0]===orig.name),alts=SWAPS[orig.id]||(me?EX_DB.filter(x=>x[1]===me[1]&&x!==me&&!ROUTINE.some(y=>y.name===x[0])).slice(0,8).map(x=>[x[0],x[2],...x[4]]):[]);
+ if(!alts.length)box.append(el('div','note','바꿀 만한 운동을 찾지 못했어요. 어려우면 "운동 건너뛰기"를 눌러요.'));
+ alts.forEach(([name,why,w,r])=>{const alt={id:orig.id+'-'+name,name,sets:orig.sets,lastDate:null,last:[],start:Array.from({length:orig.sets},()=>[w,r]),orig};
   pick(name,why,lastTxt(alt),()=>doSwap(i,alt),ex.name===name)});
- openSheet(`${ex.name} 바꾸기`,box,[{label:'그대로 할게요',cls:'plain'}]);
+ openSheet(`${ex.name} 대체`,box,[{label:'그대로 할게요',cls:'plain'}]);
 }
 function doSwap(i,ex){
- if(log[i].some(s=>s.done)){toast('이미 기록한 세트가 있는 운동은 바꿀 수 없어요');return}
  const from=ROUTINE[i].name;ROUTINE[i]=ex;log[i]=fillSets(ex);render();
  toast(ex.orig?`${from} → ${jo(ex.name,'으로','로')} 바꿨어요`:`${jo(ex.name,'으로','로')} 되돌렸어요`);
 }
+/* 준비·마무리 동작 대체: 같은 부위의 다른 동작 (오늘만) */
+function stSwapSheet(s){
+ const x=sess[s.p][s.i],me=stDb(x.name),have=sess[s.p].map(y=>y.name),box=el('div');
+ if(x.sets.some(y=>y.done)){toast('이미 기록한 세트가 있는 운동은 바꿀 수 없어요');return}
+ const pool=ST_DB.filter(y=>(y[4]===s.p||(s.p==='warm'&&y[4]==='gen'))&&!have.includes(y[0])),same=pool.filter(y=>me&&y[1]===me[1]);
+ box.append(el('div',null,'비슷한 동작이에요. 바꾸면 오늘만 바뀌어요.'));
+ (same.length?same:pool).slice(0,8).forEach(y=>{const b=el('button','pick');b.type='button';const l=el('div');l.append(el('b',null,y[0]),el('small',null,`${y[1]} · ${y[2]} · ${y[7]}`));b.append(l);
+  b.onclick=()=>{closeSheet();sess[s.p][s.i]=stMove([y[0],y[7]]);renderWorkout();toast(`${jo(y[0],'으로','로')} 바꿨어요`)};box.append(b)});
+ openSheet(`${x.name} 대체`,box,[{label:'그대로 할게요',cls:'plain'}]);
+}
 /* 실시간 화면이 없는 종류(수영·요가 등): 끝난 뒤 시간(수영은 거리도)을 적어 기록한다 */
-function etcSheet(p){
- const f=el('div','form'),lab=(t,x)=>{const l=el('label',null,t);l.append(x);return l},mi=el('input','field num'),di=el('input','field num');
+function etcSheet(e){
+ const p=e.it,f=el('div','form'),lab=(t,x)=>{const l=el('label',null,t);l.append(x);return l},mi=el('input','field num'),di=el('input','field num');
  mi.type=di.type='number';mi.value='40';di.value='1000';di.step='50';f.append(lab('운동 시간 (분)',mi));if(p.type==='수영')f.append(lab('수영 거리 (m)',di));
  openSheet(`${p.title} 기록`,f,[{label:'저장',cls:'primary',keep:true,fn:()=>{const m=Math.round(+mi.value),dm=Math.round(+di.value);if(!(m>0)){toast('운동 시간을 적어 주세요');return false}
-  const sw=p.type==='수영',rec={date:TODAY,kind:sw?'swim':'etc',type:p.type,title:sw?`수영 ${dm.toLocaleString()}m`:p.title,meta:`${m}분`};records.push(rec);
-  doneSum.etc={title:p.title,cells:[[`${m}분`,'운동 시간'],...(sw?[[`${dm.toLocaleString()}m`,'거리']]:[]),[p.type,'종류']]};
-  toast(`저장했어요 · 오늘 계획 달성! ${streakInfo().cur}일 연속`);render()}},{label:'취소',cls:'plain'}]);
+  const sw=p.type==='수영',rec={date:TODAY,pk:e.key,kind:sw?'swim':'etc',type:p.type,title:sw?`수영 ${dm.toLocaleString()}m`:p.title,meta:`${m}분`};records.push(rec);
+  doneSum[e.key]={cells:[[`${m}분`,'운동 시간'],...(sw?[[`${dm.toLocaleString()}m`,'거리']]:[]),[p.type,'종류']]};
+  savedToast();render()}},{label:'취소',cls:'plain'}]);
 }
 /* 2026-12-23 스포티: 카드 대신 화면 맨 위에 LIVE 줄 + 아주 큰 시계 + 진행 칸 */
-function liveCard(right,extra,title,segs){
+function liveCard(right,extra,title){
  const paused=sess.state==='paused',c=el('div','lv-head');
  const top=el('div','lv-top');const st=el('div','lv-st'+(paused?' paused':''));st.append(el('i'),el('span',null,(paused?'일시정지':'LIVE')+(title?' · '+title:'')));
  const r=el('div','r num');r.id='liveRight';right.forEach((t,i)=>{if(i)r.append(el('br'));r.append(t)});top.append(st,r);
- const ck=el('div','clock num',mmss(elapsed()));ck.id='liveClock';c.append(top,ck);
- if(segs){const g=el('div','segs');segs.forEach(f=>{const x=el('i');if(f>=1)x.className='d';else if(f>0)x.style.background=`linear-gradient(90deg,var(--accent) ${f*100}%,var(--line) ${f*100}%)`;g.append(x)});c.append(g)}
+ const ck=el('div','clock num',mmss(clockSec()));ck.id='liveClock';c.append(top,ck,segBar());
+
  if(extra)c.append(extra);return c;
 }
 function controls(endLabel,big){
  const paused=sess.state==='paused',r=el('div','ctl'+(big?'':' quiet'));
  r.append(btn('pause',(paused?ICON.play+'다시 시작':ICON.pause+'일시정지'),togglePause),btn('stop',ICON.stop+endLabel,stopSheet));return r;
 }
-function doneView(b){
- const d=doneSum[mode],c=el('div','card done-card');
- const ok=el('div','ok');ok.innerHTML=ICON.check;c.append(ok,el('h2',null,`${d.title} 완료`),el('p',null,'기록 탭 캘린더에 들어갔어요.'));
- const sm=el('div','sum');d.cells.forEach(([v,l])=>{const x=el('div');x.append(el('b','num',v),el('small',null,l));sm.append(x)});sm.style.background='var(--bg)';c.append(sm);
- const a=el('div','done-acts');a.append(btn('pri','기록 보기',()=>{selDay=TODAY;calTab='ex';calType=null;go('cal')}),btn('','한 번 더 하기',()=>resetMode(mode)));c.append(a);b.append(c);
+/* 단계마다 한 칸. 준비·본·마무리 사이는 조금 띄운다 */
+function segBar(){const g=el('div','segs');sess.steps.forEach((s,i)=>{const x=el('i'),l=stepSets(s);let f=l?l.filter(y=>y.done).length/l.length:sess.mainDone?1:0;if(i===sess.pos&&f<.08)f=l?.08:.5;
+ if(i&&sess.steps[i-1].p!==s.p)x.classList.add('gap');if(sess.skip.has(i))x.classList.add('sk');else if(f>=1)x.classList.add('d');else if(f>0)x.style.background=`linear-gradient(90deg,var(--accent) ${f*100}%,var(--line) ${f*100}%)`;g.append(x)});return g}
+const PH={warm:'준비 운동',main:'본 운동',cool:'마무리 운동'};
+/* 단계 머리: 어느 단계의 몇 번째인지 · 이름 · 자세 접기 */
+function stepHead(b,name){
+ const s=curStep(),n=sess.steps.filter(x=>x.p===s.p).length,[ms]=exInfo(name),nm=el('div','lv-ex'),t=el('div');
+ t.append(el('small',null,[`${PH[s.p]} ${s.i+1} / ${n}`,ms.map(m=>MUSCLE_NAME[m]).join(' · ')].filter(Boolean).join(' · ')),el('h2',null,name));
+ const pills=el('div','pills');pills.append(btn('xpill'+(poseOn?' on':''),'자세',()=>{poseOn=!poseOn;renderWorkout()},poseOn?'자세 영상 접기':'자세 영상 보기'));nm.append(t,pills);b.append(nm);
+}
+/* 세트 줄이 있는 단계(헬스 종목·준비·마무리)의 아래쪽: 완료 → 대체·건너뛰기 → 순서 → 종료 */
+function stepFoot(b,label,onSet,onSwap){
+ const s=curStep(),paused=sess.state==='paused',skipped=sess.skip.has(sess.pos),fin=stepDone(s)||skipped,nx=nextStep(),mb=btn('cta xl','');mb.id='mainBtn';
+ if(paused){mb.innerHTML=ICON.play+'<span>다시 시작</span>';mb.onclick=togglePause}
+ else if(!fin){mb.append(el('span',null,label));mb.onclick=onSet}
+ else if(nx>=0){mb.append(el('span',null,`다음 운동 · ${stepName(sess.steps[nx])} →`));mb.onclick=()=>goStep(nx)}
+ else{mb.innerHTML=ICON.check+'<span>오늘 운동 끝내기</span>';mb.onclick=stopSheet}
+ b.append(mb);
+ if(!fin&&!paused){const a=el('div','lv-acts');a.append(btn('',SWAP_ICON+'운동 대체',onSwap),btn('','운동 건너뛰기 ›',skipStep));a.firstChild.id='swapBtn';a.lastChild.id='skipBtn';b.append(a)}
+ orderList(b);b.append(controls('운동 종료',false));
+}
+function orderList(b){
+ const i=nextStep(),nx=el('div','next'),left=el('span',null,'다음');left.append(el('b',null,i>=0?stepName(sess.steps[i]):'마지막 운동이에요'));
+ nx.append(left,btn('more',orderOpen?'운동 순서 닫기':'운동 순서 ›',()=>{orderOpen=!orderOpen;renderWorkout()}));b.append(nx);
+ if(orderOpen)sess.steps.forEach((s,i)=>{if(!i||sess.steps[i-1].p!==s.p)b.append(el('div','pick-h',PH[s.p]));
+  const l=stepSets(s),f=stepDone(s),o=el('button','oi'+(i===sess.pos?' on':'')+(f?' fin':''));o.type='button';
+  o.append(el('em',null,s.i+1),el('span',null,stepName(s)),el('small',null,f?'완료':sess.skip.has(i)?'건너뜀':l?`${l.filter(y=>y.done).length}/${l.length}세트`:''));o.onclick=()=>goStep(i);b.append(o)});
+}
+/* 준비·마무리 운동: 본 운동과 같은 화면 (자세 애니메이션 + 세트 + 대체·건너뛰기) */
+function stLive(b){
+ const s=curStep(),x=sess[s.p][s.i],S=stDb(x.name),cs=x.sets.findIndex(y=>!y.done),paused=sess.state==='paused';
+ b.append(liveCard([`${sess[s.p].filter(y=>y.sets.every(z=>z.done)).length} / ${sess[s.p].length}동작`],null,sess.it.title));
+ if(paused)b.append(el('div','paused-banner','일시정지 중이에요. 다시 시작하면 이어서 기록돼요.'));
+ stepHead(b,x.name);
+ if(poseOn&&S&&S[3]){const c=exCues(x.name);b.append(formVideo(x.name,{live:true,cue:cs<0?'이 운동은 끝났어요':c[cs%Math.max(1,c.length)]||''}))}
+ const done=j=>{const y=x.sets[j];y.done=!y.done;sess.skip.delete(sess.pos);
+  if(stepDone(s)){const nx=nextStep();toast(`${x.name} 끝!`+(nx>=0?` 다음은 ${stepName(sess.steps[nx])}`:' 모두 마쳤어요'));if(nx>=0){goStep(nx);return}}renderWorkout()};
+ const tb=el('div','lsets');tb.id='setTable';
+ x.sets.forEach((y,j)=>{const row=el('div','lset'+(y.done?' done':'')+(j===cs?' cur':'')),v=el('label','v');
+  if(y.v!=null){const i=inp(y,'v',`${j+1}세트 ${y.u}`);i.step='1';fitInp(i);v.append(i)}v.append(el('small',null,y.u));
+  const c=btn('ck',ICON.check,()=>done(j),`${j+1}세트 ${y.done?'완료 취소':'완료'}`);c.disabled=paused;
+  row.append(el('span','no num',j+1),v,el('span','side',y.side),c);tb.append(row)});
+ b.append(tb);
+ const y=x.sets[cs];stepFoot(b,y?`${x.sets.length>1?y.side&&x.sets.length===2?y.side+' ':`${cs+1}세트 `:''}완료`:'',()=>done(cs),()=>stSwapSheet(s));
+}
+/* 러닝·구기 본 운동의 아래쪽: 마무리 운동으로 넘어가기 · 순서 · 종료 */
+function mainFoot(b,name,endLabel){
+ const nx=nextStep();if(nx>=0&&sess.state==='live'){const m=btn('cta xl','',()=>{tickMain();sess.mainDone=true;goStep(nx)});m.id='mainBtn';if(sess.mode==='group')m.classList.add('calm');m.append(el('span',null,`${name} 끝 · 마무리 운동으로 →`));b.append(m)}
+ b.append(controls(endLabel,nx<0));orderList(b);
 }
 
 /* ---- 헬스 ---- */
 const doneSets=()=>log.flat().filter(s=>s.done).length,allSets=()=>log.flat().length;
 const curSet=i=>log[i].findIndex(s=>!s.done);
-const nextEx=()=>{for(let k=1;k<=log.length;k++){const i=(openEx+k)%log.length;if(curSet(i)>=0)return i}return -1};
 let poseOn=true;   /* 자세 영상 펼침 */
 function gymLive(b){
  const ex=ROUTINE[openEx],sets=log[openEx],cs=curSet(openEx),paused=sess.state==='paused',ca=isCardio(ex.name);
- const segs=log.map((l,i)=>{const n=l.filter(x=>x.done).length/l.length;return i===openEx&&n===0?.04:n});
- b.append(liveCard([`${doneSets()} / ${allSets()}세트`],null,ROUTINES[routineKey].title,segs));
+ b.append(liveCard([`${doneSets()} / ${allSets()}세트`],null,ROUTINES[routineKey].title));
  if(paused)b.append(el('div','paused-banner','일시정지 중이에요. 다시 시작하면 이어서 기록돼요.'));
- b.append(stLiveCard('warm',stOpen('warm',false)));   /* 접힌 채로 둔다. 눌러서 펼친다 */
- const [ms]=exInfo(ex.name),nm=el('div','lv-ex'),t=el('div');
- t.append(el('small',null,[`${openEx+1} / ${ROUTINE.length}`,ms.length?ms.map(m=>MUSCLE_NAME[m]).join(' · '):''].filter(Boolean).join(' · ')),el('h2',null,ex.name));
- const pills=el('div','pills');pills.append(btn('xpill'+(poseOn?' on':''),'자세',()=>{poseOn=!poseOn;renderWorkout()},poseOn?'자세 영상 접기':'자세 영상 보기'));
- if(!sets.some(s=>s.done))pills.append(btn('xpill',SWAP_ICON+'교체',()=>swapSheet(openEx),`${ex.name} 다른 종목으로 교체`));
- nm.append(t,pills);b.append(nm);
+ stepHead(b,ex.name);
  b.append(el('div','exsub',lastTxt(ex)));
  /* 핵심 기능 자리: 세트를 하는 동안 자세 영상을 함께 보여 준다 (2026-11-20). 자세 버튼으로 접을 수 있다 */
  if(poseOn){const c=exCues(ex.name),[,bad]=exInfo(ex.name),cue=cs<0?'이 운동은 끝났어요':(c[cs%Math.max(1,c.length)]||bad||'자세를 확인하며 천천히');
@@ -2874,32 +2930,21 @@ function gymLive(b){
   const iw=inp(s,'w',ca?'강도 (속도·레벨)':`${j+1}세트 무게(kg)`);if(ca)iw.step='0.5';
   const v1=el('label','v');v1.append(iw,el('small',null,ca?'강도':'kg'));const v2=el('label','v');v2.append(inp(s,'r',ca?'운동 시간(분)':`${j+1}세트 횟수`),el('small',null,ca?'분':'회'));
   const c=btn('ck',ICON.check,()=>s.done?(s.done=false,renderWorkout()):complete(openEx,j),`${j+1}세트 ${s.done?'완료 취소':'완료'}`);c.disabled=paused;
-  [v1,v2].forEach(v=>{const i=v.firstChild,fit=()=>{i.style.width=(Math.max(1,String(i.value).length)*.5+.2)+'em'};fit();i.addEventListener('input',fit)});
+  [v1,v2].forEach(v=>fitInp(v.firstChild));
   row.append(el('span','no num',j+1),v1,v2,c);tb.append(row);
  });
  b.append(tb);
  const rest=el('div','restx');rest.id='rest';b.append(rest);renderRest();
- const mb=btn('cta xl','');mb.id='mainBtn';
- if(paused){mb.innerHTML=ICON.play+'<span>다시 시작</span>';mb.onclick=togglePause}
- else if(cs>=0){mb.innerHTML=`<span>${cs+1}세트 완료</span>`;mb.onclick=()=>complete(openEx,cs)}
- else if(nextEx()>=0){mb.className='cta xl alt';mb.innerHTML=`<span>다음 운동 · ${ROUTINE[nextEx()].name} →</span>`;mb.onclick=()=>{openEx=nextEx();restEnd=0;renderWorkout();$('s-workout').scrollTop=0}}
- else{mb.innerHTML=ICON.check+'<span>오늘 운동 끝내기</span>';mb.onclick=stopSheet}
- b.append(mb);
- const nx=el('div','next'),ni=cs<0?nextEx():(openEx+1<ROUTINE.length?openEx+1:-1);
- const left=el('span',null,'다음');left.append(el('b',null,ni>=0?ROUTINE[ni].name:'마지막 운동이에요'));
- nx.append(left,btn('more',orderOpen?'운동 순서 닫기':'운동 순서 ›',()=>{orderOpen=!orderOpen;renderWorkout()}));b.append(nx);
- if(orderOpen)ROUTINE.forEach((e,i)=>{const n=log[i].filter(s=>s.done).length,f=n===log[i].length;const o=el('button','oi'+(i===openEx?' on':'')+(f?' fin':''));o.type='button';
-  o.append(el('em',null,i+1),el('span',null,e.name),el('small',null,f?'완료':`${n}/${log[i].length}세트`));o.onclick=()=>{openEx=i;orderOpen=false;restEnd=0;renderWorkout()};b.append(o)});
- const fin=cs<0&&nextEx()<0;b.append(stLiveCard('cool',stOpen('cool',fin)));
- b.append(controls('운동 종료',false));
+ stepFoot(b,`${cs+1}세트 완료`,()=>complete(openEx,cs),()=>swapSheet(openEx));
 }
+const fitInp=i=>{const fit=()=>{i.style.width=(Math.max(1,String(i.value).length)*.5+.2)+'em'};fit();i.addEventListener('input',fit)};
 function inp(s,key,label){const i=el('input');i.type='number';i.inputMode=key==='w'?'decimal':'numeric';i.step=key==='w'?'2.5':'1';i.value=s[key];i.setAttribute('aria-label',label);i.disabled=sess&&sess.state==='paused';
  i.onchange=()=>{const v=parseFloat(i.value);if(!isNaN(v)&&v>=0)s[key]=v;else i.value=s[key]};return i}
 function complete(i,j){
- const s=log[i][j],prev=ROUTINE[i].last[j];s.done=true;
+ const s=log[i][j],prev=ROUTINE[i].last[j];s.done=true;sess.skip.delete(sess.pos);
  let msg=`${j+1}세트 기록 · ${s.w}kg × ${s.r}회`;
  if(prev){const dw=s.w-prev[0],dr=s.r-prev[1];if(dw>0)msg+=` · 지난번보다 +${dw}kg`;else if(dw===0&&dr>0)msg+=` · 지난번보다 +${dr}회`}
- if(curSet(i)<0)msg=`${ROUTINE[i].name} 끝! `+(nextEx()>=0?'다음 운동으로 넘어가요':'오늘 루틴을 모두 마쳤어요');
+ if(curSet(i)<0)msg=`${ROUTINE[i].name} 끝! `+(nextStep()>=0?`다음은 ${stepName(sess.steps[nextStep()])}`:'오늘 루틴을 모두 마쳤어요');
  restEnd=doneSets()<allSets()?Date.now()+REST_SEC*1000:0;renderRest.rang=false;
  toast(msg);renderWorkout();
 }
@@ -2922,12 +2967,12 @@ function runLive(b){
  const paused=sess.state==='paused',c=el('div','lv-head lv-run');
  const top=el('div','lv-top');const st=el('div','lv-st'+(paused?' paused':''));st.append(el('i'),el('span',null,(paused?'일시정지':'LIVE')+' · 러닝'));top.append(st,el('span','r','GPS 연결됨 (시연)'));c.append(top);
  const big=el('div','runbig');const km=el('b','num',run.km.toFixed(2));km.id='runKm';big.append(km,el('span',null,'km'));c.append(big);
- const trio=el('div','trio');[['운동 시간','liveClock',mmss(elapsed())],['현재 페이스','runPace',paceTxt(run.pace)],['평균 페이스','runAvg',paceTxt(elapsed()/run.km)]].forEach(([l,id,v],i)=>{const d=el('div');const bb=el('b','num'+(i===1?' hot':''),v);bb.id=id;d.append(el('small',null,l),bb);trio.append(d)});c.append(trio);
+ const trio=el('div','trio');[['운동 시간','liveClock',mmss(elapsed())],['현재 페이스','runPace',paceTxt(run.pace)],['평균 페이스','runAvg',paceTxt(elapsed()/run.km)]].forEach(([l,id,v],i)=>{const d=el('div');const bb=el('b','num'+(i===1?' hot':''),v);bb.id=id;d.append(el('small',null,l),bb);trio.append(d)});c.append(trio,segBar());
  const sv=document.createElementNS('http://www.w3.org/2000/svg','svg');sv.setAttribute('class','spark');sv.setAttribute('viewBox','0 0 300 56');sv.setAttribute('preserveAspectRatio','none');sv.id='spark';c.append(sv);
  const cap=el('div','spark-cap');cap.append(el('span',null,'시작'),el('span',null,`목표 ${paceTxt(RUN_PLAN.paceSec)} / km`),el('span',null,'지금'));c.append(cap);
  b.append(c);if(paused)b.append(el('div','paused-banner','일시정지 중이에요. 거리와 시간이 멈춰 있어요.'));
- b.append(stLiveCard('warm',stOpen('warm',false)),controls('러닝 종료',true),stLiveCard('cool',stOpen('cool',false)),voiceCard());
- b.append(el('div','note','워치를 연결하면 손목에서도 페이스를 볼 수 있어요.'));
+ mainFoot(b,'러닝','러닝 종료');b.append(voiceCard());
+ b.append(el('div','note','워치를 연결하면 손목에서도 페이스를 볼 수 있어요. 여기서는 시연용으로 시간이 10배 빠르게 흘러가요.'));
  drawSpark();
 }
 function drawSpark(){
@@ -2942,24 +2987,21 @@ function drawSpark(){
 /* ---- 단체 운동 기록 ---- */
 function groupLive(b){
  const paused=sess.state==='paused';
- const ex=el('div');const pb=btn('playbtn'+(group.playing?'':' bench'),group.playing?'경기 중 · 누르면 쉬는 중으로':'쉬는 중 · 누르면 경기 중으로',()=>{group.playing=!group.playing;group.last=Date.now();toast(group.playing?'경기에 들어갔어요':'벤치에서 쉬는 중');renderWorkout()});pb.disabled=paused;ex.append(pb);
+ const ex=el('div');const pb=btn('playbtn'+(group.playing?'':' bench'),group.playing?'경기 중 · 누르면 쉬는 중으로':'쉬는 중 · 누르면 경기 중으로',()=>{tickMain();group.playing=!group.playing;toast(group.playing?'경기에 들어갔어요':'벤치에서 쉬는 중');renderWorkout()});pb.disabled=paused;ex.append(pb);
  const c=liveCard([group.sport],ex,group.sport);
  const r=$('liveRight')||c.querySelector('.r');r.textContent='';const pt=el('b','num',mmss(Math.floor(group.playMs/1000)));pt.id='playTime';pt.style.cssText='color:var(--ink);font-size:18px';r.append('뛴 시간 ',pt);
  ex.style.marginTop='14px';b.append(c);
  if(paused)b.append(el('div','paused-banner','일시정지 중이에요.'));
- b.append(stLiveCard('warm',stOpen('warm',false)),controls('운동 종료',true),stLiveCard('cool',stOpen('cool',false)));
+ mainFoot(b,group.sport,'운동 종료');
 }
 
 /* ---- 1초마다 갱신 ---- */
 setInterval(()=>{
  const t=Date.now();
- if(sess&&sess.state==='live'){
-  if(sess.mode==='run'){const dt=(t-run.last)/1000*SIM;run.last=t;run.pace=RUN_PLAN.paceSec+Math.sin(t/6000)*14+(Math.random()-.5)*8;run.km+=dt/run.pace;run.hist.push(run.pace);if(run.hist.length>90)run.hist.shift()}
-  if(sess.mode==='group'){if(group.playing)group.playMs+=t-group.last;group.last=t}
- }
+ tickMain();
  if(screen==='workout'&&sess&&sess.mode===mode){
-  const c=$('liveClock');if(c)c.textContent=mmss(elapsed());
-  if(mode==='run'){$('runKm').textContent=run.km.toFixed(2);$('runPace').textContent=paceTxt(run.pace);$('runAvg').textContent=paceTxt(elapsed()/run.km);drawSpark()}
+  const c=$('liveClock');if(c)c.textContent=mmss(clockSec());
+  if(mode==='run'&&$('runKm')){$('runKm').textContent=run.km.toFixed(2);$('runPace').textContent=paceTxt(run.pace);$('runAvg').textContent=paceTxt(elapsed()/run.km);drawSpark()}
   if(mode==='group'){const p=$('playTime');if(p)p.textContent=mmss(Math.floor(group.playMs/1000))}
   if(mode==='gym'&&restEnd){renderRest();if(t>=restEnd&&!renderRest.rang){renderRest.rang=true;toast('휴식 끝! 다음 세트 시작해요')}}
  }
@@ -3307,11 +3349,12 @@ $('gq').oninput=renderGroup;
 function joinGroup(g){
  if(g.joined){
   openSheet(g.host==='나'?'모임을 닫을까요?':'참여를 취소할까요?',`${mdw(g.date)} ${g.time} ${g.name}`,[{label:g.host==='나'?'모임 닫기':'참여 취소',cls:'danger',fn:()=>{
-   g.joined=false;g.members--;const w=WEEK.find(x=>x.date===g.date);if(w&&w.prev&&w.title===g.name){Object.assign(w,w.prev);delete w.prev}
+   g.joined=false;g.members--;const w=WEEK.find(x=>x.date===g.date);if(w&&w.prev&&w.title===g.name){Object.assign(w,w.prev);delete w.prev}else if(w&&w.more)setDay(w,dayItems(w).filter(x=>x.title!==g.name));
    if(g.host==='나')groups.splice(groups.indexOf(g),1);toast('취소했어요');render()}},{label:'돌아가기',cls:'plain'}]);return}
  const w=WEEK.find(x=>x.date===g.date);
  const doJoin=replace=>{g.joined=true;g.members++;
   if(w&&replace){w.prev={kind:w.kind,title:w.title,sub:w.sub};Object.assign(w,{kind:'meet',title:g.name,sub:`${g.time} · ${g.place}`})}
+  else if(w)setDay(w,[...dayItems(w),{kind:'meet',time:g.time,title:g.name,sub:g.place,...(TEAM_SPORTS.includes(g.sport)?{sport:g.sport}:{})}]);
   toast(w&&replace?`${mdw(g.date)} 계획을 ${jo(g.name,'으로','로')} 바꿨어요`:`${g.name} 참여 신청 완료`);render()};
  if(w&&w.kind!=='rest'&&w.kind!=='meet')
   openSheet('이날 이미 계획이 있어요',`${mdw(g.date)}요일에는 ${jo(w.title,'이','가')} 잡혀 있어요. 무엇을 할지 골라 주세요.`,[
@@ -4039,9 +4082,8 @@ function closeRt(){$('rt').classList.remove('on');rt.edit=false;render()}
 /* 계획 수정 (2026-11-20): 질문 없이 지금 이번 주 계획을 요일별로 고치는 화면 */
 function openRtEdit(){
  rt.first=false;rt.edit=true;rt.open=-1;if(setup.rtA)rt.a=JSON.parse(JSON.stringify(setup.rtA));
- const keyOf=w=>Object.keys(SESS).find(k=>SESS[k].title===w.title)||({workout:'lower',run:'run',meet:'team',rest:'rest'})[w.kind];
- const plan=WEEK.map(w=>({key:keyOf(w),date:w.date,kind:w.kind,title:w.title,sub:w.sub,time:w.time}));
- rt.plan={plan,why:[],n:plan.filter(p=>p.kind!=='rest').length,G:''};rt.step=RQ.length;
+ const plan=WEEK.map(w=>{const p={date:w.date};setDay(p,dayItems(w).map(oneOf),{title:w.title,sub:w.sub});return p});
+ rt.plan={plan,why:[],n:plan.reduce((a,p)=>a+dayItems(p).length,0),G:''};rt.step=RQ.length;rt.slot=null;rt.ptype=null;
  $('rt').classList.add('on');drawRt();
 }
 /* 고른 요일 중 n개를 최대한 고르게 띄워서 고른다 */
@@ -4117,10 +4159,10 @@ function drawRt(){
 function drawRec(o,pi,skip){
  pi.style.width='100%';
  if(!rt.plan)rt.plan=recommend(rt.a);
- const R=rt.plan,cnt=R.plan.filter(p=>p.kind!=='rest').length;
+ const R=rt.plan,cnt=R.plan.reduce((a,p)=>a+dayItems(p).length,0),redraw=()=>{const y=o.scrollTop;drawRt();o.scrollTop=y};
  if(rt.edit){
   o.querySelector('.back').hidden=true;pi.parentNode.style.visibility='hidden';
-  o.append(el('div','ob-step','계획 수정'),el('h1',null,`이번 주 계획 · 주 ${cnt}회`),el('div','ob-sub','바꾸고 싶은 날을 눌러 다른 운동이나 쉬기로 바꿔요.'));
+  o.append(el('div','ob-step','계획 수정'),el('h1',null,`이번 주 계획 · 주 ${cnt}회`),el('div','ob-sub','날을 눌러 운동을 바꾸거나 더해요. 하루에 여러 개도 넣을 수 있어요.'));
  }else{
  o.append(el('div','ob-step','추천 루틴'));
  const h1=el('h1',null,`주 ${cnt}회, ${R.G} 루틴이에요`);o.append(h1);
@@ -4130,16 +4172,21 @@ function drawRec(o,pi,skip){
  R.plan.forEach((p,i)=>{
   const box=el('div','rt-day'+(rt.open===i?' open':'')),row=el('button','rt-row'+(p.kind==='rest'?' is-rest':''));row.type='button';row.setAttribute('aria-expanded',rt.open===i);
   const dd=el('div','d',DOW[pd(p.date).getDay()]);dd.append(el('small',null,md(p.date)));
-  const tt=el('div','t',p.title);tt.append(el('small',null,[p.time,p.sub].filter(Boolean).join(' · ')));
+  const its=dayItems(p),tt=el('div','t',its.map(x=>x.title).join(' + ')||p.title);tt.append(el('small',null,its.length>1?`운동 ${its.length}개`:[p.time,p.sub].filter(Boolean).join(' · ')));
   const ed=el('div','edit');if(p.kind!=='rest')ed.append(kindTag(p.kind,planType(p)));ed.append(rt.open===i?'닫기':'바꾸기');
-  row.append(dd,tt,ed);row.onclick=()=>{rt.open=rt.open===i?-1:i;rt.ptype=null;drawRt()};box.append(row);
-  /* 바꾸기: 1단계 운동 종류 → 2단계 그 종류의 루틴 */
-  if(rt.open===i){const pk=el('div','rt-step'),cur=p.kind==='rest'?'쉬기':planType(p);
-   if(!rt.ptype){pk.append(el('div','rt-sh','1. 운동 종류'));const tl=el('div','rt-pick');
-    [...getTypes(),'쉬기'].forEach(n=>tl.append(btn(cur===n?'on':'',n,()=>{if(n==='쉬기'){Object.keys(p).forEach(k=>{if(k!=='date')delete p[k]});Object.assign(p,{key:'rest',kind:'rest',title:'쉬는 날',sub:'가볍게 걷기',time:''});rt.open=-1;drawRt();return}rt.ptype=n;drawRt()})));pk.append(tl)}
-   else{const sh=el('div','rt-sh');sh.append(btn('rt-back','‹ 종류',()=>{rt.ptype=null;drawRt()}),`2. ${rt.ptype} 루틴`);pk.append(sh);const rl=el('div','rt-pick');
-    catalog(rt.ptype).forEach(c=>rl.append(btn(cur===rt.ptype&&p.title===c.title?'on':'',c.title,()=>{const t0=p.time;Object.keys(p).forEach(k=>{if(k!=='date')delete p[k]});
-     Object.assign(p,{key:c.rk||null,kind:c.kind,title:c.title,sub:c.sub,time:t0||rt.a.time||'19:00'},c.type?{type:c.type}:{},c.sport?{sport:c.sport}:{});rt.open=-1;rt.ptype=null;drawRt()})));pk.append(rl)}
+  row.append(dd,tt,ed);row.onclick=()=>{rt.open=rt.open===i?-1:i;rt.ptype=null;rt.slot=null;redraw()};box.append(row);
+  /* 그날 운동 목록(바꾸기·빼기·추가) → 1단계 운동 종류 → 2단계 그 종류의 루틴. rt.slot은 고치는 칸 */
+  if(rt.open===i){const pk=el('div','rt-step'),slot=rt.slot==null?(its.length?null:0):rt.slot,cur=slot!=null&&its[slot];
+   if(slot===null){
+    its.forEach((x,j)=>{const r=el('div','rt-it'),t=el('div');t.append(el('b',null,x.title),el('small',null,[planType(x),x.time].filter(Boolean).join(' · ')));
+     r.append(t,btn('','바꾸기',()=>{rt.slot=j;redraw()},`${x.title} 바꾸기`),btn('','빼기',()=>{setDay(p,its.filter(y=>y!==x));redraw()},`${x.title} 빼기`));pk.append(r)});
+    const a=el('div','rt-pick');a.append(btn('on','+ 운동 추가',()=>{rt.slot=its.length;redraw()}),btn('','이날은 쉬기',()=>{setDay(p,[]);rt.open=-1;redraw()}));pk.append(a)}
+   else if(!rt.ptype){const sh=el('div','rt-sh');if(its.length)sh.append(btn('rt-back','‹ 뒤로',()=>{rt.slot=null;redraw()}));sh.append('1. 운동 종류');pk.append(sh);const tl=el('div','rt-pick');
+    allTypes().forEach(n=>tl.append(btn(cur&&planType(cur)===n?'on':'',n,()=>{rt.ptype=n;redraw()})));pk.append(tl)}
+   else{const sh=el('div','rt-sh');sh.append(btn('rt-back','‹ 종류',()=>{rt.ptype=null;redraw()}),`2. ${rt.ptype} 루틴`);pk.append(sh);const rl=el('div','rt-pick');
+    catalog(rt.ptype).forEach(c=>rl.append(btn(cur&&planType(cur)===rt.ptype&&cur.title===c.title?'on':'',c.title,()=>{const x=toItem(c,cur?cur.time:its.length?'':rt.a.time||'19:00');
+     if(its.some((y,j)=>j!==slot&&itKey(y)===itKey(x))){toast('이날 이미 있는 운동이에요');return}
+     const l=its.slice();l[slot]=x;setDay(p,l);rt.slot=null;rt.ptype=null;redraw()})));pk.append(rl)}
    box.append(pk)}
   o.append(box)});
  const f=el('div','ob-foot');
@@ -4149,10 +4196,10 @@ function drawRec(o,pi,skip){
 /* 7일 계획을 이번 주 계획으로 적용 */
 /* plan은 요일별 7칸 (0=일요일) */
 function applyPlan(plan){
- WEEK.forEach(w=>{const p=plan[pd(w.date).getDay()];Object.keys(w).forEach(k=>{if(k!=='date')delete w[k]});Object.assign(w,{kind:p.kind,time:p.time,title:p.title,sub:p.sub},p.type?{type:p.type}:{},p.sport?{sport:p.sport}:{})});
+ WEEK.forEach(w=>{const p=plan[pd(w.date).getDay()];setDay(w,dayItems(p).map(oneOf),{title:p.title,sub:p.sub})});
  const t=todayPlan();if(t.sport)group.sport=t.sport;Object.keys(PLAN0).forEach(k=>delete PLAN0[k]);Object.assign(PLAN0,{...t});
  const rk=Object.keys(ROUTINES).find(k=>ROUTINES[k].title===t.title);if(rk)loadRoutine(rk);
- Object.keys(doneSum).forEach(k=>delete doneSum[k]);moving=null;planDay=TODAY;routineSet=true;rOpen=undefined;
+ moving=null;planDay=TODAY;routineSet=true;rOpen=undefined;
 }
 /* 예시 데이터로 채우기: 예시 계획·식단 목표와 지난 기록을 함께 넣는다 */
 function useDemo(){
@@ -4292,13 +4339,15 @@ function seedToday(){
  }
  if(!fridge.length)fridge.push(...FRIDGE);
  if(records.some(r=>r.date===TODAY&&r.kind!=='meal'))return;
- const p=todayPlan();let rec=null,m=null,cells;
- if(p.kind==='workout'){m='gym';log.forEach(l=>l.forEach(x=>x.done=true));const n=log.flat().length;
+ const p=todayPlan();let rec=null,cells;
+ if(p.kind==='workout'){log.forEach(l=>l.forEach(x=>x.done=true));const n=log.flat().length;
   rec={kind:'workout',title:p.title,meta:`52분 · ${ROUTINE.length}종목 ${n}세트`,ex:ROUTINE.map((e,i)=>[e.name,log[i].map(x=>[x.w,x.r])])};cells=[['52:10','운동 시간'],[`${ROUTINE.length}종목`,'한 운동'],[`${n}세트`,'완료 세트']]}
- else if(p.kind==='run'){m='run';rec={kind:'run',title:'러닝 5.02km',meta:"32분 18초 · 6'26\"/km"};cells=[['5.02km','거리'],['32:18','시간'],["6'26\"",'평균 페이스']]}
- else if(p.kind==='meet'){m='group';const sp=p.sport||group.sport;rec={kind:'meet',title:sp,meta:'120분 · 뛴 시간 58분'};cells=[['2:00:00','전체 시간'],['58분','뛴 시간'],[sp,'종목']]}
+ else if(p.kind==='run'){rec={kind:'run',title:'러닝 5.02km',meta:"32분 18초 · 6'26\"/km"};cells=[['5.02km','거리'],['32:18','시간'],["6'26\"",'평균 페이스']]}
+ else if(p.kind==='meet'){const sp=p.sport||group.sport;rec={kind:'meet',title:sp,meta:'120분 · 뛴 시간 58분'};cells=[['2:00:00','전체 시간'],['58분','뛴 시간'],[sp,'종목']]}
  if(!rec)return;
- records.push({date:TODAY,...rec});doneSum[m]={title:rec.title,cells};
+ records.push({date:TODAY,pk:itKey(p),...rec});doneSum[itKey(p)]={cells};
+ /* 오늘 계획이 하나뿐이면 예시로 하나를 더 보여 준다 (끝낸 것 하나 + 남은 것 하나). 저장하지 않는다 */
+ if(!p.more)p.more=[{...(p.kind==='run'?{kind:'workout',title:ROUTINES.lower.title,sub:ROUTINES.lower.sub}:{kind:'run',title:RUN_RTS[2].title,sub:RUN_RTS[2].sub}),time:'20:30',demo:true}];
 }
 initSetup();
 
@@ -4309,8 +4358,7 @@ function render(){
 }
 render();
 const h0=location.hash.slice(1).split('-');
-if(['home','workout','cal','group','diet'].includes(h0[0])){if(h0[1]&&MODES[h0[1]])planFor(h0[1]);go(h0[0])}
-if(h0[2]==='live'&&mode)startSess(mode);
+if(['home','workout','cal','group','diet'].includes(h0[0])){const e=h0[1]&&MODES[h0[1]]?planFor(h0[1]):null;go(h0[0]);if(h0[2]==='live'&&e)startItem(e)}
 /* 날짜가 바뀌면 (자정을 넘기거나 다음 날 다시 열면) 새로 연다. 운동 중이면 기다린다 */
 const dayCheck=()=>{if(ymd(new Date())!==TODAY&&!sess)location.reload()};
 setInterval(dayCheck,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)dayCheck()});
