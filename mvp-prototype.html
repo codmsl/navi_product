@@ -457,14 +457,15 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .sugg{display:flex;flex-wrap:wrap;align-items:center;gap:2px 4px;margin:10px 2px 0;font-size:12.5px;color:var(--mut)}
 .sugg button{padding:6px 7px;font-size:13px;font-weight:600;color:var(--text)}
 .sugg button:hover{color:var(--accent)}
-.dayhead{display:flex;align-items:center;gap:4px;margin:6px 0 18px}
+.dayhead{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin:6px 0 12px}
+.dayhead .dmid{display:flex;align-items:center}
 .dayhead .ar{width:36px;height:44px;font-size:26px;line-height:1;color:var(--ink);border-radius:12px;flex:none}
 .dayhead .ar:disabled{opacity:.25}
 .dayhead .dl{min-width:104px;text-align:center}
 .dayhead .dl h1{font-size:23px;margin-top:0;white-space:nowrap}
 .dayhead .dl .eyebrow{white-space:nowrap}
-.dayhead .tod{font-size:12.5px;font-weight:700;color:var(--ink);background:var(--sage);border-radius:999px;padding:7px 11px;margin-left:4px;white-space:nowrap}
-.dayhead .round{margin-left:auto;position:relative}
+.dayhead .tod{font-size:12.5px;font-weight:700;color:var(--ink);background:var(--sage);border-radius:999px;padding:7px 11px;white-space:nowrap}
+.dayhead .round{justify-self:end;position:relative}
 .daybox{--water:#BCD3B6;--water2:#D3E2CE;position:relative;overflow:hidden;isolation:isolate;background:var(--card);border-radius:26px;padding:16px 18px 14px;margin-top:4px;color:var(--ink)}
 .phone.theme-dark .daybox{--water:#35533A;--water2:#2B4130}
 .daybox .water{position:absolute;left:0;right:0;bottom:0;height:0;z-index:-1;background:var(--water);transition:height 1.4s cubic-bezier(.3,.7,.3,1)}
@@ -983,8 +984,6 @@ button.more:hover{color:var(--ink)}
 .kbig{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px}
 .kbig b{font-size:36px;font-weight:800;color:var(--ink);letter-spacing:-.04em}
 .kbig span{font-size:14px;color:var(--mut)}
-.kline{display:flex;justify-content:space-between;font-size:12px;margin-top:8px;color:var(--mut)}
-.kline span:first-child{color:var(--accent);font-weight:600}
 .macros{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
 .macros small{font-size:11.5px;color:var(--mut)}
 .macros b{display:block;font-size:13.5px;color:var(--ink);font-variant-numeric:tabular-nums}
@@ -1007,15 +1006,11 @@ button.more:hover{color:var(--ink)}
 .sec-h .dsec-btn{align-self:center}
 .dsec-btn.on{background:var(--dark);color:var(--on-acc)}
 .dsec-btn{margin-left:auto;font-size:12.5px;font-weight:700;color:var(--ink);background:var(--sage);border-radius:999px;padding:4px 12px;letter-spacing:0}
-#dFood{height:0;margin:0;overflow:hidden}   /* 음식은 탭 바로 아래라 제목 생략 (이동 기준점만) */
 .dnav{position:sticky;top:-8px;z-index:6;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px 0 8px;margin:6px 0 -6px}
 .dnav button{border-radius:12px;padding:10px 0;font-size:14px;font-weight:700;color:var(--ink);background:var(--sage);display:flex;align-items:center;justify-content:center;gap:5px}
-.dnav button span{display:none}
 .dnav button.on{background:var(--dark);color:var(--on-acc)}
-.wrow{display:flex;align-items:center;gap:8px;margin-top:10px}
-.wbar{flex:1;margin-top:0;height:10px}
-.wbar i{background:var(--blue)}
-.cups{display:flex;gap:6px;flex:none}
+.cups{display:flex;gap:8px;margin-top:18px}
+.cups .cup{flex:1;width:auto;height:58px;font-size:13px}.cups .cup.plus{flex:0 0 52px;font-size:20px}
 .cup{width:44px;height:48px;border-radius:12px;background:var(--blue-soft);color:var(--blue);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:5px;font-size:10.5px;font-weight:800;gap:2px}
 .cup svg{width:16px;fill:currentColor;opacity:.85}
 .cup.plus{background:var(--bg);color:var(--mut);justify-content:center;font-size:20px;font-weight:500;padding:0}
@@ -1160,6 +1155,7 @@ button.more:hover{color:var(--ink)}
 .stickbar{position:sticky;top:-8px;z-index:6;margin-top:4px;padding:10px 0 8px}
 .stickbar::before,.dnav::before{content:'';position:absolute;inset:0 -100vmax;z-index:-1;opacity:0;transition:opacity .18s;background:var(--bg);box-shadow:0 1px 0 var(--line)}
 .stickbar.stuck::before,.dnav.stuck::before{opacity:1}
+.dnav{margin-bottom:4px}
 .phone.ipad .stickbar,.phone.ipad .dnav{top:-16px}
 .phone.ipad .xchart svg{max-height:250px}
 .phone.ipad .route,.phone.ipad .pitch{display:block;width:100%;max-height:340px}
@@ -1619,6 +1615,19 @@ html.embed .phone.ipad{box-shadow:none}
 .rt-it{display:grid;grid-template-columns:1fr auto auto;gap:6px;align-items:center;padding:0 14px 10px}
 .rt-it b{display:block;font-size:14px;color:var(--ink)}.rt-it small{font-size:12px;color:var(--mut)}
 .rt-it button{font-size:12.5px;font-weight:700;border-radius:999px;padding:7px 12px;background:var(--bg);color:var(--ink)}
+/* ---- 식단 탭: 섭취 비율 그림 (2026-12-29) ---- */
+.inhero{display:grid;grid-template-columns:132px 1fr;gap:20px;align-items:center;margin-top:14px}
+.fillpic{width:132px;height:132px;display:block;--c:var(--accent)}
+.fillpic.water{--c:var(--blue)}.fillpic.supp{--c:var(--green)}
+.fillpic .bg{fill:var(--bg)}
+.fillpic .lv{fill:var(--c);transition:transform .9s cubic-bezier(.3,.7,.3,1)}
+.fillpic .ol,.fillpic .dc{fill:none;stroke:var(--line2);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.phone.theme-dark .fillpic .ol,.phone.theme-dark .fillpic .dc{stroke:var(--off)}
+.inhero .ip{display:block;font-family:var(--nf);font-style:italic;font-weight:800;font-size:68px;line-height:.9;color:var(--ink)}
+.inhero .ip small{font-size:32px;margin-left:2px}
+.inhero .ia{font-size:14px;color:var(--mut);margin-top:8px}.inhero .ia b{color:var(--ink);font-size:16px}
+.inhero div>small{display:block;font-size:12.5px;color:var(--mut);margin-top:2px}
+@media (prefers-reduced-motion:reduce){.fillpic .lv{transition:none}}
 </style>
 </head>
 <body>
@@ -1649,17 +1658,18 @@ html.embed .phone.ipad{box-shadow:none}
  <!-- 식단 -->
  <section class="screen" id="s-diet" aria-label="식단">
   <div id="dietMain">
-  <div class="dayhead"><button class="ar" id="dPrev" type="button" aria-label="전날 식단">‹</button>
-   <div class="dl" aria-live="polite"><h1 id="dDayT"></h1><div class="eyebrow" id="dDayS"></div></div>
-   <button class="ar" id="dNext" type="button" aria-label="다음 날 식단">›</button>
-   <button class="tod" id="dToday" type="button">오늘로</button>
+  <div class="dayhead"><div class="dside"><button class="tod" id="dToday" type="button">오늘로</button></div>
+   <div class="dmid"><button class="ar" id="dPrev" type="button" aria-label="전날 식단">‹</button>
+    <div class="dl" aria-live="polite"><h1 id="dDayT"></h1><div class="eyebrow" id="dDayS"></div></div>
+    <button class="ar" id="dNext" type="button" aria-label="다음 날 식단">›</button></div>
    <button class="round" id="fridgeBtn" type="button" aria-label="냉장고 열기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M5 9.5h14M8.5 5.5v1.5M8.5 12.5v3"/></svg><i class="badge num" id="fBadge"></i></button></div>
-  <nav class="dnav" id="dNav" aria-label="식단 바로가기">
-   <button type="button" data-to="dFood"><span>🍚</span>음식</button>
-   <button type="button" data-to="dWater"><span>💧</span>물</button>
-   <button type="button" data-to="dSupp"><span>💊</span>영양제</button>
-  </nav>
-  <div class="dsec-h" id="dFood"><span>🍚</span>음식</div>
+  <div class="dnav" id="dNav" role="tablist" aria-label="식단 종류">
+   <button type="button" role="tab" data-to="dFood">음식</button>
+   <button type="button" role="tab" data-to="dWater">물</button>
+   <button type="button" role="tab" data-to="dSupp">영양제</button>
+  </div>
+  <!-- 음식 -->
+  <div id="dFood">
   <div class="card" id="dietCard">
    <div class="card-h"><h2 id="dKcalT">오늘의 칼로리</h2><button class="more" id="dGoalTxt" type="button"></button></div>
    <div id="dietEmpty" hidden>
@@ -1668,9 +1678,7 @@ html.embed .phone.ipad{box-shadow:none}
     <button class="cta" id="dgStart2" type="button">식단 목표 설정</button>
    </div>
    <div id="dietFull">
-   <div class="kbig num"><b id="dKcal"></b><span id="dGoal"></span></div>
-   <div class="bar"><i id="dBar" style="width:0"></i></div>
-   <div class="kline"><span id="dPct"></span><span id="dLeft"></span></div>
+   <div class="inhero"><svg class="fillpic food" viewBox="0 0 120 120" aria-hidden="true"><defs><clipPath id="clip-food"><path d="M10 48h100c0 30-14 48-32 55v5H42v-5C24 96 10 78 10 48z"/></clipPath></defs><g><g class="bg"><path d="M10 48h100c0 30-14 48-32 55v5H42v-5C24 96 10 78 10 48z"/></g><g clip-path="url(#clip-food)"><rect class="lv" id="lv-food" data-h="60" x="0" y="48" width="120" height="60" style="transform:translateY(60px)"/></g><path class="dc" d="M42 34c-5-6 5-10 0-17M60 34c-5-6 5-10 0-17M78 34c-5-6 5-10 0-17"/><g class="ol"><path d="M10 48h100c0 30-14 48-32 55v5H42v-5C24 96 10 78 10 48z"/></g></g></svg><div><b class="ip num" id="dPct"></b><div class="ia"><b id="dKcal"></b> <span id="dGoal"></span></div><small id="dLeft"></small></div></div>
    <div class="macros" id="macros"></div>
    </div>
   </div>
@@ -1686,18 +1694,23 @@ html.embed .phone.ipad{box-shadow:none}
    <div class="note">말한 내용에서 음식 이름을 찾아 칼로리를 대략 추정해요. 지금은 예시 추정이에요.</div>
   </div>
   <div class="card" id="foodList"></div>
+  </div>
   <!-- 물 -->
-  <div class="dsec-h" id="dWater"><span>💧</span>물</div>
+  <div id="dWater" hidden>
   <div class="card" id="waterCard">
    <div class="card-h"><h2 id="wTitleT">오늘 마신 물</h2><button class="more" id="wGoalBtn" type="button"></button></div>
-   <div class="kbig num"><b id="wAmt"></b><span id="wGoal"></span></div>
-   <div class="wrow"><div class="bar wbar"><i id="wBar" style="width:0"></i></div><div class="cups" id="cups"></div></div>
-   <div class="kline"><span id="wPct"></span><span id="wLeft"></span></div>
+   <div class="inhero"><svg class="fillpic water" viewBox="0 0 120 120" aria-hidden="true"><defs><clipPath id="clip-water"><path d="M28 12h64l-8 92a6 6 0 0 1-6 5H42a6 6 0 0 1-6-5z"/></clipPath></defs><g><g class="bg"><path d="M28 12h64l-8 92a6 6 0 0 1-6 5H42a6 6 0 0 1-6-5z"/></g><g clip-path="url(#clip-water)"><rect class="lv" id="lv-water" data-h="97" x="0" y="12" width="120" height="97" style="transform:translateY(97px)"/></g><path class="dc" d="M72 36h10M70 60h10M68 84h10"/><g class="ol"><path d="M28 12h64l-8 92a6 6 0 0 1-6 5H42a6 6 0 0 1-6-5z"/></g></g></svg><div><b class="ip num" id="wPct"></b><div class="ia"><b id="wAmt"></b> <span id="wGoal"></span></div><small id="wLeft"></small></div></div>
+   <div class="cups" id="cups"></div>
    <div class="wlog" id="wLog"></div>
   </div>
+  </div>
   <!-- 영양제 -->
-  <div class="dsec-h" id="dSupp"><span>💊</span>영양제</div>
+  <div id="dSupp" hidden>
+  <div class="card"><div class="card-h"><h2 id="sTitleT">오늘 먹은 영양제</h2></div>
+   <div class="inhero"><svg class="fillpic supp" viewBox="0 0 120 120" aria-hidden="true"><defs><clipPath id="clip-supp"><rect x="36" y="8" width="48" height="104" rx="24"/></clipPath></defs><g transform="rotate(18 60 60)"><g class="bg"><rect x="36" y="8" width="48" height="104" rx="24"/></g><g clip-path="url(#clip-supp)"><rect class="lv" id="lv-supp" data-h="104" x="0" y="8" width="120" height="104" style="transform:translateY(104px)"/></g><path class="dc" d="M36 60h48"/><g class="ol"><rect x="36" y="8" width="48" height="104" rx="24"/></g></g></svg><div><b class="ip num" id="sPct"></b><div class="ia"><b id="sAmt"></b> <span id="sGoal"></span></div><small id="sLeft"></small></div></div>
+  </div>
   <div class="card" id="suppCard"></div>
+  </div>
   </div>
   <!-- 냉장고 -->
   <div id="dietFridge" hidden>
@@ -1899,7 +1912,7 @@ function go(s){
  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.go===s));
  render();
 }
-document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{if(b.dataset.go==='diet'){dietView='main';dietDay=TODAY}if(b.dataset.go==='workout'){wView='today';wMenuOn=false;wEdit=null}go(b.dataset.go)});   /* 식단 탭의 기본 화면은 오늘의 식단 */
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{if(b.dataset.go==='diet'){dietView='main';dietDay=TODAY;dietTab='dFood'}if(b.dataset.go==='workout'){wView='today';wMenuOn=false;wEdit=null}go(b.dataset.go)});   /* 식단 탭의 기본 화면은 오늘의 식단 */
 
 /* ---- 계획 달성 ---- */
 const todayPlan=()=>WEEK.find(w=>w.date===TODAY);
@@ -1965,7 +1978,7 @@ function renderDayBox(){
  const di=$('dayItems');di.textContent='';ps.forEach(([n,v,fn])=>{const x=btn('it','',fn,`${n} ${v}% · 보러 가기`);const bar=el('span','bar'),bi=el('i');bi.style.width=v+'%';bar.append(bi);x.append(el('small',null,n),bar,el('b','num',v+'%'));di.append(x)});
  const r=$('dayRing');void r.getBoundingClientRect();r.style.strokeDashoffset=264*(1-p/100);
 }
-function goDietSec(id){dietView='main';dietDay=TODAY;go('diet');setTimeout(()=>{const b=document.querySelector(`#dNav [data-to=${id}]`);if(b)b.click()},50)}
+function goDietSec(id){dietView='main';dietDay=TODAY;dietTab=id;go('diet');$('s-diet').scrollTop=0}
 let adI=0,adT=null;
 function renderAd(){const a=$('adCard');if(a.childElementCount)return;
  a.append(el('span','adtag','광고'));
@@ -3013,7 +3026,8 @@ const PHOTO_GUESS=[['연어 포케',520,55,32,18],['닭가슴살 샌드위치',4
 const nowHM=()=>{const d=new Date();return `${pad(d.getHours())}:${pad(d.getMinutes())}`};
 const guessMeal=(txt)=>{for(const m of ['아침','점심','저녁','간식','야식'])if(txt.includes(m))return m==='야식'?'간식':m;const h=new Date().getHours();return h<10?'아침':h<15?'점심':h<21?'저녁':'간식'};
 /* 식단 탭에서 보는 날 (2026-12-22). 지난 날은 기록(records)의 끼니를 불러와 고치고, 고치면 기록 탭에도 반영된다 */
-let dietDay=TODAY;const pastFoods={};
+let dietDay=TODAY,dietTab='dFood';   /* 2026-12-29 음식·물·영양제를 기록 탭처럼 한 화면씩 본다 */
+const pastFoods={};
 const dToday=()=>dietDay===TODAY;
 const foodsOf=k=>k===TODAY?foods:(pastFoods[k]||(pastFoods[k]=mealDetail(k).map(x=>({...x}))));
 function syncFoods(k){if(k===TODAY)return;
@@ -3038,8 +3052,13 @@ function renderDayHead(){
  const d=pd(dietDay),n=dayDiff(dietDay,TODAY),dt=`${d.getMonth()+1}월 ${d.getDate()}일`,w=DOW[d.getDay()]+'요일';
  $('dDayT').textContent=n===0?'오늘':n===1?'어제':dt;$('dDayS').textContent=n<2?`${dt} ${w}`:`${w} · ${n}일 전`;
  $('dNext').disabled=n===0;$('dToday').hidden=n===0;
- $('dKcalT').textContent=n?'이날의 칼로리':'오늘의 칼로리';$('wTitleT').textContent=n?'이날 마신 물':'오늘 마신 물';
+ $('dKcalT').textContent=n?'이날의 칼로리':'오늘의 칼로리';$('wTitleT').textContent=n?'이날 마신 물':'오늘 마신 물';$('sTitleT').textContent=n?'이날 먹은 영양제':'오늘 먹은 영양제';
 }
+/* 섭취 비율 그림(밥그릇·물컵·캡슐)을 비율만큼 채운다. 100%를 넘으면 가득 찬 채로 숫자만 올라간다 */
+function setFill(k,pct){const r=$('lv-'+k),h=+r.dataset.h;r.style.transform=`translateY(${h*(1-Math.max(0,Math.min(100,pct))/100)}px)`}
+const pctIn=(id,p)=>{$(id).replaceChildren(String(p),el('small',null,'%'))};
+function showDietTab(k){dietTab=k;['dFood','dWater','dSupp'].forEach(id=>$(id).hidden=id!==k);
+ document.querySelectorAll('#dNav button').forEach(b=>{const on=b.dataset.to===k;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)})}
 function renderDiet(){
  renderDayHead();const foods=foodsOf(dietDay);
  const tot=foods.reduce((s,f)=>s+f.kcal,0);
@@ -3047,8 +3066,7 @@ function renderDiet(){
  $('dGoalTxt').textContent=kcalGoal?`목표 ${kcalGoal.toLocaleString()} kcal · 바꾸기`:'';
  if(kcalGoal){const pct=Math.round(tot/kcalGoal*100);
  $('dKcal').textContent=tot.toLocaleString();$('dGoal').textContent=`/ ${kcalGoal.toLocaleString()} kcal`;
- $('dBar').style.width=Math.min(pct,100)+'%';
- $('dPct').textContent=`목표의 ${pct}%를 채웠어요`;$('dLeft').textContent=tot<=kcalGoal?`${(kcalGoal-tot).toLocaleString()} kcal 남음`:`${(tot-kcalGoal).toLocaleString()} kcal 넘음`;
+ pctIn('dPct',pct);setFill('food',pct);$('dLeft').textContent=tot<=kcalGoal?`${(kcalGoal-tot).toLocaleString()} kcal 남음`:`${(tot-kcalGoal).toLocaleString()} kcal 넘음`;
  const mc=$('macros');mc.textContent='';
  [['탄수화물','c','var(--bar)'],['단백질','p','var(--bar)'],['지방','f','var(--bar)']].forEach(([n,k,col])=>{const v=foods.reduce((s,f)=>s+(f[k]||0),0),g=macroGoal[k];
   const d=el('div');d.append(el('small',null,n),el('b',null,`${v} / ${g} g`));const bar=el('div','bar');const i=el('i');i.style.width=Math.min(100,v/g*100)+'%';i.style.background=col;bar.append(i);d.append(bar);mc.append(d)});}
@@ -3063,7 +3081,7 @@ function renderDiet(){
  fl.append(box);
  renderDrink();
  $('dietMain').hidden=dietView!=='main';$('dietFridge').hidden=dietView!=='fridge';
- if(screen==='diet'&&dietView==='main')dNavMark();
+ showDietTab(dietTab);
  $('fBadge').textContent=fridge.length||'';
  renderFridge();
  if($('recBtn').getAttribute('aria-expanded')==='true')renderRec();
@@ -3076,8 +3094,8 @@ function renderDrink(){
  const amt=wlog.reduce((s,x)=>s+x[1],0),g=drink.goal,pct=Math.round(amt/g*100);
  $('wAmt').textContent=amt.toLocaleString();$('wGoal').textContent=`/ ${g.toLocaleString()} ml`;
  $('wGoalBtn').textContent=`목표 ${g.toLocaleString()}ml · 바꾸기`;
- $('wBar').style.width=Math.min(100,pct)+'%';
- $('wPct').textContent=amt?`목표의 ${pct}%`:'컵을 누르면 바로 기록돼요';$('wLeft').textContent=amt>=g?'목표 달성!':`${(g-amt).toLocaleString()}ml 남음`;
+ pctIn('wPct',pct);setFill('water',pct);
+ $('wLeft').textContent=amt>=g?'목표 달성!':`${(g-amt).toLocaleString()}ml 남음`;
  const cp=$('cups');cp.textContent='';
  drink.cups.forEach(ml=>cp.append(btn('cup',`${CUP_SVG(ml)}${ml}`,()=>{wlog.push([at(),ml]);saveDrink();toast(`물 ${ml}ml 기록했어요`);renderDrink()},`물 ${ml}ml 기록`)));
  cp.append(btn('cup plus','+',openCups,'내 컵 설정'));
@@ -3085,7 +3103,9 @@ function renderDrink(){
  wlog.forEach((x,i)=>{const tx=[x[0],x[1]+'ml'].filter(Boolean),c=el('span',null,tx.join(' · '));c.append(btn('x','×',()=>{wlog.splice(i,1);saveDrink();toast(`${tx.join(' ')} 기록을 지웠어요`);renderDrink()},`${tx.join(' ')} 지우기`));wl.append(c)});
  /* 영양제 */
  const sc=$('suppCard');sc.textContent='';
- const h=el('div','card-h');const took=drink.supps.filter(tookOf).length;h.append(el('h2',null,dToday()?'오늘 먹을 영양제':'이날 먹은 영양제'),el('span','more',drink.supps.length?`${took} / ${drink.supps.length} 먹음`:''));sc.append(h);
+ const h=el('div','card-h');const took=drink.supps.filter(tookOf).length,sn=drink.supps.length,sp=sn?Math.round(took/sn*100):0;h.append(el('h2',null,'내 영양제'),el('span','more',`${sn}개`));
+ pctIn('sPct',sp);setFill('supp',sp);$('sAmt').textContent=took;$('sGoal').textContent=`/ ${sn}개`;$('sLeft').textContent=!sn?'등록한 영양제가 없어요':took<sn?`${sn-took}개 남음`:'모두 먹었어요';
+ sc.append(h);
  const box=el('div');box.style.marginTop='4px';
  if(!drink.supps.length)box.append(el('div','empty','등록한 영양제가 없어요. 먹고 있는 영양제를 추가해 보세요.'));
  const ORD=['아침','점심','저녁','자기 전'];
@@ -3120,13 +3140,7 @@ function openSupp(){
 }
 $('wGoalBtn').onclick=()=>{const f=el('div','form'),i=el('input','field num');i.type='number';i.min='500';i.step='100';i.value=drink.goal;const l=el('label',null,'하루 물 목표 (ml)');l.append(i);f.append(l,el('div','note','보통 하루 1,500~2,000ml를 권해요. 운동한 날은 조금 더 마셔요.'));
  openSheet('물 목표',f,[{label:'저장',cls:'primary',keep:true,fn:()=>{const v=Math.round(+i.value);if(!(v>=500&&v<=5000)){toast('500~5,000ml 사이로 적어 주세요');return false}drink.goal=v;saveDrink();renderDrink()}},{label:'취소',cls:'plain'}])};
-/* 오른쪽 바로가기: 누르면 그 부분으로 스크롤, 스크롤하면 지금 보는 부분에 불이 들어온다 */
-function dNavMark(){const sc=$('s-diet'),line=$('dNav').getBoundingClientRect().bottom+sc.clientHeight*.25;let cur='dFood';
- ['dFood','dWater','dSupp'].forEach(id=>{if($(id).getBoundingClientRect().top<line)cur=id});
- if(sc.scrollTop+sc.clientHeight>=sc.scrollHeight-4)cur='dSupp';
- document.querySelectorAll('#dNav button').forEach(b=>b.classList.toggle('on',b.dataset.to===cur))}
-document.querySelectorAll('#dNav button').forEach(b=>b.onclick=()=>{const sc=$('s-diet');const nb=$('dNav').getBoundingClientRect(),y=sc.scrollTop+$(b.dataset.to).getBoundingClientRect().top-nb.bottom-4;sc.scrollTo({top:b.dataset.to==='dFood'?0:y,behavior:'smooth'})});
-$('s-diet').addEventListener('scroll',()=>{if(dietView==='main')dNavMark()},{passive:true});
+document.querySelectorAll('#dNav button').forEach(b=>b.onclick=()=>{showDietTab(b.dataset.to);$('s-diet').scrollTop=0;stuckMark()});
 $('voiceBtn').onclick=()=>{const f=$('voiceForm'),on=f.hidden;f.hidden=!on;$('voiceBtn').setAttribute('aria-expanded',on);if(on)$('vText').focus()};
 $('vClose').onclick=()=>{$('voiceForm').hidden=true;$('voiceBtn').setAttribute('aria-expanded',false)};
 $('vAdd').onclick=()=>{
