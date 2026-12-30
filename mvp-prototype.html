@@ -397,8 +397,8 @@ const REQS = [
 .phone.ipad .tabs button{padding:10px 0;font-size:11.5px}
 .phone.ipad .tabs button.on::before{top:50%;left:0;width:3px;height:28px;transform:translateY(-50%)}
 .phone.ipad #s-home.on{display:grid;grid-template-columns:1fr 1fr;column-gap:18px;align-content:start;align-items:start;padding:16px 36px 40px;
- grid-template-areas:"hd hd" "head today" "bento today" "daily daily" "week week" "ad ad"}
-.phone.ipad #s-home>#weekSec{margin-top:6px}
+ grid-template-areas:"hd hd" "week week" "head today" "bento today" "ad ad";grid-template-rows:auto auto 182px auto auto}
+.phone.ipad #s-home>#weekSec{margin-bottom:10px}
 .phone.ipad #s-home>#todayCard{margin-top:0}
 .phone.ipad #s-home>#bento{margin-top:10px}
 .phone.ipad .fvid.live{aspect-ratio:21/9}
@@ -408,8 +408,6 @@ const REQS = [
 .phone.ipad #s-home>#adCard{grid-area:ad}
 .phone.ipad #s-home>#todayCard{grid-area:today}
 .phone.ipad #s-home>#weekSec{grid-area:week}
-.phone.ipad #s-home>#dailyCard{grid-area:daily}
-.phone.ipad #s-home>#weekSec>.dsec-h{margin-top:0}
 .phone.ipad .ob{top:34px;padding:16px max(32px,calc((100% - 560px)/2)) 32px}
 .phone.ipad .toast{left:50%;right:auto;width:420px;transform:translate(-50%,10px);bottom:32px}
 .phone.ipad .toast.on{transform:translate(-50%,0)}
@@ -545,8 +543,6 @@ button.more:hover{color:var(--ink)}
 .hdrink b{display:block;font-size:13px;color:var(--ink);white-space:nowrap;letter-spacing:-.02em}
 .hdrink small{display:block;font-size:11px;color:var(--mut)}
 .wcard .week{margin-top:0;border-top:0;padding-top:0}
-.wtop{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;color:var(--mut)}
-.wgoal b{color:var(--ink);font-size:14px;margin-left:4px}
 .wcard .bar{margin-top:8px}
 .wstrip{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:14px}
 .wd{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 0 8px;border-radius:14px;color:var(--ink);position:relative}
@@ -568,7 +564,6 @@ button.more:hover{color:var(--ink)}
 .wdetail{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
 .wdetail b{display:block;font-size:14.5px;color:var(--ink);white-space:pre}
 .wdetail small{display:block;font-size:12px;color:var(--mut);margin-top:1px}
-.wsub{font-size:12px;color:var(--mut);margin-top:4px}
 .wcard .move-bar{margin-top:12px}
 .wcard .wk:hover{background:var(--bg)}
 .wcard .wk .d small,.wcard .wk .t small{color:var(--mut)}
@@ -1566,12 +1561,6 @@ html.embed .phone.ipad{box-shadow:none}
  .phone{width:100%;height:100vh;height:100dvh;border:0;border-radius:0;box-shadow:none}
 }
 /* ---- 오늘 운동 나열 · 준비/마무리 단계 (2026-12-29) ---- */
-.pmore{display:grid;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
-.pmore[hidden]{display:none}
-.pmi{display:grid;grid-template-columns:20px 1fr auto;gap:8px;align-items:center;font-size:14px;color:var(--ink)}
-.pmi i{width:18px;height:18px;border-radius:50%;border:2px solid var(--line2);display:grid;place-items:center}
-.pmi.ok i{background:var(--accent);border-color:var(--accent);color:#fff}.pmi i svg{width:11px;height:11px}
-.pmi.ok b{color:var(--mut)}.pmi small{font-size:12px;color:var(--mut)}
 .tlist{display:grid;gap:10px}
 .dark+.tlist{margin-top:10px}
 .titem{background:var(--card);border-radius:22px;padding:16px;border:2px solid transparent}
@@ -1592,6 +1581,7 @@ html.embed .phone.ipad{box-shadow:none}
 .titem.done .tia button{padding:10px;font-size:13px}
 .tadd{border:2px dashed var(--line2);border-radius:22px;padding:16px;font-size:15px;font-weight:800;color:var(--mut)}
 .tadd:hover{color:var(--ink);border-color:var(--mut)}
+.wcard .wdetail:not(:last-child){padding-bottom:12px}
 .wdetail+.wdetail{margin-top:0;border-top:1px solid var(--line)}
 .segs i.gap{margin-left:6px}.segs i.sk{background:var(--line2);opacity:.5}
 .sheet .addpick button{background:var(--card)}
@@ -1605,7 +1595,20 @@ html.embed .phone.ipad{box-shadow:none}
 .rt-it b{display:block;font-size:14px;color:var(--ink)}.rt-it small{font-size:12px;color:var(--mut)}
 .rt-it button{font-size:12.5px;font-weight:700;border-radius:999px;padding:7px 12px;background:var(--bg);color:var(--ink)}
 /* ---- 매일 루틴 (2026-12-30) ---- */
-#s-home>#dailyCard{margin-top:10px;border-radius:22px;padding:14px 16px}
+#weekSec{margin-bottom:10px}
+#weekSec .wcard{margin-top:0;border-radius:22px;padding:14px 16px}
+#todayTodo{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.dlbox{margin-top:10px;border-radius:22px;padding:14px 16px}
+.ktag{display:inline-flex;align-items:center;gap:3px;vertical-align:2px;margin-left:7px;letter-spacing:0}
+.k-daily{color:var(--blue);background:var(--blue-soft)}
+.ktag svg{width:10px;height:10px}
+.dlr .ck.go{font-size:22px;color:var(--mut)}
+.dlmv{display:grid;grid-template-columns:1fr 112px 36px;gap:6px;margin-top:6px}
+.dlmv .field{padding:11px 12px;min-width:0;background:var(--card);color:var(--ink)}
+.dlmv button{color:var(--mut);font-size:18px}
+.dladd{margin-top:8px;font-size:13.5px;font-weight:700;color:var(--ink);background:var(--card);border-radius:12px;padding:10px 14px}
+.wmeta{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;margin-top:10px}
+.wcard .wmeta .bar{margin-top:0}
 .dlh{display:flex;align-items:center;gap:8px}
 .dlh .lbl{font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--mut)}
 .dlh b{font-family:var(--nf);font-style:italic;font-weight:800;font-size:20px;line-height:1;color:var(--ink)}
@@ -1615,7 +1618,7 @@ html.embed .phone.ipad{box-shadow:none}
 .dlr .nm{text-align:left;color:var(--ink);padding:6px 0;min-width:0}
 .dlr .nm b{display:block;font-size:16px;font-weight:800;letter-spacing:-.02em}
 .dlr .nm small{display:block;font-size:12.5px;color:var(--mut);margin-top:1px}
-.dlr.nx .nm small span{color:var(--accent);font-weight:800}
+.dlr.nx .nm small>span{color:var(--accent);font-weight:800}
 .dlr.ok .nm b{color:var(--mut)}
 .dlr .ck{width:44px;height:44px;display:grid;place-items:center}
 .dlr .ck i{width:30px;height:30px;border-radius:50%;border:2px solid var(--line2);display:grid;place-items:center}
@@ -1624,7 +1627,7 @@ html.embed .phone.ipad{box-shadow:none}
 .dlr .ck svg{width:17px;height:17px}
 .dlempty{font-size:13.5px;color:var(--mut);margin-top:8px}
 .dltime{display:grid;grid-template-columns:1fr 130px;align-items:center;gap:10px;margin-top:12px;font-size:14.5px;font-weight:600;color:var(--ink)}
-.dltime .field,.sbody>.field{background:var(--card);color:var(--ink)}
+.dltime .field,.sbody .field{background:var(--card);color:var(--ink)}
 .dlstep{font-size:12.5px;font-weight:700;color:var(--mut);margin-bottom:8px}
 .dlamt{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:12px;color:var(--ink)}
 .dlamt b{font-size:19px;font-weight:900;letter-spacing:-.03em}.dlamt span{font-size:16px;font-weight:800}
@@ -1638,7 +1641,7 @@ html.embed .phone.ipad{box-shadow:none}
 .gacts{display:flex;gap:6px;flex:none}
 .gacts .gbtn:first-child:not(.joined){background:var(--bg);color:var(--ink)}
 #streakCard small{word-break:keep-all}
-#monthLine{display:flex;justify-content:space-between;width:100%;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--mut);text-align:left}
+#monthLine{font-size:12.5px;color:var(--mut)}
 #monthLine b{color:var(--ink)}
 /* ---- 식단 탭: 섭취 비율 그림 (2026-12-29) ---- */
 .inhero{display:grid;grid-template-columns:132px 1fr;gap:20px;align-items:center;margin-top:14px}
@@ -1803,6 +1806,8 @@ html.embed .phone.ipad{box-shadow:none}
  <section class="screen on" id="s-home" aria-label="홈">
   <div class="hhd"><h1 id="homeDate"></h1>
    <button class="round" id="profileBtn" type="button" aria-label="나의 운동 성향"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg></button></div>
+  <!-- 이번 주 계획 (2026-12-30 맨 위로). 오늘 할 것은 아래 오늘 카드에 있으므로, 다른 날을 골랐을 때만 그날 할 것을 펼친다 -->
+  <div id="weekSec"><div class="card wcard" id="weekCard"><div class="week on" id="week"></div></div></div>
   <div class="daybox" id="dayBox">
    <div class="water none" id="dayWater" aria-hidden="true"></div>
    <div class="dring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42"/><circle class="v" id="dayRing" cx="50" cy="50" r="42" stroke-dasharray="264" stroke-dashoffset="264"/></svg><b class="num" id="dayPct"></b></div>
@@ -1818,13 +1823,12 @@ html.embed .phone.ipad{box-shadow:none}
    <div id="planFull">
    <div class="plan-top"><div><span class="label" id="planLabel">TODAY'S PLAN</span><div class="plan-title" id="planTitle"></div></div><b class="ptime num" id="planTime"></b></div>
    <div class="plan-sub" id="planSub"></div>
-   <div class="pmore" id="planMore" hidden></div>
    <button class="cta-lime" id="startBtn" type="button"></button>
    <button class="plan-alt" id="changeBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3.5-3.5M20 16H7l3.5 3.5"/></svg>오늘 계획 바꾸기</button>
    </div>
+   <!-- 오늘 할 것 전부: 운동 + 매일 루틴. 쉬는 날이나 계획이 없을 때도 루틴은 보인다 -->
+   <div id="todayTodo"></div>
   </div>
-  <!-- 매일 루틴 (2026-12-30): 요일 계획과 따로, 쉬는 날에도 보인다 -->
-  <div class="card" id="dailyCard"></div>
   <div class="bento" id="bento">
    <div class="card tile" id="kcalCard">
     <div class="card-h"><span class="lbl">식단</span><button class="more" type="button" data-go="diet">기록 ↗</button></div>
@@ -1843,10 +1847,6 @@ html.embed .phone.ipad{box-shadow:none}
   </div>
   <!-- 광고 영역 (예시 배너) -->
   <div class="ad" id="adCard" aria-label="광고"></div>
-  <div id="weekSec">
-   <div class="dsec-h">이번 주 계획<button class="dsec-btn" type="button" data-go="workout" aria-label="이번 주 계획 수정 (운동 탭으로)">수정</button></div>
-   <div class="card wcard" id="weekCard"><div class="week on" id="week"></div></div>
-  </div>
  </section>
 
  <!-- 운동 -->
@@ -2027,16 +2027,30 @@ function initDaily(){
  log[TODAY]={done:['morning'],n:2};
  daily={demo:true,list:[mk('morning','아침','07:00'),mk('back','자기 전','22:30')],log};
 }
-function renderDaily(){
- const c=$('dailyCard'),L=daily.list;c.textContent='';
- const h=el('div','dlh');h.append(el('span','lbl','매일 루틴'));if(L.length)h.append(el('b','num',`${L.filter(dailyOn).length}/${L.length}`));
+const dailyTag=()=>{const t=el('span','kind k-daily ktag');t.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a8 8 0 0 1 14-4.5L20 9M20 4v5h-5M20 13a8 8 0 0 1-14 4.5L4 15M4 20v-5h5"/></svg>매일 루틴';return t};
+/* 매일 루틴 한 줄: 이름을 누르면 상세, 동그라미를 누르면 바로 완료 */
+function dailyRow(x,nx,tag){const on=dailyOn(x),r=el('div','dlr'+(on?' ok':nx?' nx':'')),nm=btn('nm','',()=>dailySheet(x)),sm=el('small'),b=el('b',null,x.title);
+ if(tag)b.append(dailyTag());sm.append(el('span',null,`${x.when} ${x.time}`),x.mins?` · ${x.mins}`:'');nm.append(b,sm);
+ const ck=btn('ck',`<i>${on?ICON.check:''}</i>`,()=>dailySet(x,!on),`${x.title} ${on?'완료 취소':'완료'}`);ck.setAttribute('aria-pressed',on);r.append(nm,ck);return r}
+/* 홈 오늘 카드 아래: 운동과 매일 루틴을 시각 순서로 함께. 운동은 기록해야 완료되므로 체크 대신 운동 탭으로 간다 */
+function renderTodo(){
+ const c=$('todayTodo'),es=todayItems(),L=daily.list;c.textContent='';
+ const h=el('div','dlh');h.append(el('span','lbl','오늘 할 것'));if(es.length+L.length)h.append(el('b','num',`${es.filter(e=>e.done).length+L.filter(dailyOn).length}/${es.length+L.length}`));
+ h.append(btn('','+ 루틴',dailyPick,'매일 루틴 추가'));c.append(h);
+ const row=e=>{const p=e.it,r=el('div','dlr'+(e.done?' ok':'')),fn=()=>{wView='today';wMenuOn=false;wEdit=null;go('workout')},nm=btn('nm','',fn),b=el('b',null,p.title),tg=kindTag(p.kind,p.kind==='etc'?p.type:p.kind==='meet'?planType(p):null);
+  tg.classList.add('ktag');b.append(tg);nm.append(b,el('small',null,e.done?(doneSum[e.key]?doneSum[e.key].cells.map(x=>x[0]).join(' · '):'기록했어요'):[p.time,e.extra?'오늘만 추가':''].filter(Boolean).join(' · ')||'시각 정하지 않음'));
+  const g=btn('ck'+(e.done?'':' go'),e.done?`<i>${ICON.check}</i>`:'›',fn,`${p.title} ${e.done?'완료':'운동 탭에서 보기'}`);r.append(nm,g);return [p.time||'99',r]};
+ [...es.map(row),...L.map(x=>[x.time,dailyRow(x,false,true)])].sort((a,b)=>a[0].localeCompare(b[0])).forEach(x=>c.append(x[1]));
+ if(!L.length)c.append(el('div','dlempty','아침 스트레칭처럼 매일 할 것을 루틴으로 더해 두면 여기서 바로 체크해요.'));
+}
+/* 운동 탭: 매일 루틴 추가·고치기 */
+function dailyBox(){
+ const c=el('div','card dlbox'),L=daily.list,h=el('div','dlh');c.id='dailyBox';h.append(el('span','lbl','매일 루틴'));if(L.length)h.append(el('b','num',`${L.filter(dailyOn).length}/${L.length}`));
  h.append(btn('','+ 추가',dailyPick,'매일 루틴 추가'));c.append(h);
- if(!L.length){c.append(el('div','dlempty','아침 스트레칭이나 자기 전 스트레칭처럼 매일 할 것을 정해 두면 여기서 바로 체크해요.'));return}
  /* 아직 안 한 것 중 지금 시각과 가장 가까운 것을 강조 */
  const now=toMin(nowHM()),nx=L.filter(x=>!dailyOn(x)).sort((a,b)=>Math.abs(toMin(a.time)-now)-Math.abs(toMin(b.time)-now))[0];
- L.forEach(x=>{const on=dailyOn(x),r=el('div','dlr'+(on?' ok':x===nx?' nx':'')),nm=btn('nm','',()=>dailySheet(x)),sm=el('small');
-  sm.append(el('span',null,`${x.when} ${x.time}`),x.mins?` · ${x.mins}`:'');nm.append(el('b',null,x.title),sm);
-  const ck=btn('ck',`<i>${on?ICON.check:''}</i>`,()=>dailySet(x,!on),`${x.title} ${on?'완료 취소':'완료'}`);ck.setAttribute('aria-pressed',on);r.append(nm,ck);c.append(r)});
+ L.forEach(x=>c.append(dailyRow(x,x===nx)));
+ c.append(el('div','dlempty',L.length?'이름을 누르면 동작·시각·알림을 고칠 수 있어요.':'아침 스트레칭이나 자기 전 스트레칭처럼 매일 할 것을 정해 두세요.'));return c;
 }
 /* 추가 1단계: 무엇을 */
 function dailyPick(){
@@ -2056,11 +2070,18 @@ function dailyForm(x){
  const tr=el('label','dltime');tr.append('시각',ti);
  const sw=btn('sw','',()=>{remind=!remind;sw.setAttribute('aria-checked',remind)},'알림 받기');sw.setAttribute('role','switch');sw.setAttribute('aria-checked',remind);
  const row=el('div','swrow'),tx=el('div');tx.append(el('b',null,'이 시각에 알려 주기'));row.append(tx,sw);row.style.marginTop='6px';
- box.append(el('div',null,`${x.title} · 언제 할까요?`),tc,tr,row);
+ /* 고칠 때와 직접 적은 루틴은 이름·동작도 함께 고친다 */
+ const full=!!x.id||!x.items.length,its=x.items.map(y=>[...y]),nm=el('input','field'),mv=el('div');nm.value=x.title;nm.maxLength=20;nm.setAttribute('aria-label','루틴 이름');
+ const drawMv=()=>{mv.textContent='';its.forEach((y,i)=>{const r=el('div','dlmv'),a=el('input','field'),q=el('input','field');a.value=y[0];a.placeholder='동작';a.maxLength=20;a.setAttribute('aria-label',`${i+1}번째 동작`);q.value=y[1];q.placeholder='예: 30초';q.maxLength=12;q.setAttribute('aria-label',`${i+1}번째 양`);
+   a.oninput=()=>y[0]=a.value;q.oninput=()=>y[1]=q.value;r.append(a,q,btn('','×',()=>{its.splice(i,1);drawMv()},`${y[0]||'동작'} 빼기`));mv.append(r)});
+  mv.append(btn('dladd','+ 동작 추가',()=>{its.push(['','']);drawMv();const z=mv.querySelectorAll('.dlmv input');z[z.length-2].focus()}))};
+ if(full){drawMv();box.append(nm,el('div','pick-h','언제'),tc,tr,row,el('div','pick-h','동작'),mv)}
+ else box.append(el('div',null,`${x.title} · 언제 할까요?`),tc,tr,row);
  openSheet(x.id?'매일 루틴 고치기':'매일 루틴 추가',box,[{label:x.id?'저장하기':'매일 하기',cls:'primary',keep:true,fn:()=>{
    if(!ti.value){toast('시각을 정해 주세요');return false}
-   const v={when,time:ti.value,remind},isNew=!x.id;if(isNew)daily.list.push({...x,...v,id:'d'+Date.now()});else Object.assign(x,v);
-   daily.list.sort((a,b)=>a.time.localeCompare(b.time));dailySync();saveDaily();render();toast(isNew?`${jo(x.title,'을','를')} 매일 루틴에 더했어요`:'매일 루틴을 고쳤어요')}},
+   const title=nm.value.trim();if(!title){toast('루틴 이름을 적어 주세요');return false}
+   const v={title,when,time:ti.value,remind,items:its.map(y=>[y[0].trim(),y[1].trim()]).filter(y=>y[0])},isNew=!x.id;if(isNew)daily.list.push({...x,...v,id:'d'+Date.now()});else Object.assign(x,v);
+   daily.list.sort((a,b)=>a.time.localeCompare(b.time));dailySync();saveDaily();render();toast(isNew?`${jo(title,'을','를')} 매일 루틴에 더했어요`:'매일 루틴을 고쳤어요')}},
   {label:'취소',cls:'plain'}]);
 }
 /* 이름을 누르면: 동작 보기 · 따라 하기 · 고치기 · 빼기 */
@@ -2068,7 +2089,7 @@ function dailySheet(x){
  const box=el('div'),on=dailyOn(x);box.append(el('div',null,[`${x.when} ${x.time}`,x.mins,x.remind?'알림 켜짐':'알림 꺼짐'].filter(Boolean).join(' · ')));
  if(x.items.length){const ul=el('ul','slist');x.items.forEach(([a,b])=>{const li=el('li');li.append(el('b',null,a),el('span',null,b));ul.append(li)});box.append(ul)}
  openSheet(x.title,box,[...(x.items.length?[{label:on?'한 번 더 따라 하기':'따라 하기',cls:'primary',fn:()=>dailyPlay(x,0)}]:[]),
-  {label:on?'완료 취소':'완료로 표시',cls:x.items.length?'':'primary',fn:()=>dailySet(x,!on)},{label:'시각 · 알림 고치기',fn:()=>dailyForm(x)},
+  {label:on?'완료 취소':'완료로 표시',cls:x.items.length?'':'primary',fn:()=>dailySet(x,!on)},{label:'고치기',fn:()=>dailyForm(x)},
   {label:'매일 루틴에서 빼기',cls:'danger',fn:()=>openSheet(`${jo(x.title,'을','를')} 뺄까요?`,'지금까지 한 날은 기록에 그대로 남아요.',[{label:'빼기',cls:'danger',fn:()=>{daily.list=daily.list.filter(y=>y!==x);dailySync();saveDaily();render();toast('매일 루틴에서 뺐어요')}},{label:'취소',cls:'plain'}])},
   {label:'닫기',cls:'plain'}]);
 }
@@ -2102,7 +2123,7 @@ function renderHome(){
  renderDayBox();renderAd();
  $('planEmpty').hidden=routineSet;$('planFull').hidden=!routineSet;$('weekSec').hidden=!routineSet;
  if(routineSet)renderPlanCard(t);
- renderDaily();renderMotive(t);
+ renderTodo();renderMotive(t);
  renderKcalCard();
  /* 오늘 식단 카드 아래: 물 · 영양제 요약 → 누르면 식단 탭의 그 부분으로 */
  const hd=$('homeDrink');hd.textContent='';const wa=drink.log.reduce((s,x)=>s+x[1],0),tk=drink.supps.filter(x=>x.took).length;
@@ -2148,13 +2169,11 @@ function renderKcalCard(){
  $('kcalMeals').textContent=(foods.length?foods.map(f=>`${f.meal} ${f.kcal}`).join(' · ')+' · ':'')+(tot<=kcalGoal?`${(kcalGoal-tot).toLocaleString()}kcal 남음`:`목표보다 ${(tot-kcalGoal).toLocaleString()}kcal 더 먹었어요`);
 }
 function renderPlanCard(t){
- /* 오늘 운동이 여러 개면 다음에 할 것을 크게, 전체는 아래에 나열 */
+ /* 오늘 운동이 여러 개면 다음에 할 것을 크게. 전체 목록은 아래 renderTodo */
  const es=todayItems(),cur=sess?es.find(e=>e.key===sess.key)||null:nextItem(),all=es.length>0&&!cur,p=cur?cur.it:es.length?es[es.length-1].it:todayPlan();
  $('planLabel').replaceChildren(kindTag(p.kind,p.kind==='etc'?p.type:p.kind==='meet'?planType(p):null));
  $('planTitle').textContent=all&&es.length>1?`오늘 운동 ${es.length}개 완료`:p.title;$('planTime').textContent=all?'':p.time||'';
  if(all)$('planSub').textContent='오늘 계획을 해냈어요';else fillSub($('planSub'),p);
- const pm=$('planMore');pm.textContent='';pm.hidden=es.length<2;
- if(es.length>1)es.forEach(e=>{const r=el('div','pmi'+(e.done?' ok':'')),i=el('i');if(e.done)i.innerHTML=ICON.check;r.append(i,el('b',null,e.it.title),el('small',null,e.done?'완료':e.it.time||(e.extra?'추가한 운동':'')));pm.append(r)});
  const cb=$('changeBtn');cb.hidden=!!sess;cb.innerHTML=cur?SWAP_ICON+'오늘 계획 바꾸기':'+ 운동 추가';cb.onclick=()=>cur?changeSheet(cur):addSheet();
  const sb=$('startBtn');sb.style.display='';sb.innerHTML='';
  if(!es.length)sb.style.display='none';
@@ -2172,9 +2191,9 @@ function renderWeekCard(){
  const wk=$('week');wk.textContent='';
  if(!WEEK.some(w=>w.date===weekSel))weekSel=TODAY;
  const plan=WEEK.reduce((a,w)=>a+dayItems(w).length,0),done=WEEK.reduce((a,w)=>a+(w.date===TODAY?dayItems(w).filter(itDone).length:weekDone(w)?dayItems(w).length:0),0);
- const h=el('div','wtop');h.append(el('span','wrange',`${md(WEEK[0].date)} – ${md(WEEK[6].date)}`));
- const g=el('span','wgoal');g.append('이번 주 목표 ',el('b','num',`${done} / ${plan}회`));h.append(g);wk.append(h);
- const bar=el('div','bar'),bi=el('i');bi.style.width=(plan?Math.min(100,done/plan*100):0)+'%';bar.append(bi);wk.append(bar);
+ const h=el('div','dlh');h.append(el('span','lbl','이번 주 계획'),el('b','num',`${done}/${plan}`),btn('','수정',()=>{wView='today';wMenuOn=false;wEdit=null;go('workout')},'이번 주 계획 수정 (운동 탭으로)'));wk.append(h);
+ const n=pd(TODAY),me=el('div','wmeta'),bar=el('div','bar'),bi=el('i'),ml=btn('','',()=>{calTab='ex';calType=null;selDay=null;go('cal')});ml.id='monthLine';
+ bi.style.width=(plan?Math.min(100,done/plan*100):0)+'%';bar.append(bi);ml.append('이번 달 운동 ',el('b',null,`${monthStats(n.getFullYear(),n.getMonth()).days}일`),' ›');me.append(bar,ml);wk.append(me);
  if(moving){
   const mb=el('div','move-bar');mb.append(el('b',null,`${jo(moving.item.title,'을','를')} 옮길 요일을 골라요`),
    '오늘 이후 날짜만 고를 수 있어요. 운동이 있는 날이면 오늘이랑 바꿀지, 그날 운동을 이번 주에 뺄지 골라요.');
@@ -2185,18 +2204,15 @@ function renderWeekCard(){
   b.append(el('small',null,w.date===TODAY?'오늘':DOW[d.getDay()]),el('b','num',d.getDate()),el('em',null,can?'여기로':(KIND[w.kind]||'')+(w.more?` +${w.more.length}`:'')));
   const ck=el('i');if(ok)ck.innerHTML=ICON.check;b.append(ck);
   b.title=`${mdw(w.date)} ${dayItems(w).map(x=>x.title).join(' · ')||w.title}${ok?' · 했어요':''}`;
-  if(moving){if(can)b.onclick=()=>moveTo(w);else b.disabled=true}else b.onclick=()=>{weekSel=w.date;renderWeekCard()};
+  if(moving){if(can)b.onclick=()=>moveTo(w);else b.disabled=true}else b.onclick=()=>{weekSel=weekSel===w.date?TODAY:w.date;renderWeekCard()};
   st.append(b)});
  wk.append(st);
- if(moving)return;
+ /* 오늘 것은 아래 오늘 카드에 있다. 다른 날을 고르면 그날 할 운동과 매일 루틴을 펼친다 (한 번 더 누르면 닫힘) */
+ if(moving||weekSel===TODAY)return;
  const w=WEEK.find(x=>x.date===weekSel),its=dayItems(w);
- (its.length?its:[w]).forEach((x,i)=>{const dt=el('div','wdetail'),t=el('div'),ok=x.kind!=='rest'&&(w.date===TODAY?itDone(x):weekDone(w));
-  t.append(el('b',null,`${i?'':w.date===TODAY?'오늘 ':DOW[pd(w.date).getDay()]+'요일 '}${x.time?x.time+' ':''} ${x.title}`),el('small',null,ok?'했어요':(x.sub||'')));
+ (its.length?its:[w]).forEach(x=>{const dt=el('div','wdetail'),t=el('div');t.append(el('b',null,x.title),el('small',null,[x.time,x.sub].filter(Boolean).join(' · ')));
   dt.append(t,kindTag(x.kind,x.kind==='etc'?x.type:x.kind==='meet'?planType(x):null));wk.append(dt)});
- if(w.date===TODAY){const hd=el('div','wsub');const wa=drink.log.reduce((a,x)=>a+x[1],0),tk=drink.supps.filter(x=>x.took).length;
-  hd.textContent=`물 ${(wa/1000).toFixed(1)} / ${(drink.goal/1000).toFixed(1)}L · 영양제 ${tk} / ${drink.supps.length}`;wk.append(hd)}
- const n=pd(TODAY),ml=btn('','',()=>{calTab='ex';calType=null;selDay=null;go('cal')}),mt=el('span',null,'이번 달 운동 ');ml.id='monthLine';
- mt.append(el('b',null,`${monthStats(n.getFullYear(),n.getMonth()).days}일`));ml.append(mt,el('span',null,'기록 보기 ›'));wk.append(ml);
+ if(daily.list.length){const dt=el('div','wdetail'),t=el('div');t.append(el('b',null,`루틴 ${daily.list.length}개`),el('small',null,daily.list.map(x=>x.title).join(' · ')));dt.append(t,dailyTag());wk.append(dt)}
 }
 
 /* ---- 성향별 동기 카드: 같은 기록을 성향에 맞는 방식으로 보여 준다 ---- */
@@ -2399,8 +2415,8 @@ function renderWorkout(){
  if(sess){(curStep().p==='main'?{gym:gymLive,run:runLive,group:groupLive}[mode]:stLive)(b);return}
  if(wView!=='today'){typeView(b,wView);return}
  if(!routineSet){const c=el('div','dark');c.id='wHero';c.append(el('span','label',"TODAY'S PLAN"),el('div','plan-title','아직 운동 계획이 없어요'),
-   el('div','plan-sub','목표와 지금 상태를 알려 주시면 루틴을 추천해 드려요'),btn('cta-lime','운동 목표 설정 <span>→</span>',()=>openRt(true)));b.append(c);todayList(b);return}
- todayList(b);
+   el('div','plan-sub','목표와 지금 상태를 알려 주시면 루틴을 추천해 드려요'),btn('cta-lime','운동 목표 설정 <span>→</span>',()=>openRt(true)));b.append(c);todayList(b);b.append(dailyBox());return}
+ todayList(b);b.append(dailyBox());
  const rb=btn('cta alt','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="16" r="3"/></svg>계획 수정하기',openRtEdit);rb.id='routineBtn';
  b.append(rb,el('div','note','요일마다 할 운동을 바꿔요. 오늘만 바꾸려면 운동 옆의 "바꾸기"를 눌러요.'));
 }
