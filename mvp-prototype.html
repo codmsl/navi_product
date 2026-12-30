@@ -1160,19 +1160,18 @@ button.more:hover{color:var(--ink)}
 .pbs .pb b{font-size:15px;color:var(--ink);font-variant-numeric:tabular-nums}
 .pbs .pb .d{font-size:12px;color:var(--mut);white-space:nowrap}
 .pbs .pb .new{font-size:10.5px;font-weight:800;border-radius:999px;padding:2px 7px;background:var(--dark);color:var(--on-acc);margin-left:6px;vertical-align:2px}
-.gsum{display:flex;align-items:center;gap:10px;white-space:nowrap}.gsum .gadd{margin-left:auto}
-.gsum b{font-size:30px;font-weight:800;color:var(--on-dark);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.gsum b.done{color:var(--on-dark)}
-.gsum span{font-size:12.5px;color:var(--on-dark-mut)}
+.gsum{display:flex;align-items:baseline;gap:clamp(6px,2.4vw,10px);white-space:nowrap}.gsum .gadd{margin-left:auto;align-self:center;font-weight:800}
+.gsum b{color:var(--on-dark);letter-spacing:0;font-variant-numeric:tabular-nums}
+.gsum span{font-size:12.5px;font-weight:700;color:var(--on-dark-mut)}.gsum span b{margin:0 2px 0 5px}
 .mline{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;margin-top:12px;background:var(--sage);border-radius:18px;padding:14px 18px;text-align:left;color:var(--ink)}
 .mline b{display:block;font-size:16px;font-weight:800;letter-spacing:-.02em}
 .mline small{display:block;font-size:12px;color:var(--mut);margin-top:1px}
 .mline span{font-size:20px}
 #goalCard{background:var(--hero);color:var(--on-dark);margin-top:4px}
-#goalCard h2{color:var(--on-dark-mut);font-size:13px;font-weight:600}
-#goalCard .gadd{background:var(--dark2);color:var(--on-dark)}
+#goalCard h2{color:var(--on-dark);font-size:14.5px;font-weight:800;letter-spacing:-.04em}
+#goalCard .gadd{padding:7px 11px;background:var(--dark2);color:var(--on-dark)}
 #goalCard .empty{color:var(--on-dark-mut)}
-#goalCard .bar{height:6px;margin-top:8px;background:var(--dark2)}
+#goalCard .bar{height:8px;margin-top:14px;background:var(--dark2)}
 #goalCard .bar i{background:var(--accent)!important}
 .glist .goal{display:grid;grid-template-columns:1fr auto 28px;gap:8px;align-items:center}
 .glist .goal .bar{grid-column:1/-1;margin-top:0}
@@ -1398,7 +1397,7 @@ html.embed .phone.ipad{box-shadow:none}
 .tr.cur .no{color:var(--accent)}
 .xhead b{font-size:30px}
 .big{font-size:28px}
-.gsum b{font-size:32px;line-height:1}
+.gsum b{font-size:20px;line-height:1}.gsum .pct{font-size:44px;line-height:.85}.gsum .pct small{font-size:23px;margin-left:1px}
 .dstats b{font-size:32px}
 .kpick b{font-size:52px}
 .goal .gt .pc{font-size:21px}
@@ -2120,7 +2119,7 @@ function dailyForm(x){
 function dailyDrop(x){openSheet(`${jo(x.title,'을','를')} 지울까요?`,'지금까지 한 날은 기록에 그대로 남아요.',[{label:'지우기',cls:'danger',fn:()=>{daily.list=daily.list.filter(y=>y!==x);dailySync();saveDaily();render();toast(`${jo(x.title,'을','를')} 지웠어요`)}},{label:'취소',cls:'plain'}])}
 function dailySheet(x){
  const box=el('div'),on=dailyOn(x);box.append(el('div',null,[`${x.when} ${x.time}`,x.mins,x.remind?'알림 켜짐':'알림 꺼짐'].filter(Boolean).join(' · ')));
- if(x.items.length){const ul=el('ul','slist');x.items.forEach(([a,b])=>{const li=el('li');li.append(el('b',null,a),el('span',null,b));ul.append(li)});box.append(ul)}
+ if(x.items.length){const ul=el('ul','slist');x.items.forEach(([a,b])=>{const li=el('li');li.append(el('b',null,a),el('span',null,plainAmt(b)));ul.append(li)});box.append(ul)}
  openSheet(x.title,box,[...(x.items.length?[{label:on?'한 번 더 하기':sess&&sess.key==='d:'+x.id?'이어서 하기':'시작하기',cls:'primary',fn:()=>startDaily(x)}]:[]),
   {label:on?'완료 취소':'완료로 표시',cls:x.items.length?'':'primary',fn:()=>dailySet(x,!on)},{label:'고치기',fn:()=>dailyForm(x)},
   {label:'지우기',cls:'danger',fn:()=>dailyDrop(x)},
@@ -2378,8 +2377,10 @@ function tickMain(){if(!sess)return;const t=Date.now(),d=t-sess.last;sess.last=t
 function goStep(i){tickMain();sess.skip.delete(i);sess.pos=i;const s=curStep();if(s.p==='main'){if(sess.mode==='gym')openEx=s.i;else sess.mainDone=false}
  restEnd=0;orderOpen=false;renderWorkout();$('s-workout').scrollTop=0}
 function skipStep(){const n=stepName(curStep());tickMain();sess.skip.add(sess.pos);const nx=nextStep();toast(`${jo(n,'을','를')} 건너뛰었어요`);nx>=0?goStep(nx):renderWorkout()}
+/* 화면에 적는 양: 앞의 '좌우·앞뒤·각'은 뺀다. 값에는 남아 있어 운동할 때 왼쪽·오른쪽 세트를 나눈다 */
+const plainAmt=v=>v.replace(/^(좌우|앞뒤|양쪽|각)\s*(?=\d)/,'');
 /* 준비·마무리 동작의 양('좌우 30초', '10회 × 3')을 세트로 나눈다. 좌우면 왼쪽·오른쪽을 따로 */
-function stSets(a){const m=a.match(/^(.*?)\s*×\s*(\d+)/),n=m?Math.max(1,Math.min(10,+m[2])):1;let t=m?m[1]:a;const lr=/^좌우\s*/.test(t);if(lr)t=t.replace(/^좌우\s*/,'');
+function stSets(a){const m=a.match(/^(.*?)\s*×\s*(\d+)/),n=m?Math.max(1,Math.min(10,+m[2])):1;let t=m?m[1]:a;const lr=/^좌우\s*/.test(t);t=plainAmt(t);
  const q=t.match(/^(\D*?)\s*(\d+(?:\.\d+)?)\s*(.*)$/),out=[];
  for(let j=0;j<n;j++)(lr?['왼쪽','오른쪽']:['']).forEach(side=>out.push({side:side||(q?q[1]:''),v:q?+q[2]:null,u:q?q[3]:t,done:false}));return out}
 const stMove=x=>({name:x[0],sets:stSets(x[1])});
@@ -2526,7 +2527,7 @@ function amtStep(v,set,name){
  const ps=v.split(/\s*×\s*/).map(p=>p.match(/^(\D*)(\d+(?:\.\d+)?)(.*)$/));
  if(ps.some(m=>!m)){const q=el('input','field');q.value=v;q.maxLength=12;q.setAttribute('aria-label',`${name} 양`);q.onchange=()=>set(q.value.trim()||'-');return q}
  const w=el('div','ams'),val=ps.map(m=>+m[2]),out=()=>ps.map((m,j)=>m[1]+val[j]+m[3]).join(' × ');
- ps.forEach((m,j)=>{const u=m[3].trim(),r=el('div','r'),t=el('span','n'),show=()=>t.textContent=m[1]+val[j]+(j&&!u?'세트':m[3]),
+ ps.forEach((m,j)=>{const u=m[3].trim(),r=el('div','r'),t=el('span','n'),show=()=>t.textContent=plainAmt(m[1]+val[j])+(j&&!u?'세트':m[3]),
    st=(n,d)=>/^초/.test(u)?5:/^km/.test(u)?.5:/^m/.test(u)?(n+(d<0?-1:0)<50?5:50):1,
    mv=d=>{const n=val[j],x=st(n,d);val[j]=Math.max(Math.min(n,x),+(n+d*x).toFixed(1));if(j)val[j]=Math.min(10,val[j]);show();set(out())},lab=j?`${name} 세트`:name;
   show();r.append(btn('','−',()=>mv(-1),`${lab} 줄이기`),t,btn('','+',()=>mv(1),`${lab} 늘리기`));w.append(r)});
@@ -2876,7 +2877,7 @@ function stSection(key,w,ed,flat){
   nm.append(pose?exFig(S[3]):el('span','exfig none'),el('span',null,x[0]));r.append(nm);
   if(ed){const q=amtStep(x[1],v=>{stOwn(key)[w][i][1]=v;stSave()},x[0]);holdDrag(r,i,x[0],o=>{reord(stOwn(key)[w],o);stSave();renderWorkout()});
    r.append(q,btn('x','×',()=>{stOwn(key)[w].splice(i,1);stSave();renderWorkout()},`${x[0]} 빼기`))}
-  else r.append(el('small',null,x[1]));
+  else r.append(el('small',null,plainAmt(x[1])));
   l.append(r);if(po)l.append(stPose(x[0]))});
  if(ed){const eb=el('div','edbar');eb.append(btn('',`+ ${ST_LAB[w][0]} 추가`,()=>stAddSheet(key,w)));l.append(eb)}
  c.append(l);return c;
@@ -2908,7 +2909,7 @@ function moveSheet(o){
   groups.forEach(([g,rs])=>{if(g)list.append(el('div','pick-h',`${g} · ${rs.length}`));
    rs.forEach(x=>{const [name,part,eq,pat,,ms,cues,amt]=x,on=st.open===name,inR=have.includes(name),row=el('div','exr'+(on?' open':''));
     const hd=el(pat?'button':'div','exh');if(pat){hd.type='button';hd.setAttribute('aria-expanded',on);hd.onclick=()=>{st.open=on?null:name;draw()}}
-    const tx=el('div');tx.append(el('b',null,name),el('small',null,pat?`${part} · ${eq} · ${amt}`:`가벼운 몸풀기 · ${amt}`));hd.append(pat?exFig(pat):el('span','exfig none'),tx);
+    const tx=el('div');tx.append(el('b',null,name),el('small',null,pat?`${part} · ${eq} · ${plainAmt(amt)}`:`가벼운 몸풀기 · ${plainAmt(amt)}`));hd.append(pat?exFig(pat):el('span','exfig none'),tx);
     const ab=btn('exadd'+(inR?' done':''),inR?'추가됨':'+ 추가',()=>{if(!inR)add(x)},inR?`${name} 이미 있어요`:`${name} 추가`);if(inR)ab.disabled=true;
     row.append(hd,ab);
     if(on){const d=el('div','exd');d.append(formVideo(name,{tag:'스트레칭 자세'}));
@@ -2921,7 +2922,7 @@ function moveSheet(o){
 }
 function stCustomSheet(key,w){
  const f=el('div','form'),lab=(t,x)=>{const l=el('label',null,t);l.append(x);return l},a=el('input','field'),q=el('input','field');
- a.placeholder='예: 손목 털기';q.placeholder='예: 20초, 좌우 10회';f.append(lab('동작',a),lab('양',q));
+ a.placeholder='예: 손목 털기';q.placeholder='예: 20초, 10회';f.append(lab('동작',a),lab('양',q));
  openSheet(`${ST_LAB[w][0]}에 직접 추가`,f,[{label:'추가',cls:'primary',keep:true,fn:()=>{const v=a.value.trim();if(!v){toast('동작 이름을 적어 주세요');return false}stOwn(key)[w].push([v,q.value.trim()||'-']);stSave();renderWorkout();toast(`${v}를 넣었어요`)}},{label:'취소',cls:'plain'}]);
 }
 
@@ -2957,7 +2958,7 @@ function rtCard(n,r,ri){
  r.items.forEach((x,i)=>{const row=el('div','ri sw-row');
   if(ed){holdDrag(row,i,x[0],o=>{reord(r.items,o);saveRts();renderWorkout()});const t=el('div','cedit'),a=el('input','field'),q=el('input','field');a.value=x[0];q.value=x[1];a.setAttribute('aria-label','동작');q.setAttribute('aria-label','양');
    a.onchange=()=>{x[0]=a.value.trim()||x[0];saveRts()};q.onchange=()=>{x[1]=q.value.trim()||'-';saveRts()};t.append(a,q);row.append(t,btn('x','×',()=>{r.items.splice(i,1);saveRts();renderWorkout()},`${x[0]} 빼기`))}
-  else{const t=el('div',null,x[0]);row.append(t,el('small',null,x[1]))}l.append(row)});
+  else{const t=el('div',null,x[0]);row.append(t,el('small',null,plainAmt(x[1])))}l.append(row)});
  d.append(l);
  if(ed){const eb=el('div','edbar');eb.append(btn('','+ 동작 추가',()=>{const f=el('div','form'),lab=(t,y)=>{const q=el('label',null,t);q.append(y);return q};
    const a=el('input','field');a.placeholder='예: 배영';const q=el('input','field');q.placeholder='예: 200m, 30분, 10회 × 3';f.append(lab('동작',a),lab('양',q));
@@ -3029,7 +3030,7 @@ function stSwapSheet(s){
  if(x.sets.some(y=>y.done)){toast('이미 기록한 세트가 있는 운동은 바꿀 수 없어요');return}
  const pool=ST_DB.filter(y=>(s.p==='mv'||y[4]===s.p||(s.p==='warm'&&y[4]==='gen'))&&!have.includes(y[0])),same=pool.filter(y=>me&&y[1]===me[1]);
  box.append(el('div',null,'비슷한 동작이에요. 바꾸면 오늘만 바뀌어요.'));
- (same.length?same:pool).slice(0,8).forEach(y=>{const b=el('button','pick');b.type='button';const l=el('div');l.append(el('b',null,y[0]),el('small',null,`${y[1]} · ${y[2]} · ${y[7]}`));b.append(l);
+ (same.length?same:pool).slice(0,8).forEach(y=>{const b=el('button','pick');b.type='button';const l=el('div');l.append(el('b',null,y[0]),el('small',null,`${y[1]} · ${y[2]} · ${plainAmt(y[7])}`));b.append(l);
   b.onclick=()=>{closeSheet();sess[s.p][s.i]=stMove([y[0],y[7]]);renderWorkout();toast(`${jo(y[0],'으로','로')} 바꿨어요`)};box.append(b)});
  openSheet(`${x.name} 대체`,box,[{label:'그대로 할게요',cls:'plain'}]);
 }
@@ -3625,7 +3626,7 @@ function renderGroup(){
    cut(rs).forEach(r=>{const c=el('div','gcard'),top=el('div','gtop'),tg=kindTag('workout');tg.textContent=r.kind;top.append(tg,el('span','lv',r.sub));
     const nm=btn('gname',r.title,()=>{r.open=!r.open;openR[r.id]=!openR[r.id];renderGroup()});nm.setAttribute('aria-expanded',!!openR[r.id]);c.append(top,nm);
     c.append(el('div','gmeta',r.list.map(x=>x[0]).join(' · ')));
-    if(openR[r.id]){const ul=el('ul','slist');r.list.forEach(([a,b])=>{const li=el('li');li.append(el('b',null,a),el('span',null,b));ul.append(li)});c.append(ul)}
+    if(openR[r.id]){const ul=el('ul','slist');r.list.forEach(([a,b])=>{const li=el('li');li.append(el('b',null,a),el('span',null,plainAmt(b)));ul.append(li)});c.append(ul)}
     const f=el('div','gfoot');f.append(el('div','gmem',openR[r.id]?'':'이름을 누르면 동작이 펼쳐져요'));
     if(r.gym)f.append(btn('gbtn','운동 탭에서 보기',()=>go('workout')));
     else{const on=savedR.has(r.id);f.append(btn('gbtn'+(on?' joined':''),on?'저장됨':'내 루틴에 저장',()=>{on?savedR.delete(r.id):savedR.add(r.id);toast(on?`${r.title} 저장을 취소했어요`:`${r.title}를 내 루틴에 저장했어요`);renderGroup()}));
@@ -3757,8 +3758,8 @@ function calRecs(k){
 function renderGoals(){
  const c=$('goalCard');c.textContent='';
  const ps=goals.map(goalPct).filter(p=>p!=null),p=ps.length?Math.round(ps.reduce((a,x)=>a+x,0)/ps.length):null;
- const h=el('div','gsum');h.append(el('h2',null,'목표 달성률'));if(goals.length)h.append(el('b',null,p==null?'-':p+'%'));
- h.append(el('span',null,`목표 ${goals.length}개`),btn('gadd','목표 관리',goalManage));c.append(h);
+ const h=el('div','gsum');h.append(el('h2',null,'목표 달성률'));if(goals.length){const n=el('b','pct',p==null?'-':p);if(p!=null)n.append(el('small',null,'%'));h.append(n)}
+ const ct=el('span');ct.append('목표',el('b',null,goals.length),'개');h.append(ct,btn('gadd','목표 관리',goalManage));c.append(h);
  if(!goals.length)return;
  const bar=el('div','bar'),bi=el('i');bi.style.width=(p||0)+'%';bar.append(bi);c.append(bar);
 }
