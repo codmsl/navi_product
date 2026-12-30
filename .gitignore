@@ -22,3 +22,7 @@
 *.asf
 *.rm
 *.rmvb
+
+# 내 루틴 (개인 정보라 올리지 않음)
+*.local.js
+navi-기록-*.json
