@@ -321,7 +321,6 @@ const REQS = [
   { n: 83, text: "목표·몸무게로 권장 칼로리 자동 계산", screen: "home", sel: "#kcalCard", dg: true },
   { n: 80, text: "섭취 칼로리 목표 갖기", screen: "home", sel: "#kcalCard", dg: true },
   { n: 84, text: "권장 칼로리 기준으로 섭취 비율 계산", screen: "home", sel: "#kcalCard" },
-  { n: 78, text: "메인에서 이번 달 운동 기록 함께 보기", screen: "home", sel: "#monthLine" },
   { n: 35, text: "안 한 날을 지적하지 않고 독려하기", screen: "home", sel: "#streakCard" },
   { n: 64, text: "요일마다 몇 시에 운동할지 정해 두기", screen: "home", sel: "#todayCard" },
   { n: 68, text: "지금 못 가면 오늘 몇 시에 갈지 다시 정하기", screen: "home", sel: "#changeBtn" },
@@ -1602,12 +1601,14 @@ html.embed .phone.ipad{box-shadow:none}
 .ktag{display:inline-flex;align-items:center;gap:3px;vertical-align:2px;margin-left:7px;letter-spacing:0}
 .k-daily{color:var(--blue);background:var(--blue-soft)}
 .ktag svg{width:10px;height:10px}
-.dlr .ck.go{font-size:22px;color:var(--mut)}
+.dlr .ck.go i{background:var(--accent-soft);border-color:transparent;color:var(--accent)}
+.dlr .ck.go svg{width:15px;height:15px;margin-left:1px}
 .dlmv{display:grid;grid-template-columns:1fr 112px 36px;gap:6px;margin-top:6px}
 .dlmv .field{padding:11px 12px;min-width:0;background:var(--card);color:var(--ink)}
 .dlmv button{color:var(--mut);font-size:18px}
 .dladd{margin-top:8px;font-size:13.5px;font-weight:700;color:var(--ink);background:var(--card);border-radius:12px;padding:10px 14px}
-.wmeta{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;margin-top:10px}
+.wmeta{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px}
+.wmeta button{font-size:12.5px;font-weight:700;color:var(--ink);background:var(--bg);border-radius:999px;padding:6px 12px}
 .wcard .wmeta .bar{margin-top:0}
 .dlh{display:flex;align-items:center;gap:8px}
 .dlh .lbl{font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--mut)}
@@ -1641,8 +1642,6 @@ html.embed .phone.ipad{box-shadow:none}
 .gacts{display:flex;gap:6px;flex:none}
 .gacts .gbtn:first-child:not(.joined){background:var(--bg);color:var(--ink)}
 #streakCard small{word-break:keep-all}
-#monthLine{font-size:12.5px;color:var(--mut)}
-#monthLine b{color:var(--ink)}
 /* ---- 식단 탭: 섭취 비율 그림 (2026-12-29) ---- */
 .inhero{display:grid;grid-template-columns:132px 1fr;gap:20px;align-items:center;margin-top:14px}
 .fillpic{width:132px;height:132px;display:block;--c:var(--accent)}
@@ -1823,7 +1822,6 @@ html.embed .phone.ipad{box-shadow:none}
    <div id="planFull">
    <div class="plan-top"><div><span class="label" id="planLabel">TODAY'S PLAN</span><div class="plan-title" id="planTitle"></div></div><b class="ptime num" id="planTime"></b></div>
    <div class="plan-sub" id="planSub"></div>
-   <button class="cta-lime" id="startBtn" type="button"></button>
    <button class="plan-alt" id="changeBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3.5-3.5M20 16H7l3.5 3.5"/></svg>오늘 계획 바꾸기</button>
    </div>
    <!-- 오늘 할 것 전부: 운동 + 매일 루틴. 쉬는 날이나 계획이 없을 때도 루틴은 보인다 -->
@@ -2032,14 +2030,15 @@ const dailyTag=()=>{const t=el('span','kind k-daily ktag');t.innerHTML='<svg vie
 function dailyRow(x,nx,tag){const on=dailyOn(x),r=el('div','dlr'+(on?' ok':nx?' nx':'')),nm=btn('nm','',()=>dailySheet(x)),sm=el('small'),b=el('b',null,x.title);
  if(tag)b.append(dailyTag());sm.append(el('span',null,`${x.when} ${x.time}`),x.mins?` · ${x.mins}`:'');nm.append(b,sm);
  const ck=btn('ck',`<i>${on?ICON.check:''}</i>`,()=>dailySet(x,!on),`${x.title} ${on?'완료 취소':'완료'}`);ck.setAttribute('aria-pressed',on);r.append(nm,ck);return r}
-/* 홈 오늘 카드 아래: 운동과 매일 루틴을 시각 순서로 함께. 운동은 기록해야 완료되므로 체크 대신 운동 탭으로 간다 */
+/* 홈 오늘 카드 아래: 운동과 매일 루틴을 시각 순서로 함께. 운동은 기록해야 완료되므로 체크 대신 재생 버튼으로 바로 시작하고, 끝난 것은 기록을 연다 */
 function renderTodo(){
  const c=$('todayTodo'),es=todayItems(),L=daily.list;c.textContent='';
  const h=el('div','dlh');h.append(el('span','lbl','오늘 할 것'));if(es.length+L.length)h.append(el('b','num',`${es.filter(e=>e.done).length+L.filter(dailyOn).length}/${es.length+L.length}`));
  h.append(btn('','+ 루틴',dailyPick,'매일 루틴 추가'));c.append(h);
- const row=e=>{const p=e.it,r=el('div','dlr'+(e.done?' ok':'')),fn=()=>{wView='today';wMenuOn=false;wEdit=null;go('workout')},nm=btn('nm','',fn),b=el('b',null,p.title),tg=kindTag(p.kind,p.kind==='etc'?p.type:p.kind==='meet'?planType(p):null);
-  tg.classList.add('ktag');b.append(tg);nm.append(b,el('small',null,e.done?(doneSum[e.key]?doneSum[e.key].cells.map(x=>x[0]).join(' · '):'기록했어요'):[p.time,e.extra?'오늘만 추가':''].filter(Boolean).join(' · ')||'시각 정하지 않음'));
-  const g=btn('ck'+(e.done?'':' go'),e.done?`<i>${ICON.check}</i>`:'›',fn,`${p.title} ${e.done?'완료':'운동 탭에서 보기'}`);r.append(nm,g);return [p.time||'99',r]};
+ const row=e=>{const p=e.it,r=el('div','dlr'+(e.done?' ok':'')),live=!!sess&&sess.key===e.key,etc=p.kind==='etc',
+  rec=()=>{selDay=TODAY;calTab='ex';calType=null;go('cal')},tab=()=>{wView='today';wMenuOn=false;wEdit=null;go('workout')},play=()=>{if(!live)startItem(e);if(sess)tab()},nm=btn('nm','',e.done?rec:tab),b=el('b',null,p.title),tg=kindTag(p.kind,p.kind==='etc'?p.type:p.kind==='meet'?planType(p):null);
+  tg.classList.add('ktag');b.append(tg);nm.append(b,el('small',null,e.done?(doneSum[e.key]?doneSum[e.key].cells.map(x=>x[0]).join(' · '):'기록했어요'):[live?'진행 중':'',p.time,e.extra?'오늘만 추가':''].filter(Boolean).join(' · ')||'시각 정하지 않음'));
+  const g=btn('ck'+(e.done?'':' go'),`<i>${e.done?ICON.check:ICON.play}</i>`,e.done?rec:play,`${p.title} ${e.done?'완료 · 기록 보기':live?'이어서 하기':etc?'기록하기':'시작하기'}`);r.append(nm,g);return [p.time||'99',r]};
  [...es.map(row),...L.map(x=>[x.time,dailyRow(x,false,true)])].sort((a,b)=>a[0].localeCompare(b[0])).forEach(x=>c.append(x[1]));
  if(!L.length)c.append(el('div','dlempty','아침 스트레칭처럼 매일 할 것을 루틴으로 더해 두면 여기서 바로 체크해요.'));
 }
@@ -2175,10 +2174,6 @@ function renderPlanCard(t){
  $('planTitle').textContent=all&&es.length>1?`오늘 운동 ${es.length}개 완료`:p.title;$('planTime').textContent=all?'':p.time||'';
  if(all)$('planSub').textContent='오늘 계획을 해냈어요';else fillSub($('planSub'),p);
  const cb=$('changeBtn');cb.hidden=!!sess;cb.innerHTML=cur?SWAP_ICON+'오늘 계획 바꾸기':'+ 운동 추가';cb.onclick=()=>cur?changeSheet(cur):addSheet();
- const sb=$('startBtn');sb.style.display='';sb.innerHTML='';
- if(!es.length)sb.style.display='none';
- else if(all){sb.textContent='완료 · 기록 보기';sb.onclick=()=>{selDay=TODAY;calTab='ex';calType=null;go('cal')}}
- else{sb.append(sess?'이어서 하기':'운동 시작하기',el('span',null,'→'));sb.onclick=()=>{wView='today';wMenuOn=false;wEdit=null;go('workout')}}
  renderWeekCard();
 }
 /* ---- 이번 주 계획 + 목표 (2026-11-20, 시안처럼 한 카드로) ----
@@ -2191,9 +2186,9 @@ function renderWeekCard(){
  const wk=$('week');wk.textContent='';
  if(!WEEK.some(w=>w.date===weekSel))weekSel=TODAY;
  const plan=WEEK.reduce((a,w)=>a+dayItems(w).length,0),done=WEEK.reduce((a,w)=>a+(w.date===TODAY?dayItems(w).filter(itDone).length:weekDone(w)?dayItems(w).length:0),0);
- const h=el('div','dlh');h.append(el('span','lbl','이번 주 계획'),el('b','num',`${done}/${plan}`),btn('','수정',()=>{wView='today';wMenuOn=false;wEdit=null;go('workout')},'이번 주 계획 수정 (운동 탭으로)'));wk.append(h);
- const n=pd(TODAY),me=el('div','wmeta'),bar=el('div','bar'),bi=el('i'),ml=btn('','',()=>{calTab='ex';calType=null;selDay=null;go('cal')});ml.id='monthLine';
- bi.style.width=(plan?Math.min(100,done/plan*100):0)+'%';bar.append(bi);ml.append('이번 달 운동 ',el('b',null,`${monthStats(n.getFullYear(),n.getMonth()).days}일`),' ›');me.append(bar,ml);wk.append(me);
+ /* 2026-12-30 제목 없이 완료 비율 막대와 수정 버튼만 */
+ const me=el('div','wmeta'),bar=el('div','bar'),bi=el('i');bar.setAttribute('role','img');bar.setAttribute('aria-label',`이번 주 계획 ${plan}회 중 ${done}회 완료`);
+ bi.style.width=(plan?Math.min(100,done/plan*100):0)+'%';bar.append(bi);me.append(bar,btn('','수정',()=>{wView='today';wMenuOn=false;wEdit=null;go('workout')},'이번 주 계획 수정 (운동 탭으로)'));wk.append(me);
  if(moving){
   const mb=el('div','move-bar');mb.append(el('b',null,`${jo(moving.item.title,'을','를')} 옮길 요일을 골라요`),
    '오늘 이후 날짜만 고를 수 있어요. 운동이 있는 날이면 오늘이랑 바꿀지, 그날 운동을 이번 주에 뺄지 골라요.');
